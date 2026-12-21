@@ -1,0 +1,69 @@
+// data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
+{
+const KIND = {major:'정기', patch:'패치', hot:'핫픽스', oss:'공개본', rc:'후보', pre:'프리릴리스'};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh = repo => 'https://github.com/' + repo;
+
+const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
+<span class="chipv">${esc(r.v)}</span>
+<span class="chipm"><span class="dot ${r.kind}"></span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></button>`;
+
+const panel = (c, r) => {
+  const facts = r.facts && r.facts.length
+    ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
+  const groups = r.groups.length
+    ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs]) =>
+        `<li>${esc(t)} ${prs.map(n => `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`).join(' ')}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
+  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} 게시</div>
+${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>
+<p class="sum">${esc(r.sum)}</p>${groups}
+<div class="links"><a href="${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}">릴리스 노트</a>${r.cmp ? `<a href="${gh(c.repo)}/compare/${esc(r.cmp)}">전체 변경 비교</a>` : ''}</div>`;
+};
+
+const root = document.getElementById('chains');
+document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)} (${esc(c.client)})</a>`).join('');
+
+root.innerHTML = CHAINS.map(c => {
+  const sel = Math.max(0, c.releases.findIndex(r => r.kind !== 'pre'));
+  return `<section class="chain" id="${c.id}">
+<div class="chead"><h2>${esc(c.name)}</h2><span class="client">${esc(c.client)}</span>
+<span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
+${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
+<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} 버전">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← 최신 · 이전 →</span></div>
+<div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
+${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
+}).join('');
+
+const select = (c, list, i) => {
+  list.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  document.getElementById(c.id + '-panel').innerHTML = panel(c, c.releases[i]);
+};
+
+CHAINS.forEach(c => {
+  const list = document.querySelector(`#${c.id} .chips`);
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    select(c, list, +b.dataset.i);
+  });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const cur = +list.querySelector('[aria-selected=true]').dataset.i;
+    const n = Math.min(c.releases.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    select(c, list, n);
+    const b = list.querySelectorAll('button')[n]; b.focus(); b.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    e.preventDefault();
+  });
+});
+
+// Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
+addEventListener('claude:export', e => {
+  const rows = CHAINS.flatMap(c => c.releases.map(r => ({
+    체인: c.name + ' (' + c.client + ')', 버전: r.v, 게시일: r.d, 유형: r.tags.map(t => t[1]).join(', '),
+    사실: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), 요약: r.sum,
+    주요변경: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p]) => t + (p.length ? ' (' + p.map(n => '#' + n).join(' ') + ')' : '')).join('; ')).join(' / '),
+    링크: gh(c.repo) + '/releases/tag/' + r.tag
+  })));
+  e.detail.setRows('#chains', rows);
+});
+}
