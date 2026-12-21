@@ -1,9 +1,15 @@
 // data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
 {
-const KIND = {major:'정기', patch:'패치', hot:'핫픽스', oss:'공개본', rc:'후보', pre:'프리릴리스'};
+const KIND = {major:'정기', patch:'패치', hot:'핫픽스', oss:'공개본', rc:'후보', pre:'프리릴리스', up:'예정', fork:'하드포크', bpo:'BPO'};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gh = repo => 'https://github.com/' + repo;
+// 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
+const ref = (c, n) => c.refs === 'eip'
+  ? `<a class="pr" href="https://eips.ethereum.org/EIPS/eip-${n}">EIP-${n}</a>`
+  : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
+const links = (c, r) => r.links || [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
+  .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
 const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
@@ -14,11 +20,11 @@ const panel = (c, r) => {
     ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
   const groups = r.groups.length
     ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs]) =>
-        `<li>${esc(t)} ${prs.map(n => `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`).join(' ')}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
-  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} 게시</div>
+        (c.refs === 'eip' ? `<li>${prs.map(n => ref(c, n)).join(' ')} ${esc(t)}</li>` : `<li>${esc(t)} ${prs.map(n => ref(c, n)).join(' ')}</li>`)).join('')}</ul></div>`).join('')}</div>` : '';
+  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || '게시')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>
 <p class="sum">${esc(r.sum)}</p>${groups}
-<div class="links"><a href="${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}">Release notes</a>${r.cmp ? `<a href="${gh(c.repo)}/compare/${esc(r.cmp)}">Full changelog</a>` : ''}</div>`;
+<div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`;
 };
 
 const root = document.getElementById('chains');
@@ -61,8 +67,8 @@ addEventListener('claude:export', e => {
   const rows = CHAINS.flatMap(c => c.releases.map(r => ({
     체인: c.name + ' (' + c.client + ')', 버전: r.v, 게시일: r.d, 유형: r.tags.map(t => t[1]).join(', '),
     사실: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), 요약: r.sum,
-    주요변경: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p]) => t + (p.length ? ' (' + p.map(n => '#' + n).join(' ') + ')' : '')).join('; ')).join(' / '),
-    링크: gh(c.repo) + '/releases/tag/' + r.tag
+    주요변경: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p]) => t + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '')).join('; ')).join(' / '),
+    링크: links(c, r)[0][1]
   })));
   e.detail.setRows('#chains', rows);
 });
