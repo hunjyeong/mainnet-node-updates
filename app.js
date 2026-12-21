@@ -1,6 +1,6 @@
 // data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
 {
-const KIND = {major:'정기', patch:'패치', hot:'핫픽스', oss:'공개본', rc:'후보', pre:'프리릴리스', up:'예정', fork:'하드포크', bpo:'BPO'};
+const KIND = {major:'Release', patch:'Patch', hot:'Hotfix', oss:'Open source', rc:'Candidate', pre:'Pre-release', up:'Upcoming', fork:'Hard fork', bpo:'BPO'};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gh = repo => 'https://github.com/' + repo;
@@ -21,7 +21,7 @@ const panel = (c, r) => {
   const groups = r.groups.length
     ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs]) =>
         (c.refs === 'eip' ? `<li>${prs.map(n => ref(c, n)).join(' ')} ${esc(t)}</li>` : `<li>${esc(t)} ${prs.map(n => ref(c, n)).join(' ')}</li>`)).join('')}</ul></div>`).join('')}</div>` : '';
-  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || '게시')}</div>
+  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>
 <p class="sum">${esc(r.sum)}</p>${groups}
 <div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`;
@@ -36,7 +36,7 @@ root.innerHTML = CHAINS.map(c => {
 <div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
-<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} 버전">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← 최신 · 이전 →</span></div>
+<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← Latest · Older →</span></div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
 ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
 }).join('');
@@ -65,10 +65,10 @@ CHAINS.forEach(c => {
 // Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
 addEventListener('claude:export', e => {
   const rows = CHAINS.flatMap(c => c.releases.map(r => ({
-    체인: c.name + ' (' + c.client + ')', 버전: r.v, 게시일: r.d, 유형: r.tags.map(t => t[1]).join(', '),
-    사실: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), 요약: r.sum,
-    주요변경: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p]) => t + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '')).join('; ')).join(' / '),
-    링크: links(c, r)[0][1]
+    Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
+    Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
+    Changes: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p]) => t + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '')).join('; ')).join(' / '),
+    Link: links(c, r)[0][1]
   })));
   e.detail.setRows('#chains', rows);
 });

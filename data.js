@@ -4,7 +4,7 @@
 //
 // chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
 //            refs: 'eip'면 항목 번호를 PR 대신 EIP로 링크 (Ethereum)
-// release 선택 필드 dl: 날짜 뒤 문구(기본 '게시'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
+// release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
 // release 필드
 //   v      버전 (태그 이름)
 //   d      GitHub 릴리스 게시일 (YYYY-MM-DD)
@@ -25,8 +25,8 @@ const CHAINS = [
   clientUrl: 'https://github.com/anza-xyz/agave/releases',
   sources: [
     ['Agave CHANGELOG (v4.5)', 'https://github.com/anza-xyz/agave/blob/v4.5/CHANGELOG.md'],
-    ['Solana 업그레이드', 'https://solana.com/upgrades'],
-    ['Solana 상태', 'https://status.solana.com/'],
+    ['Solana Upgrades', 'https://solana.com/upgrades'],
+    ['Solana Status', 'https://status.solana.com/'],
     ['Solana Changelog', 'https://solana.com/changelog']
   ],
   status: 'status.solana.com 기준 2026-12-21 Mainnet Beta 클러스터와 RPC 노드 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
@@ -213,7 +213,7 @@ const CHAINS = [
   status: '2026-12-21 기준 최신 Geth는 v1.17.11(2026-12-03)이고, 이 버전에 들어간 Glamsterdam 일정은 Hoodi 테스트넷뿐입니다. 메인넷 Glamsterdam 일정이 들어간 Geth 릴리스는 아직 없습니다. 그다음 업그레이드 Hegotá는 ethereum.org 기준 메인넷 2027년 2분기 예상(미확정), 범위 논의 중.',
   scope: '버전 칩은 네트워크 업그레이드 단위입니다. 날짜는 메인넷 활성화일(UTC)이고, Glamsterdam만 목표일입니다. EIP 목록과 상태는 forkcast와 각 하드포크 Meta EIP(EIP-7773, 7607, 7600, 7569, 8134, 8135)를 대조했고, 제목은 forkcast 표기를 따랐습니다. Geth 버전은 각 GitHub 릴리스 노트에서 확인했습니다.',
   releases: [
-    {v:'Glamsterdam', d:'2027-01-26', dl:'메인넷 목표일 (미확정)', kind:'up', tag:'',
+    {v:'Glamsterdam', d:'2027-01-26', dl:'mainnet target (unconfirmed)', kind:'up', tag:'',
      links:[['Forkcast', 'https://forkcast.org/upgrade/glamsterdam/'], ['EIP-7773 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7773'], ['Roadmap', 'https://ethereum.org/roadmap/glamsterdam/'], ['Hoodi announcement', 'https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule'], ['Geth v1.17.11', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11']],
      tags:[['up','예정 · 테스트넷 단계'],['','Amsterdam(EL) + Gloas(CL)']],
      facts:[['메인넷','2027-01-26 목표, 미확정',1],['메인넷 epoch·시각','미정 (EIP-7773 표 비어 있음)'],['Hoodi','2026-12-15 19:12:24 UTC · epoch 143,616'],['Sepolia','2026-10-06 13:53:36 UTC · epoch 353,024'],['Geth','메인넷용 릴리스 아직 없음 (Hoodi는 v1.17.11)',1]],
@@ -254,19 +254,19 @@ const CHAINS = [
         ['EF 블로그 Hoodi 공지의 Scheduled 목록은 EIP-7495, EIP-7916이 빠진 18개. EIP-7773·forkcast·ethereum.org("20 protocol changes scheduled")는 20개',[]],
         ['Geth: v1.17.6(2026-09-23) Sepolia 일정, v1.17.10(10-23) Hoodi 일정 연기, v1.17.11(12-03) Hoodi 일정',[]]]]
      ]},
-    {v:'BPO2', d:'2026-01-07', dl:'메인넷 활성화', kind:'bpo', tag:'',
+    {v:'BPO2', d:'2026-01-07', dl:'mainnet activation', kind:'bpo', tag:'',
      links:[['EIP-8135 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8135'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
      tags:[['major','메인넷 활성화 완료'],['','Blob Parameter Only']],
      facts:[['활성화','2026-01-07 01:01:11 UTC'],['epoch','419,072'],['blob target·max','10 → 14 · 15 → 21',1],['Geth','v1.16.7에 포함 (Fusaka와 함께)']],
      sum:'blob 파라미터만 바꾸는 두 번째 BPO 포크. 다른 프로토콜 동작은 바뀌지 않음. Base fee update fraction 11,684,671.',
      groups:[['EIP',[['Hardfork Meta - BPO2',[8135]],['Blob Parameter Only Hardforks',[7892]]]]]},
-    {v:'BPO1', d:'2025-12-09', dl:'메인넷 활성화', kind:'bpo', tag:'',
+    {v:'BPO1', d:'2025-12-09', dl:'mainnet activation', kind:'bpo', tag:'',
      links:[['EIP-8134 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8134'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
      tags:[['major','메인넷 활성화 완료'],['','Blob Parameter Only']],
      facts:[['활성화','2025-12-09 14:21:11 UTC'],['epoch','412,672'],['blob target·max','6 → 10 · 9 → 15',1],['Geth','v1.16.7에 포함 (Fusaka와 함께)']],
      sum:'첫 BPO 포크. Fusaka 이후 blob 용량만 올림. Base fee update fraction 8,346,193.',
      groups:[['EIP',[['Hardfork Meta - BPO1',[8134]],['Blob Parameter Only Hardforks',[7892]]]]]},
-    {v:'Fusaka', d:'2025-12-03', dl:'메인넷 활성화', kind:'fork', tag:'',
+    {v:'Fusaka', d:'2025-12-03', dl:'mainnet activation', kind:'fork', tag:'',
      links:[['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
      tags:[['major','메인넷 활성화 완료'],['','Fulu(CL) + Osaka(EL)']],
      facts:[['활성화','2025-12-03 21:49:11 UTC'],['epoch · block','411,392 · 23,935,694'],['Fork ID','0x5167e2a6'],['Geth','v1.16.7 (2025-11-04)',1],['주의','v1.16.6 사용 금지 (보안 수정 누락)']],
@@ -288,7 +288,7 @@ const CHAINS = [
         ['eth_config JSON-RPC Method · Fusaka 활성화까지 지원 필수(MUST)',[7910]],
         ['Set default gas limit to 60M',[7935]]]]
      ]},
-    {v:'Pectra', d:'2025-05-07', dl:'메인넷 활성화', kind:'fork', tag:'',
+    {v:'Pectra', d:'2025-05-07', dl:'mainnet activation', kind:'fork', tag:'',
      links:[['Forkcast', 'https://forkcast.org/upgrade/pectra/'], ['EIP-7600 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7600'], ['Geth v1.15.9', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.15.9']],
      tags:[['major','메인넷 활성화 완료'],['','Prague(EL) + Electra(CL)']],
      facts:[['활성화','2025-05-07 10:05:11 UTC'],['epoch · block','364,032 · 22,431,084'],['Geth','v1.15.9 (2025-04-21) 이상',1],['blob target·max','6 · 9 (EIP-7691)']],
@@ -309,7 +309,7 @@ const CHAINS = [
         ['Add blob schedule to EL config files',[7840]],
         ['eth/69 - history expiry and simpler receipts · Pectra에서는 선택(MAY), 다음 업그레이드까지 지원 필수(MUST)',[7642]]]]
      ]},
-    {v:'Dencun', d:'2024-03-13', dl:'메인넷 활성화', kind:'fork', tag:'',
+    {v:'Dencun', d:'2024-03-13', dl:'mainnet activation', kind:'fork', tag:'',
      links:[['EIP-7569 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7569'], ['Roadmap', 'https://ethereum.org/roadmap/dencun/'], ['Geth v1.13.12', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.13.12']],
      tags:[['major','메인넷 활성화 완료'],['','Deneb(CL) + Cancun(EL)']],
      facts:[['활성화','2024-03-13 13:55:35 UTC'],['epoch','269,568'],['Geth','v1.13.12 (2024-02-09)',1],['blob target·max','3 · 6']],
