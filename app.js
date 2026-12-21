@@ -18,7 +18,7 @@ const panel = (c, r) => {
   return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} 게시</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>
 <p class="sum">${esc(r.sum)}</p>${groups}
-<div class="links"><a href="${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}">릴리스 노트</a>${r.cmp ? `<a href="${gh(c.repo)}/compare/${esc(r.cmp)}">전체 변경 비교</a>` : ''}</div>`;
+<div class="links"><a href="${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}">Release notes</a>${r.cmp ? `<a href="${gh(c.repo)}/compare/${esc(r.cmp)}">Full changelog</a>` : ''}</div>`;
 };
 
 const root = document.getElementById('chains');

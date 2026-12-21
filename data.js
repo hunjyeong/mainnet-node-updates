@@ -20,7 +20,7 @@ const CHAINS = [
   client: 'Agave',
   repo: 'anza-xyz/agave',
   sources: [
-    ['Agave 릴리스', 'https://github.com/anza-xyz/agave/releases'],
+    ['Agave releases', 'https://github.com/anza-xyz/agave/releases'],
     ['Agave CHANGELOG (v4.5)', 'https://github.com/anza-xyz/agave/blob/v4.5/CHANGELOG.md'],
     ['Solana 업그레이드', 'https://solana.com/upgrades'],
     ['Solana 상태', 'https://status.solana.com/'],
@@ -114,7 +114,7 @@ const CHAINS = [
   client: 'aptos-node',
   repo: 'aptos-labs/aptos-core',
   sources: [
-    ['aptos-node 릴리스', 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node']
+    ['aptos-node releases', 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node']
   ],
   scope: '제목에 [Mainnet]이 붙은 릴리스만 넣었습니다. 테스트넷용 -rc, CLI 릴리스는 뺐습니다. "비공개 핫픽스"는 소스가 공개되지 않은 릴리스이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
   releases: [
