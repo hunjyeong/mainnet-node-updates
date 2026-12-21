@@ -2,6 +2,7 @@
 // 새 체인은 CHAINS 배열에 객체를 하나 더 추가하면 페이지에 섹션이 생긴다.
 // releases는 최신순. 화면에서 처음 선택되는 버전은 kind가 'pre'가 아닌 첫 항목.
 //
+// chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
 // release 필드
 //   v      버전 (태그 이름)
 //   d      GitHub 릴리스 게시일 (YYYY-MM-DD)
@@ -19,8 +20,8 @@ const CHAINS = [
   name: 'Solana',
   client: 'Agave',
   repo: 'anza-xyz/agave',
+  clientUrl: 'https://github.com/anza-xyz/agave/releases',
   sources: [
-    ['Agave releases', 'https://github.com/anza-xyz/agave/releases'],
     ['Agave CHANGELOG (v4.5)', 'https://github.com/anza-xyz/agave/blob/v4.5/CHANGELOG.md'],
     ['Solana 업그레이드', 'https://solana.com/upgrades'],
     ['Solana 상태', 'https://status.solana.com/'],
@@ -113,9 +114,8 @@ const CHAINS = [
   name: 'Aptos',
   client: 'aptos-node',
   repo: 'aptos-labs/aptos-core',
-  sources: [
-    ['aptos-node releases', 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node']
-  ],
+  clientUrl: 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node',
+  sources: [],
   scope: '제목에 [Mainnet]이 붙은 릴리스만 넣었습니다. 테스트넷용 -rc, CLI 릴리스는 뺐습니다. "비공개 핫픽스"는 소스가 공개되지 않은 릴리스이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
   releases: [
     {v:'v1.50.2-hotfix', d:'2026-12-16', kind:'hot', tag:'aptos-node-v1.50.2-hotfix',

@@ -27,7 +27,7 @@ document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">
 root.innerHTML = CHAINS.map(c => {
   const sel = Math.max(0, c.releases.findIndex(r => r.kind !== 'pre'));
   return `<section class="chain" id="${c.id}">
-<div class="chead"><h2>${esc(c.name)}</h2><span class="client">${esc(c.client)}</span>
+<div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
 <div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} 버전">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← 최신 · 이전 →</span></div>
