@@ -1,14 +1,8 @@
 // data.js의 CHAINS를 읽어 체인별 페이지(버전 칩 + 선택한 버전 요약)를 그린다. 주소의 #체인id가 보여 줄 체인을 정한다.
 {
-  // [영어, 한국어]
-  const KIND = {
-    major: ['Release', '릴리스'], patch: ['Patch', '패치'], hot: ['Hotfix', '핫픽스'], oss: ['Open source', '공개본'], rc: ['Candidate', '후보'],
-    pre: ['Pre-release', '프리릴리스'], plan: ['Planning', '계획 단계'], up: ['Upcoming', '예정'], fork: ['Hard fork', '하드포크'], bpo: ['BPO', 'BPO']
-  };
+  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', plan: 'Planning', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO' };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // 두 언어를 모두 넣고, 보이는 쪽은 style.css의 [data-l] 규칙이 정한다.
-  const tr = (en, ko) => `<span data-l="en" lang="en">${esc(en)}</span><span data-l="ko" lang="ko">${esc(ko)}</span>`;
   const gh = repo => 'https://github.com/' + repo;
   // 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
   const ref = (c, n) => c.refs === 'eip'
@@ -19,7 +13,7 @@
 
   const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
-<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${tr(...KIND[r.kind] || ['', ''])}</span></span></button>`;
+<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
 
   const panel = (c, r) => {
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
@@ -33,7 +27,7 @@
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
     const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${r.live ? `<p class="live">${esc(r.live)}</p>` : ''}${r.at ? `<p class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</p>` : ''}${facts}</div></div>`
-      : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${r.dl ? esc(r.dl) : tr('published', '게시')}</div>
+      : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
     return `${top}
 <p class="sum${r.factsTop ? ' wide' : ''}">${esc(r.sum)}</p>${groups}${links(c, r).length ? `
@@ -50,7 +44,7 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
 <div class="chead"><h2>${esc(c.name)}</h2>${c.specs ? c.specs.map(([t, u]) => `<a class="client" href="${esc(u)}">${esc(t)}</a>`).join('') : c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${!c.status ? '' : Array.isArray(c.status) ? `<ul class="status">${c.status.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="status">${esc(c.status)}</p>`}
-<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">${tr('← Older · Latest →', '← 이전 · 최신 →')}</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
+<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">← Older · Latest →</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
 ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
   }).join('');
