@@ -23,7 +23,7 @@ const ETHEREUM = {
     {
       v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
-      facts: [['Mainnet (planned)', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)']],
+      facts: [['Mainnet (planned)', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
       sum: '범위를 조정 중인 다음 upgrade. forkcast에 따르면 post-quantum 전환을 우선하기 위해 범위를 크게 줄였고, FOCIL(EIP-7805)이 제외되면서 Frame Transaction(EIP-8141)이 유일한 headliner로 남음.\n\n아래 상태는 2026-12-22 forkcast 기준이고, Considered 단계인 EIP는 없음. Meta EIP-8081의 목록은 2026-12-17 개발자 회의(ACDE 251) 결과가 반영되지 않아 forkcast와 다름.',
       groups: [
         ['EIPs', [

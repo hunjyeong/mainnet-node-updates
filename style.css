@@ -486,6 +486,11 @@ section.chain {
     border-radius: 4px
 }
 
+.ftable .hi {
+    background: var(--chip);
+    color: var(--mute)
+}
+
 .sum {
     white-space: pre-line;
     font-size: 17px;
