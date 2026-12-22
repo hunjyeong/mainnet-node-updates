@@ -30,12 +30,6 @@
     --hot-bg: #431f22
 }
 
-/* 선택한 언어(html lang)와 다른 문구는 숨긴다 */
-html[lang=en] [data-l=ko],
-html[lang=ko] [data-l=en] {
-    display: none
-}
-
 * {
     box-sizing: border-box;
     min-width: 0
