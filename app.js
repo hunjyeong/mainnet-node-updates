@@ -43,28 +43,33 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
 <div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
-<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← Latest · Older →</span></div>
+<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">← Older · Latest →</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
 ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
   }).join('');
 
   const select = (c, list, i) => {
-    list.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+    list.querySelectorAll('button').forEach(b => { const on = +b.dataset.i === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     document.getElementById(c.id + '-panel').innerHTML = panel(c, c.releases[i]);
   };
 
   CHAINS.forEach(c => {
     const list = document.querySelector(`#${c.id} .chips`);
+    // 칩이 넘치면 처음 선택된 칩이 가운데 보이도록 스크롤
+    const on = list.querySelector('[aria-selected=true]').getBoundingClientRect(), box = list.getBoundingClientRect();
+    list.scrollLeft += on.left + on.width / 2 - box.left - box.width / 2;
     list.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       select(c, list, +b.dataset.i);
     });
     list.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      // 넓은 화면은 세로 목록(위가 최신), 좁은 화면은 가로 줄(오른쪽이 최신)
+      const step = { ArrowUp: -1, ArrowRight: -1, ArrowDown: 1, ArrowLeft: 1 }[e.key];
+      if (!step) return;
       const cur = +list.querySelector('[aria-selected=true]').dataset.i;
-      const n = Math.min(c.releases.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+      const n = Math.min(c.releases.length - 1, Math.max(0, cur + step));
       select(c, list, n);
-      const b = list.querySelectorAll('button')[n]; b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const b = list.querySelector(`[data-i="${n}"]`); b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       e.preventDefault();
     });
   });

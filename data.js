@@ -1,6 +1,6 @@
 // 체인 목록과 데이터 필드 설명. 체인별 내용은 data/ 폴더의 파일에 있다.
 // 새 체인은 data/에 파일을 만들고, index.html에 script 태그를, 아래 CHAINS에 이름을 추가한다. CHAINS 순서가 화면 순서다.
-// releases는 최신순. 화면에서 처음 선택되는 버전은 kind가 'pre'나 'plan'이 아닌 첫 항목.
+// releases는 최신순으로 적는다. 화면에서는 왼쪽 사이드바의 맨 위가 최신이고, 폭 900px 미만에서는 가로 줄의 오른쪽이 최신이다. 화면에서 처음 선택되는 버전은 kind가 'pre'나 'plan'이 아닌 첫 항목.
 //
 // chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
 //            refs: 'eip'면 항목 번호를 PR 대신 EIP로 링크 (Ethereum)
