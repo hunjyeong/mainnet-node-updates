@@ -8,6 +8,7 @@
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
+//              names: factsTop일 때 제목 아래 회색으로 표시하는 CL·EL 업그레이드 이름
 //              live: factsTop일 때 facts 위에 굵게 표시하는 상태 문장
 //              at: live 아래에 한 줄로 표시하는 [이름, 값] 목록 (Block, Epoch, Slot)
 // release 필드

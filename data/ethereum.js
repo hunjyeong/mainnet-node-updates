@@ -14,7 +14,7 @@ const ETHEREUM = {
   status: '2026-12-22 기준 최신 Geth는 v1.17.11(2026-12-03)이고, 이 버전에 들어간 Glamsterdam 일정은 Sepolia와 Hoodi 테스트넷뿐입니다. 메인넷 Glamsterdam 일정이 들어간 Geth 릴리스는 아직 없습니다. 그다음 업그레이드 Hegotá는 ethereum.org 기준 메인넷 2027년 2분기 예상(미확정), 범위 논의 중.',
   releases: [
     {
-      v: 'Hegotá', title: 'Hegotá Upgrade', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
+      v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/hegota/'], ['EIP-8081 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8081'], ['Roadmap', 'https://ethereum.org/roadmap/']],
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
       live: 'Planning. Not live on mainnet.',
@@ -46,7 +46,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'Glamsterdam', title: 'Glamsterdam Upgrade', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
+      v: 'Glamsterdam', title: 'Glamsterdam Upgrade', names: 'Gloas (CL) + Amsterdam (EL)', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/glamsterdam/'], ['EIP-7773 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7773'], ['Roadmap', 'https://ethereum.org/roadmap/glamsterdam/'], ['Consensus specs v1.7.0', 'https://github.com/ethereum/consensus-specs/blob/v1.7.0/configs/mainnet.yaml'], ['Hoodi announcement', 'https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule'], ['Geth v1.17.11', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11']],
       tags: [['up', '예정 · 테스트넷 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
       live: 'Upcoming. Mainnet planned for Jan 26, 2027.',
@@ -114,7 +114,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'BPO2', title: 'BPO2 Upgrade', d: '2026-01-07', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
+      v: 'BPO2', title: 'BPO2 Upgrade', names: 'Blob Parameter Only', d: '2026-01-07', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/eips/8135/'], ['EIP-8135 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8135'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Blob Parameter Only']],
       live: 'Live on mainnet since Jan 7, 2026.',
@@ -130,7 +130,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'BPO1', title: 'BPO1 Upgrade', d: '2025-12-09', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
+      v: 'BPO1', title: 'BPO1 Upgrade', names: 'Blob Parameter Only', d: '2025-12-09', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/eips/8134/'], ['EIP-8134 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8134'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Blob Parameter Only']],
       live: 'Live on mainnet since Dec 9, 2025.',
@@ -146,7 +146,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'Fusaka', title: 'Fusaka Upgrade', d: '2025-12-03', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
+      v: 'Fusaka', title: 'Fusaka Upgrade', names: 'Fulu (CL) + Osaka (EL)', d: '2025-12-03', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
       live: 'Live on mainnet since Dec 3, 2025.',
@@ -184,7 +184,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'Pectra', title: 'Pectra Upgrade', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
+      v: 'Pectra', title: 'Pectra Upgrade', names: 'Electra (CL) + Prague (EL)', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/pectra/'], ['EIP-7600 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7600'], ['Geth v1.15.9', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.15.9']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Prague(EL) + Electra(CL)']],
       live: 'Live on mainnet since May 7, 2025.',
@@ -220,7 +220,7 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'Dencun', title: 'Dencun Upgrade', d: '2024-03-13', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
+      v: 'Dencun', title: 'Dencun Upgrade', names: 'Deneb (CL) + Cancun (EL)', d: '2024-03-13', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       links: [['EIP-7569 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7569'], ['Roadmap', 'https://ethereum.org/roadmap/dencun/'], ['Geth v1.13.12', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.13.12']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Deneb(CL) + Cancun(EL)']],
       live: 'Live on mainnet since Mar 13, 2024.',

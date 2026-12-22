@@ -314,6 +314,12 @@ section.chain {
     font-size: 15px
 }
 
+.ptop .names {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--mute);
+}
+
 .ptop .live {
     margin: 14px 0 0;
     font-size: 17px;
