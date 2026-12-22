@@ -47,12 +47,16 @@ section.chain{margin-bottom:clamp(40px,6vw,72px)}
 .facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
 .facts .hi{background:var(--accent-bg);color:var(--accent);padding:0 6px;border-radius:4px}
 .sum{white-space:pre-line;font-size:17px;max-width:72ch;margin:18px 0 6px}
+.sum.wide{max-width:none}
 .groups{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px;max-width:90ch}
 .groups h4{margin:0 0 6px;font-size:16px}
 .groups ul{margin:0;padding-left:18px}
 .groups li{margin:3px 0;font-size:15px}
 .groups .item{margin:10px 0}
 .groups .item b{font-weight:600}
+.layer{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px;margin-left:4px;border:1px solid currentColor;border-radius:3px;vertical-align:1px}
+.layer.el{color:var(--accent)}
+.layer.cl{color:var(--warn)}
 .groups .item .pr{color:inherit;font-size:inherit}
 .groups .brk h4{color:var(--hot)}
 .pr{color:var(--mute);font-size:13px;white-space:nowrap}
