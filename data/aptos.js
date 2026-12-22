@@ -6,36 +6,36 @@ const APTOS = {
   repo: 'aptos-labs/aptos-core',
   clientUrl: 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node',
   sources: [],
-  scope: '제목에 [Mainnet]이 붙은 release만 넣었습니다. 테스트넷용 -rc, CLI release는 뺐습니다. "비공개 hotfix"는 소스가 공개되지 않은 release이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
+  scope: '제목에 [Mainnet]이 붙은 release만 넣었습니다. testnet용 -rc, CLI release는 뺐습니다. "비공개 hotfix"는 소스가 공개되지 않은 release이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
   releases: [
     {
       v: 'v1.50.2-hotfix', d: '2026-12-16', kind: 'hot', tag: 'aptos-node-v1.50.2-hotfix',
-      tags: [['hot', '비공개 hotfix'], ['inf', '메인넷용 (추정)']],
+      tags: [['hot', '비공개 hotfix'], ['inf', 'Mainnet용 (추정)']],
       facts: [['Validator', 'YES', 1], ['Fullnode', 'Recommended']],
-      sum: '소스 미공개, 바이너리·도커 이미지로 배포. hotfix commit 60d1bfb. 제목에 [Mainnet] 표기가 없지만 -rc가 아닌 태그이고 v1.50.2-hotfix-rc(12-14)가 먼저 나온 패턴이라 메인넷용으로 추정.',
+      sum: '소스 미공개, 바이너리·도커 이미지로 배포. hotfix commit 60d1bfb. 제목에 [Mainnet] 표기가 없지만 -rc가 아닌 태그이고 v1.50.2-hotfix-rc(12-14)가 먼저 나온 패턴이라 mainnet용으로 추정.',
       groups: []
     },
     {
       v: 'v1.50.1', d: '2026-11-13', kind: 'major', tag: 'aptos-node-v1.50.1', cmp: 'aptos-node-v1.49.8...aptos-node-v1.50.1',
       tags: [['major', '정기 release'], ['', 'v1.49.8 → v1.50.1']],
       facts: [['Validator', 'YES', 1], ['Fullnode', 'YES', 1]],
-      sum: 'v1.50 계열 첫 메인넷 release. hot state snapshot 동기화, 합의 안정성 수정, VM 가스·보안 강화 포함. 노드 운영과 관련된 항목만 추림.',
+      sum: 'v1.50 계열 첫 mainnet release. hot state snapshot 동기화, 합의 안정성 수정, VM gas·보안 강화 포함. node 운영과 관련된 항목만 추림.',
       groups: [
         ['Hot state · 상태 동기화', [
           ['Hot state snapshot 제공·요청·빠른 동기화', [20365, 20480, 20640]],
           ['복원한 hot state snapshot 저장·활성화', [20486, 20479]],
           ['Hot state 온체인 설정 추가, shard별 값 크기 상한', [20849, 20864]],
-          ['블록 경계 단위로 체인 재생·백업·복원', [20757, 20774, 20812]]]],
+          ['Block 경계 단위로 체인 재생·백업·복원', [20757, 20774, 20812]]]],
         ['합의', [
           ['Commit 투표를 전체 LedgerInfo와 대조', [20335]],
           ['복구용 secret share 저장', [20469]],
-          ['Epoch 종료 블록을 종료 전에 commit', [20350]],
+          ['Epoch 종료 block을 종료 전에 commit', [20350]],
           ['buffer manager 유입 backpressure 제거', [20738]],
           ['잘못된 자기 랜덤 share로 인한 crash 수정', [20852]]]],
-        ['Move VM · 가스', [
-          ['BCS 역직렬화 값 노드 과금', [20433]],
+        ['Move VM · gas', [
+          ['BCS 역직렬화 값 node 과금', [20433]],
           ['Closure type tag 과금, type tag cache 크기 추적', [20581, 20683]],
-          ['high-limit 초과분 가스 가격 과금', [20929]],
+          ['high-limit 초과분 gas 가격 과금', [20929]],
           ['참조 aliasing 강화', [20439]],
           ['온체인 최소 bytecode 버전으로 모듈 배포 제한', [20721]],
           ['permissioned signer VM 로직 제거', [20203]]]],
@@ -45,7 +45,7 @@ const APTOS = {
           ['Ethereum DAA의 SIWE 필드 검증', [20589]],
           ['lazy 모듈 초기화 감사 지적사항 수정', [20516]]]],
         ['Mempool · 기타', [
-          ['잘못된 암호화 트랜잭션 제출 거부', [20762]],
+          ['잘못된 암호화 transaction 제출 거부', [20762]],
           ['리소스 계정 재생성 수정', [20356]],
           ['trading-native(네이티브 주문장·담보) 모듈 개발 진행, 활성화 여부는 노트에 없음', [20821, 20855]]]]
       ]
@@ -98,11 +98,11 @@ const APTOS = {
     {
       v: 'v1.49.1', d: '2026-09-23', kind: 'major', tag: 'aptos-node-v1.49.1',
       tags: [['major', '정기 release'], ['', 'v1.48.6 → v1.49.1']],
-      facts: [['업그레이드 대상', '노트에 표시 없음']],
-      sum: 'v1.49 계열 첫 메인넷 release이자 v1.49.1-hotfix의 공개본. 가스 스케줄 v49, Block-STM v2 기본 활성화, 암호화 트랜잭션 관련 합의 변경 포함.',
+      facts: [['Upgrade 대상', '노트에 표시 없음']],
+      sum: 'v1.49 계열 첫 mainnet release이자 v1.49.1-hotfix의 공개본. gas 스케줄 v49, Block-STM v2 기본 활성화, 암호화 transaction 관련 합의 변경 포함.',
       groups: [
-        ['실행 · 가스', [['가스 스케줄 버전 v49', [20050]], ['Block-STM v2 기본 활성화', [20116]], ['Hot state 승격의 비결정성 수정', [20057]], ['가스 환불을 APT FA(MintRef)로 지급', [20132]]]],
-        ['합의', [['암호화 라운드와 합의 라운드 분리', [20065]], ['재시도 가능한 암호화 트랜잭션을 실행에서 제외', [20115]], ['ProposalMsg 수신 단계에서 opt block 거부', [20161]]]],
+        ['실행 · gas', [['Gas 스케줄 버전 v49', [20050]], ['Block-STM v2 기본 활성화', [20116]], ['Hot state 승격의 비결정성 수정', [20057]], ['Gas 환불을 APT FA(MintRef)로 지급', [20132]]]],
+        ['합의', [['암호화 라운드와 합의 라운드 분리', [20065]], ['재시도 가능한 암호화 transaction을 실행에서 제외', [20115]], ['ProposalMsg 수신 단계에서 opt block 거부', [20161]]]],
         ['프레임워크 · VM', [['federated JWK 한도 상향', [20105]], ['AIP-133 함수 reflection 강화', [20147]], ['permissioned signer 프레임워크에서 제거', [20198]], ['multisig script 기능 flag 복원', [20142]], ['std::result::Result 공개', [20150]]]],
         ['스토리지', [['DB 병렬 오픈', [20036]], ['Hot state snapshot 읽기 API 추가', [20092]]]]
       ]
