@@ -216,6 +216,11 @@ section.chain {
     background: var(--accent)
 }
 
+.dot.plan {
+    background: transparent;
+    border: 1.5px dashed currentColor
+}
+
 .dot.up,
 .dot.rc {
     background: #d98200
@@ -340,15 +345,37 @@ section.chain {
     }
 }
 
-.ptop .live+.facts,
-.ptop .at+.facts {
-    grid-template-columns: auto minmax(0, 1fr);
-    margin-top: 8px;
+.ftable {
+    margin-top: 14px;
+    border-collapse: collapse;
+    font-size: 15px;
 }
 
-.ptop h3+.facts {
-    grid-template-columns: auto minmax(0, 1fr);
-    margin-top: 14px
+.ftable th,
+.ftable td {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ftable th {
+    background: var(--chip);
+    color: var(--mute);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ftable td {
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .ftable th,
+    .ftable td {
+        padding: 7px 10px;
+        font-size: 14px;
+    }
 }
 
 .facts dt {
@@ -360,6 +387,7 @@ section.chain {
     font-weight: 600
 }
 
+.ftable .hi,
 .facts .hi {
     background: var(--accent-bg);
     color: var(--accent);

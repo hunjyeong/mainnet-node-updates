@@ -1,12 +1,12 @@
 // data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
 {
-  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO' };
+  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', plan: 'Planning', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO' };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const gh = repo => 'https://github.com/' + repo;
   // 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
   const ref = (c, n) => c.refs === 'eip'
-    ? `<a class="pr" href="https://eips.ethereum.org/EIPS/eip-${n}">EIP-${n}</a>`
+    ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">EIP-${n}</a>`
     : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
   const links = (c, r) => r.links || [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
@@ -16,12 +16,14 @@
 <span class="chipm"><span class="dot ${r.kind}"></span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></button>`;
 
   const panel = (c, r) => {
-    const facts = r.facts && r.facts.length
-      ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
+    const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
+    const facts = !(r.facts && r.facts.length) ? ''
+      : r.factsTop ? `<table class="ftable"><tbody>${r.facts.map(([k, v, hi]) => `<tr><th scope="row">${esc(k)}</th><td>${val(v, hi)}</td></tr>`).join('')}</tbody></table>`
+      : `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${val(v, hi)}</dd>`).join('')}</dl>`;
     const groups = r.groups.length
-      ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4>${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
+      ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
-        if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? ` <span class="layer ${esc(layer.toLowerCase())}">${esc(layer)}</span>` : ''}<ul><li>${esc(desc)}</li></ul></li>`;
+        if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase())}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul></li>`;
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
     const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.live ? `<p class="live">${esc(r.live)}</p>` : ''}${r.at ? `<p class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</p>` : ''}${facts}</div></div>`
@@ -36,7 +38,7 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
   document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)} (${esc(c.client)})</a>`).join('');
 
   root.innerHTML = CHAINS.map(c => {
-    const sel = Math.max(0, c.releases.findIndex(r => r.kind !== 'pre'));
+    const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
     return `<section class="chain" id="${c.id}">
 <div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
