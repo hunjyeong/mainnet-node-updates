@@ -8,7 +8,7 @@
   const ref = (c, n) => c.refs === 'eip'
     ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">EIP-${n}</a>`
     : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
-  const links = (c, r) => r.links || [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
+  const links = (c, r) => r.links || !r.tag ? r.links || [] : [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
   const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
@@ -30,8 +30,8 @@
       : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
     return `${top}
-<p class="sum${r.factsTop ? ' wide' : ''}">${esc(r.sum)}</p>${groups}
-<div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`;
+<p class="sum${r.factsTop ? ' wide' : ''}">${esc(r.sum)}</p>${groups}${links(c, r).length ? `
+<div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : ''}`;
   };
 
   const root = document.getElementById('chains');
@@ -75,7 +75,7 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
       Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
       Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
-      Link: links(c, r)[0][1]
+      Link: (links(c, r)[0] || ['', ''])[1]
     })));
     e.detail.setRows('#chains', rows);
   });

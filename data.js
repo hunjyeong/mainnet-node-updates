@@ -5,7 +5,7 @@
 // chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
 //            refs: 'eip'면 항목 번호를 PR 대신 EIP로 링크 (Ethereum)
 //            refUrls: { 번호: URL } eips.ethereum.org에 아직 없는 EIP의 링크
-// release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
+// release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용. links와 tag가 모두 없으면 링크 줄을 표시하지 않음
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
 //              names: factsTop일 때 제목 아래 회색으로 표시하는 CL·EL 업그레이드 이름
