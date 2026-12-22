@@ -123,7 +123,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Blob Parameter Only']],
       at: [['Block', '24,179,383'], ['Epoch', '419,072'], ['Slot', '13,410,304']],
       facts: [['Live on mainnet', '2026-01-07 01:01:11 UTC'], ['Deployment', 'Holešky 2025-10-13 → Sepolia 2025-10-27 → Hoodi 2025-11-12 → Mainnet 2026-01-07'], ['Fork ID', '0x07c9462e'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
-      sum: 'blob 설정값만 바꾸는 두 번째 BPO(Blob Parameter Only) fork. block당 blob 목표가 10개에서 14개로, 최대가 15개에서 21개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 8,346,193에서 11,684,671로 변경. Geth v1.16.7에 Fusaka, BPO1 일정과 함께 포함.',
+      sum: 'blob 설정값만 바꾸는 두 번째 BPO(Blob Parameter Only) fork. block당 blob 목표가 10개에서 14개로, 최대가 15개에서 21개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 8,346,193에서 11,684,671로 변경.',
       groups: [
         ['EIPs', [
           ['Blob Parameter Only Hardforks', [7892],
@@ -137,7 +137,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Blob Parameter Only']],
       at: [['Block', '23,975,778'], ['Epoch', '412,672'], ['Slot', '13,205,504']],
       facts: [['Live on mainnet', '2025-12-09 14:21:11 UTC'], ['Deployment', 'Holešky 2025-10-07 → Sepolia 2025-10-21 → Hoodi 2025-11-05 → Mainnet 2025-12-09'], ['Fork ID', '0xcba2a1c0'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
-      sum: 'Mainnet에 적용된 첫 BPO(Blob Parameter Only) fork. Fusaka 이후 block당 blob 목표가 6개에서 10개로, 최대가 9개에서 15개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 5,007,716에서 8,346,193으로 변경. Geth v1.16.7에 Fusaka, BPO2 일정과 함께 포함.',
+      sum: 'Mainnet에 적용된 첫 BPO(Blob Parameter Only) fork. Fusaka 이후 block당 blob 목표가 6개에서 10개로, 최대가 9개에서 15개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 5,007,716에서 8,346,193으로 변경.',
       groups: [
         ['EIPs', [
           ['Blob Parameter Only Hardforks', [7892],
@@ -151,7 +151,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
       at: [['Block', '23,935,694'], ['Epoch', '411,392'], ['Slot', '13,164,544']],
       facts: [['Live on mainnet', '2025-12-03 21:49:11 UTC'], ['Deployment', 'Holešky 2025-10-01 → Sepolia 2025-10-14 → Hoodi 2025-10-28 → Mainnet 2025-12-03'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
-      sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 upgrade. headliner PeerDAS(EIP-7594)로 각 node가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, L2가 쓰는 데이터 용량을 늘릴 수 있음.\n\nTransaction당 gas 상한, 기본 gas 한도 60M, BPO fork 메커니즘 도입. Geth v1.16.7이 mainnet Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시.',
+      sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 upgrade. headliner PeerDAS(EIP-7594)로 각 node가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, L2가 쓰는 데이터 용량을 늘릴 수 있음.\n\nTransaction당 gas 상한, 기본 gas 한도 60M, BPO fork 메커니즘 도입.',
       groups: [
         ['EIPs', [
           ['PeerDAS - Peer Data Availability Sampling', [7594],
@@ -221,7 +221,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Deneb(CL) + Cancun(EL)']],
       at: [['Block', '19,426,587'], ['Epoch', '269,568'], ['Slot', '8,626,176']],
       facts: [['Live on mainnet', '2024-03-13 13:55:35 UTC'], ['Deployment', 'Goerli 2024-01-17 → Sepolia 2024-01-30 → Holešky 2024-02-07 → Mainnet 2024-03-13'], ['Fork ID', '0x9f3d2254'], ['Geth', 'v1.13.12 (2024-02-09)', 1]],
-      sum: 'L2 확장을 위해 blob transaction을 도입한 upgrade. headliner Proto-danksharding(EIP-4844)으로 L2가 데이터를 blob에 담아 올릴 수 있게 됐고, block당 blob은 목표 3개, 최대 6개로 시작.\n\nGeth v1.13.12가 mainnet Cancun 일정을 넣음.',
+      sum: 'L2 확장을 위해 blob transaction을 도입한 upgrade. headliner Proto-danksharding(EIP-4844)으로 L2가 데이터를 blob에 담아 올릴 수 있게 됐고, block당 blob은 목표 3개, 최대 6개로 시작.',
       groups: [
         ['EIPs', [
           ['Transient storage opcodes', [1153],
@@ -249,7 +249,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Capella(CL) + Shanghai(EL)']],
       at: [['Block', '17,034,870'], ['Epoch', '194,048'], ['Slot', '6,209,536']],
       facts: [['Live on mainnet', '2023-04-12 22:27:35 UTC'], ['Deployment', 'Sepolia 2023-02-28 → Goerli 2023-03-14 → Mainnet 2023-04-12'], ['Fork ID', '0xdce96c2d'], ['Geth', 'v1.11.5 (2023-03-21)', 1]],
-      sum: 'Staking한 ETH의 출금을 가능하게 한 upgrade. validator가 beacon chain에 예치한 ETH와 보상을 execution layer 주소로 출금할 수 있게 됨(EIP-4895). 두 layer가 동시에 활성화된 첫 upgrade이고, execution layer의 활성화 기준이 block 번호에서 timestamp로 바뀜.\n\nCapella(CL)는 전액 출금과 부분 출금, 출금 자격 증명을 BLS에서 execution layer 주소로 바꾸는 메시지(BLSToExecutionChange)를 추가.\n\nGeth v1.11.5가 mainnet Shanghai 일정을 넣음.',
+      sum: 'Staking한 ETH의 출금을 가능하게 한 upgrade. validator가 beacon chain에 예치한 ETH와 보상을 execution layer 주소로 출금할 수 있게 됨(EIP-4895). 두 layer가 동시에 활성화된 첫 upgrade이고, execution layer의 활성화 기준이 block 번호에서 timestamp로 바뀜.\n\nCapella(CL)는 전액 출금과 부분 출금, 출금 자격 증명을 BLS에서 execution layer 주소로 바꾸는 메시지(BLSToExecutionChange)를 추가.',
       groups: [
         ['EIPs', [
           ['Warm COINBASE', [3651],
@@ -269,7 +269,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Bellatrix(CL) + Paris(EL)']],
       at: [['Block', '15,537,394'], ['Epoch', '146,875'], ['Slot', '4,700,013']],
       facts: [['Live on mainnet', 'Paris (EL) 2022-09-15 06:42:59 UTC'], ['Bellatrix (CL)', '2022-09-06 11:34:47 UTC, Epoch 144,896'], ['Deployment', 'Ropsten 2022-06-08 → Sepolia 2022-07-06 → Goerli 2022-08-11 → Mainnet 2022-09-15'], ['Fork ID', '0xf0afd0e3 (Gray Glacier와 동일)'], ['Geth', 'v1.10.23 (2022-08-24)', 1]],
-      sum: 'Ethereum의 합의 방식을 proof-of-work에서 proof-of-stake로 바꾼 upgrade. 기존 mainnet(execution layer)과 2020-12-01부터 따로 운영되던 beacon chain(consensus layer)이 합쳐짐. 채굴이 없어지고 validator가 block을 생성하며, 에너지 소비는 약 99.95% 감소.\n\n두 단계로 활성화됨. Bellatrix(CL)가 정해진 epoch에 먼저 활성화됐고, Paris(EL)는 정해진 시각이나 block 번호가 아니라 누적 난이도(Terminal Total Difficulty) 58750000000000000000000 도달로 활성화됨. 마지막 proof-of-work block은 15,537,393, 첫 proof-of-stake block은 15,537,394.\n\nNode 운영에 execution client와 consensus client가 모두 필요해짐.\n\nGeth v1.10.22가 mainnet 전환 값을 처음 넣었지만 데이터가 유실되는 버그가 있어 v1.10.23으로 대체됨.',
+      sum: 'Ethereum의 합의 방식을 proof-of-work에서 proof-of-stake로 바꾼 upgrade. 기존 mainnet(execution layer)과 2020-12-01부터 따로 운영되던 beacon chain(consensus layer)이 합쳐짐. 채굴이 없어지고 validator가 block을 생성하며, 에너지 소비는 약 99.95% 감소.\n\n두 단계로 활성화됨. Bellatrix(CL)가 정해진 epoch에 먼저 활성화됐고, Paris(EL)는 정해진 시각이나 block 번호가 아니라 누적 난이도(Terminal Total Difficulty) 58750000000000000000000 도달로 활성화됨. 마지막 proof-of-work block은 15,537,393, 첫 proof-of-stake block은 15,537,394.\n\nNode 운영에 execution client와 consensus client가 모두 필요해짐.',
       groups: [
         ['EIPs', [
           ['Upgrade consensus to Proof-of-Stake', [3675],
