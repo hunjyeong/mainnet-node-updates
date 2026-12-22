@@ -41,7 +41,7 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
 
   const root = document.getElementById('chains');
   const label = c => c.client ? `${c.name} (${c.client})` : c.name;
-  document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(label(c))}</a>`).join('');
+  document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('');
 
   root.innerHTML = CHAINS.map(c => {
     const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
