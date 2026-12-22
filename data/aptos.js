@@ -2,9 +2,10 @@
 const APTOS = {
   id: 'aptos',
   name: 'Aptos',
-  client: 'aptos-node',
+  client: 'aptos-core',
   repo: 'aptos-labs/aptos-core',
-  clientUrl: 'https://github.com/aptos-labs/aptos-core/releases?q=aptos-node',
+  specsLabel: 'Node client',
+  specs: [['aptos-core', 'https://github.com/aptos-labs/aptos-core/releases']],
   sources: [],
   scope: '제목에 [Mainnet]이 붙은 release만 넣었습니다. testnet용 -rc, CLI release는 뺐습니다. "비공개 hotfix"는 소스가 공개되지 않은 release이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
   releases: [
