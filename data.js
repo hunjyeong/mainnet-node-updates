@@ -3,6 +3,7 @@
 // releases는 최신순으로 적는다. 화면에서는 왼쪽 사이드바의 맨 위가 최신이고, 폭 900px 미만에서는 가로 줄의 오른쪽이 최신이다. 화면에서 처음 선택되는 버전은 kind가 'pre'나 'plan'이 아닌 첫 항목.
 //
 // chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
+//            status: 카드 위 안내 문구. 문자열이면 문단, 배열이면 목록으로 표시
 //            refs: 'eip'면 항목 번호를 PR 대신 EIP로 링크 (Ethereum)
 //            refUrls: { 번호: URL } eips.ethereum.org에 아직 없는 EIP의 링크
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용. links와 tag가 모두 없으면 링크 줄을 표시하지 않음
