@@ -11,7 +11,7 @@
 //   kind   'up' 예정 업그레이드 | 'fork' 하드포크 | 'bpo' BPO 포크 | 'major' 정기·마이너 릴리스 | 'patch' 패치 | 'hot' 비공개 핫픽스 | 'oss' 핫픽스 공개본 | 'rc' 메인넷 업그레이드 후보 | 'pre' 프리릴리스
 //   tags   [[class, 텍스트]]  class 'inf'는 추정 표시
 //   facts  [[항목, 값, 강조여부]]  운영자에게 필요한 사실
-//   sum    한 줄 요약
+//   sum    요약. 문단을 나누려면 \n\n
 //   groups [[제목, [[내용, [PR 번호...], 한 줄 설명(선택)]...]]]  한 줄 설명은 항목 아래에 따로 표시
 //   tag    릴리스 태그 (링크용)
 //   cmp    비교 범위 'a...b' (선택)
@@ -88,7 +88,7 @@ const CHAINS = [
      links:[['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
      tags:[['major','메인넷 활성화 완료'],['','Fulu(CL) + Osaka(EL)']],
      facts:[['활성화','2025-12-03 21:49:11 UTC'],['epoch · block','411,392 · 23,935,694'],['Fork ID','0x5167e2a6'],['Geth','v1.16.7 (2025-11-04)',1],['주의','v1.16.6 사용 금지 (보안 수정 누락)']],
-     sum:'헤드라이너는 PeerDAS(EIP-7594). 트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시. EIP 13개.',
+     sum:'이더리움의 확장성과 사용자 경험을 크게 개선한 업그레이드. 헤드라이너 PeerDAS(EIP-7594)로 각 노드가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, 레이어 2가 쓰는 데이터 용량을 늘릴 수 있음. 이름은 합의 레이어 업그레이드 Fulu(별 이름)와 실행 레이어 업그레이드 Osaka(Devcon 개최 도시)를 합친 것.\n\n트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시. EIP 13개.',
      groups:[
       ['Execution Layer (Osaka) · 11개',[
         ['eth/69 - history expiry and simpler receipts (변경)',[7642],

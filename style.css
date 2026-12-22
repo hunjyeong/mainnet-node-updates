@@ -45,7 +45,7 @@ section.chain{margin-bottom:clamp(40px,6vw,72px)}
 .facts{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin:0;font-size:15px}
 .facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
 .facts .hi{background:var(--accent-bg);color:var(--accent);padding:0 6px;border-radius:4px}
-.sum{font-size:17px;max-width:72ch;margin:18px 0 6px}
+.sum{white-space:pre-line;font-size:17px;max-width:72ch;margin:18px 0 6px}
 .groups{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px;max-width:90ch}
 .groups h4{margin:0 0 6px;font-size:16px}
 .groups ul{margin:0;padding-left:18px}
