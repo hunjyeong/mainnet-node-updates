@@ -211,10 +211,10 @@ const SOLANA = {
       facts: [['권장 범위', 'Mainnet-beta 10% 채택 권장', 1], ['Testnet·devnet', '권장']],
       sum: '4.4 mainnet upgrade 후보. 스테이크 기준 10%까지만 먼저 올리도록 안내된 버전.',
       groups: [['주요 변경', [
-        ['Streamer: unstaked 연결 3,000개 허용, 전체 포화 시 unstaked를 100 TPS로 제한', [15912]],
-        ['Streamer: unstaked 최대 TPS를 200에서 400으로 상향', [15913]],
-        ['Write cache에 32 slot 유지', [16263]],
-        ['Remote wallet: 더 긴 앱 설정을 반환하는 Ledger 오류 수정', [15853]]]]]
+        ['Streamer: unstaked 연결 한도를 2,000개에서 3,000개로 상향, 전체 포화 시 연결당 보장량은 200 TPS에서 100 TPS로 축소', [15912]],
+        ['Streamer: 포화 상태가 아닐 때 unstaked peer당 한도를 200 TPS에서 400 TPS로 상향', [15913]],
+        ['accounts-db: Alpenglow에서도 write cache에 32 slot을 유지해 storage 읽기 감소', [16263]],
+        ['Remote wallet: 새 버전 Solana 앱이 더 긴 앱 설정을 반환하는 Ledger에서 나던 오류 수정', [15853]]]]]
     },
     {
       v: 'v4.3', d: '2026-09-21', kind: 'major', tag: '', factsTop: true, tags: [], refs: 'simd',
