@@ -11,7 +11,6 @@ const ETHEREUM = {
     ['Forkcast', 'https://forkcast.org/upgrades/']
   ],
   status: '2026-12-21 기준 최신 Geth는 v1.17.11(2026-12-03)이고, 이 버전에 들어간 Glamsterdam 일정은 Hoodi 테스트넷뿐입니다. 메인넷 Glamsterdam 일정이 들어간 Geth 릴리스는 아직 없습니다. 그다음 업그레이드 Hegotá는 ethereum.org 기준 메인넷 2027년 2분기 예상(미확정), 범위 논의 중.',
-  scope: '버전 칩은 네트워크 업그레이드 단위입니다. 날짜는 메인넷 활성화일(UTC)이고, Glamsterdam만 목표일입니다. EIP 목록과 상태는 forkcast와 각 하드포크 Meta EIP(EIP-7773, 7607, 7600, 7569, 8134, 8135)를 대조했고, 제목은 forkcast 표기를 따랐습니다. Geth 버전은 각 GitHub 릴리스 노트에서 확인했습니다.',
   releases: [
     {
       v: 'Glamsterdam', d: '2027-01-26', dl: 'mainnet target (unconfirmed)', kind: 'up', tag: '',
