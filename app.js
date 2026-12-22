@@ -1,19 +1,21 @@
 // data.js의 CHAINS를 읽어 체인별 페이지(버전 칩 + 선택한 버전 요약)를 그린다. 주소의 #체인id가 보여 줄 체인을 정한다.
 {
-  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', plan: 'Planning', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO' };
+  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', plan: 'Planning', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO', live: 'Shipped' };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const gh = repo => 'https://github.com/' + repo;
-  // 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
-  const ref = (c, n) => c.refs === 'eip'
-    ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">EIP-${n}</a>`
+  // 항목 옆 번호 링크: 기본은 PR, refs:'eip'면 EIP 문서, refs:'simd'면 SIMD 문서
+  const num = (c, n) => c.refs === 'eip' ? `EIP-${n}` : c.refs === 'simd' ? `SIMD-${String(n).padStart(4, '0')}` : `#${n}`;
+  const own = (c, r) => r.refs ? { ...c, refs: r.refs } : c; // 릴리스에 refs가 있으면 목록의 refs보다 우선
+  const ref = (c, n) => c.refs
+    ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">${num(c, n)}</a>`
     : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
   const links = (c, r) => r.links || !r.tag ? r.links || [] : [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
-  // 버전 목록의 날짜: '2025-12-03' -> 'Dec 3, 2025'. 연도만 있으면 그대로
+  // 버전 목록의 날짜: '2025-12-03' -> 'Dec 3, 2025', '2025-12' -> 'Dec 2025'. 연도만 있으면 그대로
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const day = d => { const [y, m, n] = d.split('-'); return n ? `${MONTHS[m - 1]} ${+n}, ${y}` : d; };
+  const day = d => { const [y, m, n] = d.split('-'); return n ? `${MONTHS[m - 1]} ${+n}, ${y}` : m ? `${MONTHS[m - 1]} ${y}` : d; };
 
   // EIP 상세 설명: 한 줄 요약 아래에 이 순서로 표시. 값이 없는 항목은 건너뜀
   const DETAIL = [['problem', '기존 문제'], ['fix', '해결한 사항'], ['pros', '장점'], ['cons', '한계']];
@@ -23,7 +25,8 @@
 <span class="chipv">${esc(r.v)}</span>
 <span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(day(r.d))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
 
-  const panel = (c, r) => {
+  const panel = (list, r) => {
+    const c = own(list, r);
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
     const at = r.at ? `<div class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>` : '';
     const facts = !(r.facts && r.facts.length) ? ''
@@ -32,8 +35,8 @@
     const groups = r.groups.length
       ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer, more]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
-        if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase())}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul>${detail(more)}</li>`;
-        return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
+        if (desc) return `<li class="item"><b>${c.refs ? `${refs}${refs ? ': ' : ''}${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase().replace(/ /g, '-'))}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul>${detail(more)}</li>`;
+        return c.refs ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
     const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${facts}</div></div>`
       : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
@@ -48,17 +51,28 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
   document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('');
 
   // 체인 이름 아래 링크 줄: 첫 줄은 저장소, 둘째 줄(rel)은 관련 사이트. 링크가 없으면 줄을 만들지 않음
-  const linkRow = (cls, list) => list.length ? `<div class="${cls}">${list.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : '';
+  const linkRow = (cls, list, name) => {
+    const as = list.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`);
+    return !as.length ? '' : `<div class="${cls}">${name ? `<span>${esc(name)}: ${as.join(', ')}</span>` : as.join('')}</div>`;
+  };
+
+  // 체인 페이지의 목록 카드. upgrades가 있는 체인은 업그레이드 목록을 릴리스 목록 위에 따로 표시
+  const lists = c => (c.upgrades ? [{ ...c.upgrades, id: c.id + '-up', name: c.name, repo: c.repo }] : [])
+    .concat({ ...c, title: c.releasesTitle, note: c.scope });
+  const card = l => {
+    const sel = Math.max(0, l.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
+    return `${l.title ? `<h3 class="ltitle">${esc(l.title)}</h3>
+` : ''}<div class="card"><div class="chips" id="${l.id}-chips" role="tablist" aria-label="${esc(l.title || l.name + ' versions')}"><span class="more">← Older · Latest →</span>${l.releases.map((r, i) => chip(l, r, i, sel)).reverse().join('')}</div>
+<div class="panel" id="${l.id}-panel" role="tabpanel">${panel(l, l.releases[sel])}</div></div>
+${l.note ? `<p class="note">${esc(l.note)}</p>` : ''}`;
+  };
 
   root.innerHTML = CHAINS.map(c => {
-    const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
     return `<section class="chain" id="page-${c.id}" hidden>
 <div class="chead"><h2>${esc(c.name)}</h2>
-${linkRow('src', c.specs || (c.clientUrl ? [[c.client, c.clientUrl]] : []))}${linkRow('src rel', c.sources)}</div>
+${linkRow('src', c.specs || (c.clientUrl ? [[c.client, c.clientUrl]] : []), c.specsLabel)}${linkRow('src rel', c.sources)}</div>
 ${!c.status ? '' : Array.isArray(c.status) ? `<ul class="status">${c.status.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="status">${esc(c.status)}</p>`}
-<div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">← Older · Latest →</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
-<div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
-${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
+${lists(c).map(card).join('')}</section>`;
   }).join('');
 
   const select = (c, list, i) => {
@@ -66,8 +80,8 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
     document.getElementById(c.id + '-panel').innerHTML = panel(c, c.releases[i]);
   };
 
-  CHAINS.forEach(c => {
-    const list = document.querySelector(`#page-${c.id} .chips`);
+  CHAINS.flatMap(lists).forEach(c => {
+    const list = document.getElementById(c.id + '-chips');
     list.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       select(c, list, +b.dataset.i);
@@ -93,9 +107,10 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
     });
     document.title = cur.name + ' · Mainnet Node Updates';
     // 칩이 넘치면 선택된 칩이 가운데 보이도록 스크롤
-    const list = document.querySelector(`#page-${cur.id} .chips`);
-    const on = list.querySelector('[aria-selected=true]').getBoundingClientRect(), box = list.getBoundingClientRect();
-    list.scrollBy({ left: on.left + on.width / 2 - box.left - box.width / 2, behavior: 'instant' });
+    document.querySelectorAll(`#page-${cur.id} .chips`).forEach(list => {
+      const on = list.querySelector('[aria-selected=true]').getBoundingClientRect(), box = list.getBoundingClientRect();
+      list.scrollBy({ left: on.left + on.width / 2 - box.left - box.width / 2, behavior: 'instant' });
+    });
   };
   addEventListener('hashchange', show);
   show();
@@ -119,10 +134,10 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
 
   // Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
   addEventListener('claude:export', e => {
-    const rows = CHAINS.flatMap(c => c.releases.map(r => ({
+    const rows = CHAINS.flatMap(lists).flatMap(c => c.releases.map(r => ({
       Chain: label(c), Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
-      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
+      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(own(c, r), n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
       Link: (links(c, r)[0] || ['', ''])[1]
     })));
     e.detail.setRows('#chains', rows);
