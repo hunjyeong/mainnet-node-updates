@@ -315,7 +315,33 @@ section.chain {
     font-weight: 700;
 }
 
-.ptop .live+.facts {
+.ptop .at {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--mute);
+}
+
+.ptop .at span {
+    white-space: nowrap;
+}
+
+.ptop .at b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+@media (max-width: 480px) {
+    .ptop .at {
+        gap: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+.ptop .live+.facts,
+.ptop .at+.facts {
     grid-template-columns: auto minmax(0, 1fr);
     margin-top: 8px;
 }
