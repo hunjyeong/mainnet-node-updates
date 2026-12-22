@@ -187,7 +187,7 @@ const ETHEREUM = {
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Prague(EL) + Electra(CL)']],
       at: [['Block', '22,431,084'], ['Epoch', '364,032'], ['Slot', '11,649,024']],
       facts: [['Live on mainnet', '2025-05-07 10:05:11 UTC'], ['Deployment', 'Holešky 2025-02-24 → Sepolia 2025-03-05 → Hoodi 2025-03-26 → Mainnet 2025-05-07'], ['Fork ID', '0xc376cf8b'], ['Geth', 'v1.15.9 (2025-04-21) or later', 1]],
-      sum: '계정 추상화, validator 운영 개선, blob 확장을 도입한 upgrade. 일반 계정(EOA)이 smart contract 기능을 쓸 수 있고(EIP-7702), validator의 최대 유효 잔고가 2,048 ETH로 늘고(EIP-7251) 입금과 출금 처리가 개선됨(EIP-6110, EIP-7002). L2 데이터용 blob은 block당 목표 3개에서 6개, 최대 6개에서 9개로 늘어남(EIP-7691).\n\nGeth v1.15.9가 mainnet Prague 일정을 넣었고, v1.15.10도 Pectra 추종에 적합하다고 명시. v1.15.11은 Pectra 추종에 필수 아님.',
+      sum: '계정 추상화, validator 운영 개선, blob 확장을 도입한 upgrade. 일반 계정(EOA)이 smart contract 기능을 쓸 수 있고(EIP-7702), validator의 최대 유효 잔고가 2,048 ETH로 늘고(EIP-7251) 입금과 출금 처리가 개선됨(EIP-6110, EIP-7002). L2 데이터용 blob은 block당 목표 3개에서 6개, 최대 6개에서 9개로 늘어남(EIP-7691).',
       groups: [
         ['EIPs', [
           ['Precompile for BLS12-381 curve operations', [2537],
