@@ -114,10 +114,11 @@ const SOLANA = {
     ]
   },
   releasesTitle: 'Agave Releases',
+  topLinks: true,
   refUrls: SIMD_URLS,
   releases: [
     {
-      v: 'v4.5.1', d: '2026-12-16', kind: 'pre', tag: 'v4.5.1', cmp: 'v4.5.0...v4.5.1',
+      v: 'v4.5.1', d: '2026-12-16', kind: 'pre', tag: 'v4.5.1',
       tags: [['pre', 'Pre-release'], ['', 'Mainnet 권장 문구 없음']],
       facts: [['GitHub 표시', 'Pre-release'], ['권장 범위', '노트에 없음']],
       sum: 'v4.5.0 이후 backport 묶음. Slot당 entry 바이트 예산을 절반으로 줄이는 runtime 변경이 들어 있음. Release 노트에 채택 권장 문구가 없고 GitHub에 pre-release로 표시됨.',
@@ -128,7 +129,7 @@ const SOLANA = {
         ['accounts-db: write cache 메모리 사용량 metric을 더 정확하게 집계, metric 이름 변경', [17454]]]]]
     },
     {
-      v: 'v4.5.0', d: '2026-12-08', kind: 'major', tag: 'v4.5.0', cmp: 'v4.5.0-rc.1...v4.5.0',
+      v: 'v4.5.0', d: '2026-12-08', kind: 'major', tag: 'v4.5.0',
       tags: [['major', '안정 release · 4.5 첫 버전'], ['', 'GitHub Latest']],
       facts: [['권장 범위', 'Mainnet 일반 채택 권장 (general adoption)', 1], ['Testnet·devnet', '권장']],
       sum: '4.5 계열 첫 안정판. solana.com/upgrades는 2026년 12월 예정인 "Solana 2.0" upgrade의 지원 client를 Agave v4.5로 표기. Validator 명령과 CLI에 호환성이 깨지는 변경이 있음.',
@@ -159,7 +160,7 @@ const SOLANA = {
       ]
     },
     {
-      v: 'v4.5.0-rc.1', d: '2026-11-27', kind: 'rc', tag: 'v4.5.0-rc.1', cmp: 'v4.5.0-rc.0...v4.5.0-rc.1',
+      v: 'v4.5.0-rc.1', d: '2026-11-27', kind: 'rc', tag: 'v4.5.0-rc.1',
       tags: [['', 'Mainnet upgrade 후보']],
       facts: [['권장 범위', 'Mainnet-beta 20% 채택 권장', 1], ['Testnet·devnet', '권장']],
       sum: '4.5 mainnet upgrade 후보. 스테이크 기준 20%까지만 먼저 올리도록 안내된 버전.',
@@ -170,7 +171,7 @@ const SOLANA = {
         ['Vendored quinn crate 갱신', [17132]]]]]
     },
     {
-      v: 'v4.4.2', d: '2026-11-27', kind: 'patch', tag: 'v4.4.2', cmp: 'v4.4.1...v4.4.2',
+      v: 'v4.4.2', d: '2026-11-27', kind: 'patch', tag: 'v4.4.2',
       tags: [['', 'Patch']],
       facts: [['권장 범위', 'Mainnet 일반 채택 권장', 1]],
       sum: '4.4 계열 patch. RPC endpoint 하나가 --full-rpc-api 필요로 바뀜.',
@@ -180,14 +181,14 @@ const SOLANA = {
         ['Vendored quinn crate 갱신', [17131]]]]]
     },
     {
-      v: 'v4.4.1', d: '2026-11-05', kind: 'patch', tag: 'v4.4.1', cmp: 'v4.4.0...v4.4.1',
+      v: 'v4.4.1', d: '2026-11-05', kind: 'patch', tag: 'v4.4.1',
       tags: [['', 'Patch'], ['', 'Solana 1.0 지원 client']],
       facts: [['권장 범위', 'Mainnet 일반 채택 권장', 1], ['Testnet·devnet', '권장']],
       sum: 'solana.com/upgrades가 2026년 11월 출시된 "Solana 1.0"의 지원 client로 표기한 버전.',
       groups: [['변경', [['SVM: 계정 로딩에 ProgramData 크기 하한(loaderv3_programdata_size_floor) 적용', [16775]]]]]
     },
     {
-      v: 'v4.4.0', d: '2026-10-28', kind: 'major', tag: 'v4.4.0', cmp: 'v4.4.0-rc.1...v4.4.0',
+      v: 'v4.4.0', d: '2026-10-28', kind: 'major', tag: 'v4.4.0',
       tags: [['major', '안정 release · 4.4 첫 버전']],
       facts: [['권장 범위', 'Mainnet 일반 채택 권장', 1], ['Testnet·devnet', '권장']],
       sum: '4.4 계열 첫 안정판. 외부 scheduler 인터페이스 버전이 올라가 연결된 scheduler는 갱신이 필요함.',
@@ -206,7 +207,7 @@ const SOLANA = {
       ]
     },
     {
-      v: 'v4.4.0-rc.1', d: '2026-10-26', kind: 'rc', tag: 'v4.4.0-rc.1', cmp: 'v4.4.0-beta.1...v4.4.0-rc.1',
+      v: 'v4.4.0-rc.1', d: '2026-10-26', kind: 'rc', tag: 'v4.4.0-rc.1',
       tags: [['', 'Mainnet upgrade 후보']],
       facts: [['권장 범위', 'Mainnet-beta 10% 채택 권장', 1], ['Testnet·devnet', '권장']],
       sum: '4.4 mainnet upgrade 후보. 스테이크 기준 10%까지만 먼저 올리도록 안내된 버전.',
@@ -218,7 +219,7 @@ const SOLANA = {
     },
     {
       v: 'v4.3', d: '2026-09-21', kind: 'major', tag: '', factsTop: true, tags: [], refs: 'simd',
-      links: [['Release schedule', 'https://github.com/anza-xyz/agave/wiki/v4.3-Release-Schedule']],
+      relTags: ['v4.3.0', 'v4.3.2'],
       facts: [['Mainnet', 'Recommended for general adoption 2026-09-21'], ['Releases', 'v4.3.0 (2026-09-18), latest v4.3.2 (2026-10-15)'], ['Feature gates', 'All listed gates active on mainnet since 2026-12-09']],
       sum: '합의 프로토콜을 TowerBFT에서 Alpenglow로 바꾼 버전. 확정 시간 목표는 12.8초에서 약 150ms로 단축.',
       groups: [
@@ -236,7 +237,7 @@ const SOLANA = {
     },
     {
       v: 'v4.2', d: '2026-08-11', kind: 'major', tag: '', factsTop: true, tags: [], refs: 'simd',
-      links: [['Release schedule', 'https://github.com/anza-xyz/agave/wiki/v4.2-Release-Schedule']],
+      relTags: ['v4.2.0', 'v4.2.1', 'v4.2.2'],
       facts: [['Mainnet', 'Recommended for general adoption 2026-08-11'], ['Releases', 'v4.2.0 (2026-08-07), latest v4.2.2 (2026-08-28)'], ['Feature gates', 'All listed gates active on mainnet since 2026-10-09']],
       sum: 'Slot 시간을 절반으로 줄이고, transaction 최대 크기를 늘리고, rent 인하를 시작한 버전.',
       groups: [
@@ -252,7 +253,7 @@ const SOLANA = {
     },
     {
       v: 'v4.1', d: '2026-06-29', kind: 'major', tag: '', factsTop: true, tags: [], refs: 'simd',
-      links: [['Release schedule', 'https://github.com/anza-xyz/agave/wiki/v4.1-Release-Schedule']],
+      relTags: ['v4.1.0', 'v4.1.1', 'v4.1.2'],
       facts: [['Mainnet', 'Recommended for general adoption 2026-06-29'], ['Releases', 'v4.1.0 (2026-06-26), latest v4.1.2 (2026-07-10)'], ['Feature gates', 'All listed gates active on mainnet since 2026-07-29']],
       sum: 'Block 용량을 늘리고 Alpenglow 전환에 필요한 validator 등록 절차를 추가한 버전. 기능 분류는 solana.com/upgrades 기준이며, 일부는 이전 버전부터 지원됨 (SIMD-0286 v3.0.0, SIMD-0266 v3.1.7, SIMD-0302와 SIMD-0388 v4.0.0).',
       groups: [

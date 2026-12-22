@@ -10,7 +10,15 @@
   const ref = (c, n) => c.refs
     ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">${num(c, n)}</a>`
     : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
-  const links = (c, r) => r.links || !r.tag ? r.links || [] : [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
+  const relUrl = (c, tag) => `${gh(c.repo)}/releases/tag/${encodeURIComponent(tag)}`;
+  // topLinks 체인: 버전 제목 아래에 GitHub release 링크. relTags가 있으면 그 태그를 모두 나열
+  const relLinks = (c, r) => !c.topLinks ? [] : r.relTags ? r.relTags.map(t => [t, relUrl(c, t)]) : r.tag ? [['GitHub release', relUrl(c, r.tag)]] : [];
+  const relRow = (c, r) => {
+    const as = relLinks(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`);
+    return as.length ? `<div class="rlinks">${r.relTags ? 'GitHub releases: ' : ''}${as.join(', ')}</div>` : '';
+  };
+  // 나머지 체인: 상세 맨 아래의 링크 줄
+  const links = (c, r) => c.topLinks || !r.tag ? [] : [['Release notes', relUrl(c, r.tag)]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
   // 버전 목록의 날짜: '2025-12-03' -> 'Dec 3, 2025', '2025-12' -> 'Dec 2025'. 연도만 있으면 그대로
@@ -38,8 +46,8 @@
         if (desc) return `<li class="item"><b>${c.refs ? `${refs}${refs ? ': ' : ''}${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase().replace(/ /g, '-'))}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul>${detail(more)}</li>`;
         return c.refs ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
-    const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${facts}</div></div>`
-      : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
+    const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${relRow(c, r)}${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${facts}</div></div>`
+      : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${relRow(c, r)}<div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
     return `${top}
 <p class="sum${r.factsTop ? ' wide' : ''}">${esc(r.sum)}</p>${groups}${links(c, r).length ? `
@@ -138,7 +146,7 @@ ${lists(c).map(card).join('')}</section>`;
       Chain: label(c), Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
       Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(own(c, r), n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
-      Link: (links(c, r)[0] || ['', ''])[1]
+      Link: (relLinks(c, r).concat(links(c, r))[0] || ['', ''])[1]
     })));
     e.detail.setRows('#chains', rows);
   });

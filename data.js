@@ -9,9 +9,11 @@
 //            status: 카드 위 안내 문구. 문자열이면 문단, 배열이면 목록으로 표시
 //            refs: 항목 번호를 PR 대신 'eip'면 EIP(Ethereum), 'simd'면 SIMD(Solana upgrades)로 링크
 //            upgrades: { title, refs, refUrls, note, releases } 릴리스 목록 위에 따로 표시하는 네트워크 업그레이드 목록 (Solana). releases 형식은 아래와 같음
+//            topLinks: true면 상세 맨 아래 링크 줄 대신 버전 제목 아래에 GitHub release 링크를 표시 (Solana)
 //            releasesTitle: upgrades가 있을 때 릴리스 목록의 제목
 //            refUrls: { 번호: URL } eips.ethereum.org에 아직 없는 EIP의 링크. SIMD는 모두 여기에 적음
-// release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용. links와 tag가 모두 없으면 링크 줄을 표시하지 않음
+// release 선택 필드 dl: 날짜 뒤 문구(기본 'published')
+//              relTags: ['v4.3.0', ...] topLinks 체인에서 여러 release를 묶은 항목일 때 링크할 태그 목록
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
 //              refs: 이 릴리스에만 적용하는 refs (Agave v4.1~v4.3: 'simd')

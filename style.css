@@ -378,6 +378,11 @@ section.chain {
     margin-top: 6px
 }
 
+.rlinks {
+    font-size: 15px;
+    margin-top: 6px
+}
+
 .tag {
     display: inline-block;
     font-size: 13px;
