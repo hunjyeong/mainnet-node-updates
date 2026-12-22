@@ -35,6 +35,8 @@ const SIMD_URLS = {
   743: SIMD + 'blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md',
   759: SIMD + 'blob/main/proposals/0759-typed-transaction-signers.md'
 };
+// Agave Releases 기준: Mainnet 권장 문구가 있는 release와 최신 pre-release만 넣는다. alpha·beta와 "Testnet·Devnet 권장"만 적힌 release는 뺀다.
+// v4.3, v4.2, v4.1의 날짜는 release schedule의 mainnet 일반 채택 권장일, Breaking 항목은 CHANGELOG 기준이다.
 const SOLANA = {
   id: 'solana',
   name: 'Solana',
@@ -54,12 +56,10 @@ const SOLANA = {
     ['Solana Changelog', 'https://solana.com/changelog']
   ],
   status: 'status.solana.com 기준 2026-12-21 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
-  scope: 'Mainnet 권장 문구가 있는 release(stable, Mainnet-beta upgrade 후보)와 최신 pre-release만 넣었습니다. alpha·beta, 그리고 "Testnet·Devnet 권장"만 적힌 v4.5.0-rc.0은 뺐습니다. v4.3, v4.2, v4.1은 patch별 내역 대신 mainnet에 적용된 기능을 정리했고, 날짜는 release schedule의 mainnet 일반 채택 권장일입니다. Breaking 항목은 CHANGELOG 기준입니다. 날짜 없는 epoch은 Vortex(app.vx.tools) 기준입니다.',
   upgrades: {
     title: 'Network Upgrades',
     refs: 'simd',
     refUrls: SIMD_URLS,
-    note: '기능 상태는 2026-12-22 solana.com/upgrades, testnet 대기 목록은 Feature Gate Tracker 2026-12-17 수정본 기준. SIMD-0500의 epoch은 Vortex(app.vx.tools) 기준.',
     releases: [
       {
         v: 'Solana 3.0', title: 'Solana 3.0 Upgrade', d: '2027-02', dl: 'expected', kind: 'plan', tag: '', factsTop: true, tags: [],
