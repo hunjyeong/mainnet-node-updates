@@ -1,6 +1,7 @@
 :root {
     color-scheme: light;
     --bg: #fff;
+    --top: #f4f5f8;
     --ink: #1b1f27;
     --mute: #5a6270;
     --line: #e1e4ea;
@@ -17,6 +18,7 @@
 :root[data-theme=dark] {
     color-scheme: dark;
     --bg: #12151b;
+    --top: #181c24;
     --ink: #e8eaf0;
     --mute: #a0a8b8;
     --line: #2d333f;
@@ -83,7 +85,7 @@ button:focus-visible {
     justify-content: space-between;
     gap: 12px;
     padding: 10px clamp(16px, 2vw, 28px);
-    background: var(--card);
+    background: var(--top);
     border-bottom: 1px solid var(--line)
 }
 
@@ -135,7 +137,8 @@ button:focus-visible {
 .langs {
     display: flex;
     border: 1px solid var(--line);
-    border-radius: 10px
+    border-radius: 10px;
+    background: var(--card)
 }
 
 .langs button[aria-pressed=true] {
@@ -147,7 +150,8 @@ button:focus-visible {
     width: 42px;
     height: 42px;
     border: 1px solid var(--line);
-    border-radius: 10px
+    border-radius: 10px;
+    background: var(--card)
 }
 
 .theme svg {
@@ -176,19 +180,20 @@ button:focus-visible {
 }
 
 .chainbar {
-    padding: 14px clamp(16px, 2vw, 28px);
+    padding: 10px clamp(16px, 2vw, 28px);
     border-bottom: 1px solid var(--line)
 }
 
 .jump a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 34px;
+    padding: 0 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--card);
     color: var(--ink);
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none
 }
@@ -209,39 +214,19 @@ section.chain {
 }
 
 .chead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
     margin-bottom: 14px
 }
 
 .chead h2 {
     font-size: clamp(30px, 4vw, 44px);
-    margin: 0
-}
-
-.chead .client {
-    font-size: 20px;
-    color: var(--mute)
-}
-
-.chead a.client {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px
-}
-
-.chead a.client:hover {
-    color: var(--accent)
+    margin: 0 0 8px
 }
 
 .chead .src {
-    margin-left: auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    font-size: 14px
+    gap: 4px 16px;
+    font-size: 15px
 }
 
 .card {
@@ -535,6 +520,10 @@ section.chain {
     font-size: 15px
 }
 
+.sum.wide+.groups li {
+    font-size: 17px
+}
+
 .groups .item {
     margin: 10px 0
 }
@@ -616,10 +605,6 @@ ul.status li+li {
 @media(max-width:640px) {
     .ptop {
         grid-template-columns: minmax(0, 1fr)
-    }
-
-    .chead .src {
-        margin-left: 0
     }
 }
 

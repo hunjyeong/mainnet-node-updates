@@ -12,7 +12,8 @@ const ETHEREUM = {
   sources: [
     ['Roadmap', 'https://ethereum.org/roadmap/'],
     ['Forkcast', 'https://forkcast.org/upgrades/'],
-    ['Ethereum forks', 'https://ethereum.org/ethereum-forks/']
+    ['Ethereum forks', 'https://ethereum.org/ethereum-forks/'],
+    ['All EIPs', 'https://eips.ethereum.org/all']
   ],
   status: [
     '최신 Geth v1.17.11 (2026-12-03)',
@@ -241,6 +242,40 @@ const ETHEREUM = {
             'epoch당 새로 활성화되는 validator 수의 상한을 8로 제한', 'CL'],
           ['BLOBBASEFEE opcode', [7516],
             '현재 block의 blob 기본 수수료를 반환하는 opcode', 'EL']], 'Included 9']
+      ]
+    },
+    {
+      v: 'Shapella', title: 'Shapella Upgrade', names: 'Capella (CL) + Shanghai (EL)', d: '2023-04-12', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
+      tags: [['major', 'Mainnet 활성화 완료'], ['', 'Capella(CL) + Shanghai(EL)']],
+      at: [['Block', '17,034,870'], ['Epoch', '194,048'], ['Slot', '6,209,536']],
+      facts: [['Live on mainnet', '2023-04-12 22:27:35 UTC'], ['Deployment', 'Sepolia 2023-02-28 → Goerli 2023-03-14 → Mainnet 2023-04-12'], ['Fork ID', '0xdce96c2d'], ['Geth', 'v1.11.5 (2023-03-21)', 1]],
+      sum: 'Staking한 ETH의 출금을 가능하게 한 upgrade. validator가 beacon chain에 예치한 ETH와 보상을 execution layer 주소로 출금할 수 있게 됨(EIP-4895). 두 layer가 동시에 활성화된 첫 upgrade이고, execution layer의 활성화 기준이 block 번호에서 timestamp로 바뀜.\n\nCapella(CL)는 전액 출금과 부분 출금, 출금 자격 증명을 BLS에서 execution layer 주소로 바꾸는 메시지(BLSToExecutionChange)를 추가.\n\nGeth v1.11.5가 mainnet Shanghai 일정을 넣음.',
+      groups: [
+        ['EIPs', [
+          ['Warm COINBASE', [3651],
+            'Transaction 시작 시 COINBASE(block 수수료를 받는 주소)를 이미 접근한 주소로 처리해 접근 gas를 낮춤', 'EL'],
+          ['PUSH0 instruction', [3855],
+            '상수 0을 스택에 넣는 opcode', 'EL'],
+          ['Limit and meter initcode', [3860],
+            'Contract 생성 코드(initcode)의 최대 크기를 49,152바이트로 제한하고 32바이트마다 gas 2를 부과', 'EL'],
+          ['Beacon chain push withdrawals as operations', [4895],
+            'Beacon chain의 validator 출금을 execution layer 주소의 잔액 증가로 반영. gas 비용 없음', 'EL'],
+          ['Deprecate SELFDESTRUCT', [6049],
+            'SELFDESTRUCT를 사용 중단 예정으로 공지. 이 upgrade에서 동작은 바뀌지 않음', 'EL']], 'Included 5']
+      ]
+    },
+    {
+      v: 'The Merge', title: 'The Merge', names: 'Bellatrix (CL) + Paris (EL)', d: '2022-09-15', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
+      tags: [['major', 'Mainnet 활성화 완료'], ['', 'Bellatrix(CL) + Paris(EL)']],
+      at: [['Block', '15,537,394'], ['Epoch', '146,875'], ['Slot', '4,700,013']],
+      facts: [['Live on mainnet', 'Paris (EL) 2022-09-15 06:42:59 UTC'], ['Bellatrix (CL)', '2022-09-06 11:34:47 UTC, Epoch 144,896'], ['Deployment', 'Ropsten 2022-06-08 → Sepolia 2022-07-06 → Goerli 2022-08-11 → Mainnet 2022-09-15'], ['Fork ID', '0xf0afd0e3 (Gray Glacier와 동일)'], ['Geth', 'v1.10.23 (2022-08-24)', 1]],
+      sum: 'Ethereum의 합의 방식을 proof-of-work에서 proof-of-stake로 바꾼 upgrade. 기존 mainnet(execution layer)과 2020-12-01부터 따로 운영되던 beacon chain(consensus layer)이 합쳐짐. 채굴이 없어지고 validator가 block을 생성하며, 에너지 소비는 약 99.95% 감소.\n\n두 단계로 활성화됨. Bellatrix(CL)가 정해진 epoch에 먼저 활성화됐고, Paris(EL)는 정해진 시각이나 block 번호가 아니라 누적 난이도(Terminal Total Difficulty) 58750000000000000000000 도달로 활성화됨. 마지막 proof-of-work block은 15,537,393, 첫 proof-of-stake block은 15,537,394.\n\nNode 운영에 execution client와 consensus client가 모두 필요해짐.\n\nGeth v1.10.22가 mainnet 전환 값을 처음 넣었지만 데이터가 유실되는 버그가 있어 v1.10.23으로 대체됨.',
+      groups: [
+        ['EIPs', [
+          ['Upgrade consensus to Proof-of-Stake', [3675],
+            'Proof-of-work를 폐지하고 beacon chain 기반 proof-of-stake로 교체. block 구조, block 처리, fork choice 규칙을 이에 맞게 변경', 'EL'],
+          ['Supplant DIFFICULTY opcode with PREVRANDAO', [4399],
+            'DIFFICULTY opcode(0x44)가 난이도 대신 beacon chain의 난수 값(RANDAO)을 반환하게 하고 이름을 PREVRANDAO로 변경', 'EL']], 'Included 2']
       ]
     }
   ]
