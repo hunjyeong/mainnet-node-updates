@@ -76,7 +76,8 @@ const ETHEREUM = {
       v: 'Fusaka', title: 'Fusaka Upgrade', d: '2025-12-03', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
-      facts: [['활성화', '2025-12-03 21:49:11 UTC'], ['epoch · block', '411,392 · 23,935,694'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1], ['주의', 'v1.16.6 사용 금지 (보안 수정 누락)']],
+      live: 'Live on mainnet since Dec 3, 2025.',
+      facts: [['Block', '23,935,694'], ['Epoch', '411,392'], ['Slot', '13,164,544'], ['Activation', '2025-12-03 21:49:11 UTC'], ['Deployment', 'Holešky 2025-10-01 → Sepolia 2025-10-14 → Hoodi 2025-10-28 → Mainnet 2025-12-03'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1], ['Warning', 'Do not use v1.16.6 (missing security fix)']],
       sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 업그레이드. 헤드라이너 PeerDAS(EIP-7594)로 각 노드가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, 레이어 2가 쓰는 데이터 용량을 늘릴 수 있음.\n\n트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시.',
       groups: [
         ['EIPs', [
@@ -109,26 +110,38 @@ const ETHEREUM = {
       ]
     },
     {
-      v: 'Pectra', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '',
+      v: 'Pectra', title: 'Pectra Upgrade', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       links: [['Forkcast', 'https://forkcast.org/upgrade/pectra/'], ['EIP-7600 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7600'], ['Geth v1.15.9', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.15.9']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Prague(EL) + Electra(CL)']],
-      facts: [['활성화', '2025-05-07 10:05:11 UTC'], ['epoch · block', '364,032 · 22,431,084'], ['Geth', 'v1.15.9 (2025-04-21) 이상', 1], ['blob target·max', '6 · 9 (EIP-7691)']],
-      sum: 'EOA에 코드 설정(EIP-7702), 검증자 최대 유효 잔고 상향(EIP-7251), blob 처리량 증가(EIP-7691) 포함. Geth v1.15.9가 메인넷 Prague 일정을 넣었고, v1.15.10도 Pectra 추종에 적합하다고 명시. v1.15.11은 Pectra 추종에 필수 아님. EIP 12개.',
+      live: 'Live on mainnet since May 7, 2025.',
+      facts: [['Block', '22,431,084'], ['Epoch', '364,032'], ['Slot', '11,649,024'], ['Activation', '2025-05-07 10:05:11 UTC'], ['Deployment', 'Holešky 2025-02-24 → Sepolia 2025-03-05 → Hoodi 2025-03-26 → Mainnet 2025-05-07'], ['Fork ID', '0xc376cf8b'], ['Geth', 'v1.15.9 (2025-04-21) or later', 1], ['Blob target · max', '6 · 9 (EIP-7691)']],
+      sum: '계정 추상화, 검증자 운영 개선, blob 확장을 도입한 업그레이드. 일반 계정(EOA)이 스마트 컨트랙트 기능을 쓸 수 있고(EIP-7702), 검증자의 최대 유효 잔고가 2,048 ETH로 늘고(EIP-7251) 입금과 출금 처리가 개선됨(EIP-6110, EIP-7002). 레이어 2 데이터용 blob은 블록당 목표 3개에서 6개, 최대 6개에서 9개로 늘어남(EIP-7691).\n\nGeth v1.15.9가 메인넷 Prague 일정을 넣었고, v1.15.10도 Pectra 추종에 적합하다고 명시. v1.15.11은 Pectra 추종에 필수 아님.',
       groups: [
-        ['Core · 10개', [
-          ['Precompile for BLS12-381 curve operations', [2537]],
-          ['Serve historical block hashes from state', [2935]],
-          ['Supply validator deposits on chain', [6110]],
-          ['Execution layer triggerable withdrawals', [7002]],
-          ['Increase the MAX_EFFECTIVE_BALANCE', [7251]],
-          ['Move committee index outside Attestation', [7549]],
-          ['Increase calldata cost', [7623]],
-          ['General purpose execution layer requests', [7685]],
-          ['Blob throughput increase', [7691]],
-          ['Set Code for EOAs', [7702]]]],
-        ['Other · 2개', [
-          ['Add blob schedule to EL config files', [7840]],
-          ['eth/69 - history expiry and simpler receipts · Pectra에서는 선택(MAY), 다음 업그레이드까지 지원 필수(MUST)', [7642]]]]
+        ['EIPs', [
+          ['Precompile for BLS12-381 curve operations', [2537],
+            'BLS12-381 곡선 연산과 BLS 서명 검증을 효율적으로 처리하는 프리컴파일', 'EL'],
+          ['Serve historical block hashes from state', [2935],
+            '최근 8,191개 블록 해시를 시스템 컨트랙트 저장소에 보관', 'EL'],
+          ['Supply validator deposits on chain', [6110],
+            '검증자 입금 목록을 실행 블록에 직접 포함해 합의 레이어의 입금 투표를 없앰', 'EL'],
+          ['Execution layer triggerable withdrawals', [7002],
+            '출금 자격 증명(0x01) 소유자가 검증자 키 없이 실행 레이어에서 출금과 검증자 종료를 요청', 'EL'],
+          ['Increase the MAX_EFFECTIVE_BALANCE', [7251],
+            '검증자 최대 유효 잔고를 32 ETH에서 2,048 ETH로 상향하고 최소 스테이킹 32 ETH는 유지', 'CL'],
+          ['Move committee index outside Attestation', [7549],
+            '서명 대상 메시지에서 위원회 인덱스를 빼 같은 내용의 합의 투표를 묶어 집계', 'CL'],
+          ['Increase calldata cost', [7623],
+            '데이터 위주 트랜잭션의 calldata 비용을 바이트당 4/16에서 10/40 gas로 올려 최대 블록 크기를 축소', 'EL'],
+          ['eth/69 - history expiry and simpler receipts', [7642],
+            '노드가 보유한 블록 범위를 알리고, P2P 메시지에서 총 난이도와 영수증의 Bloom 필드를 제거. Pectra에서는 선택(MAY), 다음 업그레이드까지 지원 필수(MUST)', 'EL'],
+          ['General purpose execution layer requests', [7685],
+            '컨트랙트가 만든 요청을 실행 레이어에서 합의 레이어로 전달하는 공통 형식', 'EL'],
+          ['Blob throughput increase', [7691],
+            '블록당 blob 목표를 3개에서 6개, 최대를 6개에서 9개로 상향', 'EL'],
+          ['Set Code for EOAs', [7702],
+            'EOA가 기존 스마트 컨트랙트 코드에 실행을 위임하도록 설정하는 트랜잭션 유형', 'EL'],
+          ['Add blob schedule to EL config files', [7840],
+            '포크별 blob 목표·최대 개수와 수수료 조정 계수를 실행 클라이언트 설정 파일에 추가', 'EL']], 'Included 12']
       ]
     },
     {
