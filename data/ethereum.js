@@ -77,7 +77,7 @@ const ETHEREUM = {
       links: [['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
       facts: [['활성화', '2025-12-03 21:49:11 UTC'], ['epoch · block', '411,392 · 23,935,694'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1], ['주의', 'v1.16.6 사용 금지 (보안 수정 누락)']],
-      sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 업그레이드. 헤드라이너 PeerDAS(EIP-7594)로 각 노드가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, 레이어 2가 쓰는 데이터 용량을 늘릴 수 있음.\n\n트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시. EIP 13개.',
+      sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 업그레이드. 헤드라이너 PeerDAS(EIP-7594)로 각 노드가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, 레이어 2가 쓰는 데이터 용량을 늘릴 수 있음.\n\n트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시.',
       groups: [
         ['EIPs', [
           ['PeerDAS - Peer Data Availability Sampling', [7594],
