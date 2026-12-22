@@ -395,11 +395,13 @@ section.chain {
 }
 
 .layer.el {
-    color: var(--accent)
+    color: var(--accent);
+    background: var(--accent-bg);
 }
 
 .layer.cl {
-    color: var(--warn)
+    color: var(--warn);
+    background: var(--warn-bg);
 }
 
 .groups .item .pr {
