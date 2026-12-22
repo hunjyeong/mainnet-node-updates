@@ -11,7 +11,12 @@ const ETHEREUM = {
     ['Roadmap', 'https://ethereum.org/roadmap/'],
     ['Forkcast', 'https://forkcast.org/upgrades/']
   ],
-  status: '2026-12-22 기준 최신 Geth는 v1.17.11(2026-12-03)이고, 이 버전에 들어간 Glamsterdam 일정은 Sepolia와 Hoodi 테스트넷뿐입니다. 메인넷 Glamsterdam 일정이 들어간 Geth 릴리스는 아직 없습니다. 그다음 업그레이드 Hegotá는 ethereum.org 기준 메인넷 2027년 2분기 예상(미확정), 범위 논의 중.',
+  status: [
+    '최신 Geth v1.17.11 (2026-12-03)',
+    'Geth에 들어간 Glamsterdam 일정은 Sepolia와 Hoodi뿐',
+    'Hegotá 메인넷은 2027년 2분기 예상, 미확정',
+    'Hegotá 범위 논의 중'
+  ],
   releases: [
     {
       v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,

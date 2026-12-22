@@ -624,6 +624,14 @@ section.chain {
     background: var(--chip)
 }
 
+ul.status {
+    padding-left: 32px
+}
+
+ul.status li+li {
+    margin-top: 4px
+}
+
 @media(max-width:640px) {
     .ptop {
         grid-template-columns: minmax(0, 1fr)
