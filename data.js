@@ -9,11 +9,10 @@
 //            status: 카드 위 안내 문구. 문자열이면 문단, 배열이면 목록으로 표시
 //            refs: 항목 번호를 PR 대신 'eip'면 EIP(Ethereum), 'simd'면 SIMD(Solana upgrades)로 링크
 //            upgrades: { title, refs, refUrls, note, releases } 릴리스 목록 위에 따로 표시하는 네트워크 업그레이드 목록 (Solana). releases 형식은 아래와 같음
-//            topLinks: true면 상세 맨 아래 링크 줄 대신 버전 제목 아래에 GitHub release 링크를 표시 (Solana)
 //            releasesTitle: upgrades가 있을 때 릴리스 목록의 제목
 //            refUrls: { 번호: URL } eips.ethereum.org에 아직 없는 EIP의 링크. SIMD는 모두 여기에 적음
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published')
-//              relTags: ['v4.3.0', ...] topLinks 체인에서 여러 release를 묶은 항목일 때 링크할 태그 목록
+//              relTags: ['v4.3.0', ...] 여러 release를 묶은 항목일 때 링크할 태그 목록
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
 //              refs: 이 릴리스에만 적용하는 refs (Agave v4.1~v4.3: 'simd')
@@ -28,7 +27,6 @@
 //   sum    요약. 문단을 나누려면 \n\n
 //   groups [[제목, [[내용, [PR 번호...], 한 줄 설명(선택), 'EL'|'CL'|'EL+CL' 또는 SIMD 상태(선택), 상세 설명(선택)]...], 제목 아래 작은 글씨(선택)]]  제목이 ''면 작은 글씨만 표시. 한 줄 설명은 항목 아래, EL/CL은 제목 옆 박스로 표시
 //          상세 설명은 { problem: 기존 문제, fix: 해결한 사항, pros: 장점, cons: 한계 }. 한 줄 설명 아래에 이 순서로 표시
-//   tag    릴리스 태그 (링크용)
-//   cmp    비교 범위 'a...b' (선택)
+//   tag    릴리스 태그. 버전 제목 아래에 GitHub release 링크로 표시
 
 const CHAINS = [ETHEREUM, SOLANA, APTOS];

@@ -114,7 +114,6 @@ const SOLANA = {
     ]
   },
   releasesTitle: 'Agave Releases',
-  topLinks: true,
   refUrls: SIMD_URLS,
   releases: [
     {
