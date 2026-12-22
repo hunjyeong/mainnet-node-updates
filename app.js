@@ -24,8 +24,10 @@ const panel = (c, r) => {
         if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b><ul><li>${esc(desc)}</li></ul></li>`;
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
-  return `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
-${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>
+  const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.v)}</h3>${facts}</div></div>`
+    : `<div class="ptop"><div><h3>${esc(r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
+${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
+  return `${top}
 <p class="sum">${esc(r.sum)}</p>${groups}
 <div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`;
 };

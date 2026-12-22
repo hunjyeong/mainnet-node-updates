@@ -5,6 +5,7 @@
 // chain 필드 clientUrl: 체인 이름 옆 클라이언트 이름(예: aptos-node)에 거는 링크
 //            refs: 'eip'면 항목 번호를 PR 대신 EIP로 링크 (Ethereum)
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
+//              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표시
 // release 필드
 //   v      버전 (태그 이름)
 //   d      GitHub 릴리스 게시일 (YYYY-MM-DD)
@@ -84,7 +85,7 @@ const CHAINS = [
      facts:[['활성화','2025-12-09 14:21:11 UTC'],['epoch','412,672'],['blob target·max','6 → 10 · 9 → 15',1],['Geth','v1.16.7에 포함 (Fusaka와 함께)']],
      sum:'첫 BPO 포크. Fusaka 이후 blob 용량만 올림. Base fee update fraction 8,346,193.',
      groups:[['EIP',[['Hardfork Meta - BPO1',[8134]],['Blob Parameter Only Hardforks',[7892]]]]]},
-    {v:'Fusaka', d:'2025-12-03', dl:'mainnet activation', kind:'fork', tag:'',
+    {v:'Fusaka', d:'2025-12-03', dl:'mainnet activation', kind:'fork', tag:'', factsTop:true,
      links:[['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
      tags:[['major','메인넷 활성화 완료'],['','Fulu(CL) + Osaka(EL)']],
      facts:[['활성화','2025-12-03 21:49:11 UTC'],['epoch · block','411,392 · 23,935,694'],['Fork ID','0x5167e2a6'],['Geth','v1.16.7 (2025-11-04)',1],['주의','v1.16.6 사용 금지 (보안 수정 누락)']],

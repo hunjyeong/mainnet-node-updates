@@ -43,6 +43,7 @@ section.chain{margin-bottom:clamp(40px,6vw,72px)}
 .tag.up{background:var(--warn-bg);color:var(--warn)}
 .tag.pre,.tag.inf{background:transparent;border:1px dashed var(--mute);color:var(--mute)}
 .facts{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin:0;font-size:15px}
+.ptop h3+.facts{grid-template-columns:auto minmax(0,1fr);margin-top:14px}
 .facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
 .facts .hi{background:var(--accent-bg);color:var(--accent);padding:0 6px;border-radius:4px}
 .sum{white-space:pre-line;font-size:17px;max-width:72ch;margin:18px 0 6px}
