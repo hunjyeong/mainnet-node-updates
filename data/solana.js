@@ -1,18 +1,154 @@
-// Solana(Agave) 릴리스 데이터. 필드 설명은 ../data.js 맨 위 주석에 있다.
+// Solana 업그레이드(upgrades)와 Agave 릴리스(releases) 데이터. 필드 설명은 ../data.js 맨 위 주석에 있다.
+const SIMD = 'https://github.com/solana-foundation/solana-improvement-documents/';
 const SOLANA = {
   id: 'solana',
   name: 'Solana',
   client: 'Agave',
   repo: 'anza-xyz/agave',
-  clientUrl: 'https://github.com/anza-xyz/agave/releases',
+  specsLabel: 'Node client',
+  specs: [
+    ['Agave', 'https://github.com/anza-xyz/agave/releases'],
+    ['Firedancer', 'https://github.com/firedancer-io/firedancer/releases']
+  ],
   sources: [
     ['Agave CHANGELOG (v4.5)', 'https://github.com/anza-xyz/agave/blob/v4.5/CHANGELOG.md'],
     ['Solana Upgrades', 'https://solana.com/upgrades'],
+    ['Feature Gate Tracker', 'https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule'],
+    ['SIMDs', 'https://github.com/solana-foundation/solana-improvement-documents'],
     ['Solana Status', 'https://status.solana.com/'],
     ['Solana Changelog', 'https://solana.com/changelog']
   ],
   status: 'status.solana.com 기준 2026-12-21 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
   scope: 'Mainnet 권장 문구가 있는 release(stable, Mainnet-beta upgrade 후보)와 최신 pre-release만 넣었습니다. alpha·beta, 그리고 "Testnet·Devnet 권장"만 적힌 v4.5.0-rc.0은 뺐습니다.',
+  upgrades: {
+    title: 'Network upgrades',
+    refs: 'simd',
+    refUrls: {
+      219: SIMD + 'blob/main/proposals/0219-stricter-abi-and-runtime-constraints.md',
+      266: SIMD + 'blob/main/proposals/0266-efficient-token-program.md',
+      268: SIMD + 'blob/main/proposals/0268-raise-cpi-nesting-limit.md',
+      286: SIMD + 'blob/main/proposals/0286-raise-block-limits-to-100M.md',
+      290: SIMD + 'blob/main/proposals/0290-relax-fee-payer-constraint.md',
+      296: SIMD + 'blob/main/proposals/0296-larger-transactions.md',
+      302: SIMD + 'blob/main/proposals/0302-bn254-g2-syscalls.md',
+      326: SIMD + 'blob/main/proposals/0326-alpenglow.md',
+      357: SIMD + 'blob/main/proposals/0357-alpenglow_validator_admission_ticket.md',
+      385: SIMD + 'blob/main/proposals/0385-transaction-v1.md',
+      387: SIMD + 'blob/main/proposals/0387-bls-pubkey-management-in-vote-account.md',
+      388: SIMD + 'blob/main/proposals/0388-bls12-381-syscalls.md',
+      437: SIMD + 'blob/main/proposals/0437-incremental-rent-reduction.md',
+      460: SIMD + 'blob/main/proposals/0460-virtual-address-space-adjustments.md',
+      500: SIMD + 'blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md',
+      504: SIMD + 'blob/main/proposals/0504-stricter-shred-validation.md',
+      529: SIMD + 'blob/main/proposals/0529-big-integer-modexp-syscall.md',
+      550: SIMD + 'blob/main/proposals/0550-double-disinflation.md',
+      525: SIMD + 'pull/525',
+      565: SIMD + 'blob/main/proposals/0565-secp256r1-syscalls.md',
+      567: SIMD + 'blob/main/proposals/0567-cu-optimized-ata-program.md',
+      582: SIMD + 'blob/main/proposals/0582-instruction-cpi-limit.md',
+      596: SIMD + 'blob/main/proposals/0596-increase-txv1-account-lock-limit-to-96.md',
+      607: SIMD + 'blob/main/proposals/0607-remove-runtime-float-ops.md',
+      648: SIMD + 'blob/main/proposals/0648-loaderv3-unbounded-instruction-data.md',
+      670: SIMD + 'blob/main/proposals/0670-abiv1-invoke-signed-v2.md',
+      683: SIMD + 'blob/main/proposals/0683-input-metadata-vm-registers-r3-r5.md',
+      684: SIMD + 'blob/main/proposals/0684-loader-v3-allow-prefunded-programdata.md',
+      685: SIMD + 'blob/main/proposals/0685-loader-v3-remove-extend-program.md',
+      688: SIMD + 'blob/main/proposals/0688-single-program-runtime-environment.md',
+      690: SIMD + 'blob/main/proposals/0690-hash-validation-in-program-upgrades.md',
+      743: SIMD + 'blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md',
+      759: SIMD + 'blob/main/proposals/0759-typed-transaction-signers.md'
+    },
+    note: '기능 상태는 2026-12-22 solana.com/upgrades, testnet 대기 목록은 Feature Gate Tracker 2026-12-17 수정본 기준. SIMD-0500과 날짜 없는 epoch은 Vortex(app.vx.tools) 기준.',
+    releases: [
+      {
+        v: 'Solana 3.0', title: 'Solana 3.0 Upgrade', d: '2027-02', dl: 'expected', kind: 'plan', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet (planned)', 'Feb 2027'], ['Agave', 'v5.0 (no release candidate yet)'], ['Firedancer', 'v27.01']],
+        sum: 'Agave에서 읽기용 RPC를 떼어내고 post-quantum 서명 transaction을 추가하는 upgrade. 모두 개발 중.',
+        groups: [
+        ['Features', [
+          ['Typed Transaction Signers', [759], '새 v2 transaction 형식으로 Ed25519 외의 서명 방식을 허용. 첫 방식은 post-quantum 서명 ML-DSA-44', 'Not scheduled'],
+          ['128 Accounts per V1 Transaction', [743], 'V1 transaction의 계정 한도를 96개에서 128개로 확대. SIMD-0596이 먼저 활성화돼야 함', 'Not scheduled'],
+          ['RPC 2.0 and Agave RPC Removal', [], 'Agave v5.0이 읽기 method 31개의 제공을 중단하고 RPC 2.0(Cloudbreak, Superbank)이 대신 제공할 계획. 자체 RPC node 운영자는 v5.0으로 올리기 전에 이전 필요. Feature gate 없이 node upgrade 시점에 적용', 'No feature gate']], 'Planned 3']
+        ]
+      },
+      {
+        v: 'Solana 2.0', title: 'Solana 2.0 Upgrade', d: '2026-12', dl: 'expected', kind: 'up', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet (planned)', 'Dec 2026 (feature activation not before 2026-12-14)'], ['Agave', 'v4.5 (recommended for general adoption 2026-12-08)'], ['Firedancer', 'v26.12']],
+        sum: 'Rent 인하, CPI 비용 절감, SOL 인플레이션 감소 가속, 프로그램 배포 간소화를 묶은 upgrade. 이 upgrade의 기능 중 mainnet에서 활성화된 것은 아직 없음.\n\nTestnet queue는 Feature Gate Tracker의 testnet 활성화 대기 목록에 있다는 뜻이고, Not scheduled는 그 목록에 아직 없다는 뜻.',
+        groups: [
+        ['SIMDs', [
+          ['Raise CPI Nesting Limit', [268], '프로그램 간 중첩 호출(CPI) 깊이를 4단계에서 8단계로 확대', 'Not scheduled'],
+          ['Relax Fee-Payer Constraint', [290], '수수료 지불 계정이 유효하지 않은 transaction이 있어도 block 전체를 거부하지 않고 그 transaction만 실행하지 않음', 'Testnet queue'],
+          ['Alpenglow Fast Leader Handover', [326], 'Leader가 부모 block의 인증을 기다리지 않고 block 생성을 시작. 한 slot에 bank가 둘 이상 생길 수 있어 Geyser 수신 측은 slot과 bank_id로 구분해야 함', 'Not scheduled'],
+          ['Incremental Rent Reduction (step 4)', [437], '바이트당 rent를 2,575에서 1,322 lamports로 인하', 'Testnet queue'],
+          ['Incremental Rent Reduction (step 5)', [437], '바이트당 rent를 1,322에서 696 lamports로 인하. 최초 6,960 대비 90% 감소', 'Not scheduled'],
+          ['Stricter Shred Validation', [504], '유효하지 않은 shred를 거르는 규칙을 명문화해 client 간 동작을 통일', 'Testnet queue'],
+          ['Big Integer ModExp Syscall', [529], '큰 정수의 모듈러 거듭제곱 syscall 추가. 프로그램에서 RSA 서명을 검증할 수 있음', 'Testnet queue'],
+          ['Double Disinflation Rate', [550], 'SOL 인플레이션율의 연간 감소 폭을 15%에서 30%로 확대', 'Testnet queue'],
+          ['secp256r1 Curve Syscalls', [565], 'secp256r1 곡선 연산 syscall 추가. 프로그램에서 passkey 서명을 직접 검증할 수 있음', 'Testnet queue'],
+          ['CU-optimized ATA Program', [567], 'Associated Token Account 프로그램을 같은 주소에서 compute unit을 평균 81% 덜 쓰는 구현으로 교체', 'Testnet queue'],
+          ['Early Detection of Instruction Trace Overflow', [582], 'Instruction 64개 한도를 넘는 transaction을 더 일찍 실패 처리', 'Not scheduled'],
+          ['Increase V1 Transaction Account Limit to 96', [596], 'V1 transaction의 계정 한도를 64개에서 96개로 확대. Legacy와 v0은 64개 유지', 'Not scheduled'],
+          ['Remove Floating Point from Runtime', [607], '인플레이션과 rent 계산을 부동소수점에서 정수 연산으로 교체', 'Testnet queue'],
+          ['Unbound LoaderV3 Instruction Data', [648], '프로그램 배포 instruction의 1,232 바이트 제한을 없애 배포에 필요한 transaction 수를 줄임', 'Not scheduled'],
+          ['ABIv1 invoke_signed V2 Syscall', [670], '계정 정보 전달 방식을 개선한 새 CPI syscall로 메모리 부담을 줄임', 'Not scheduled'],
+          ['Pass ABIv1 Input Metadata in Registers r3-r5', [683], '입력 정보를 VM register로 넘겨 프로그램이 위치를 계산하거나 길이를 읽지 않게 함', 'Not scheduled'],
+          ['Loader V3: Allow Prefunded ProgramData', [684], 'ProgramData 주소에 미리 입금된 SOL이 있어도 배포를 허용', 'Not scheduled'],
+          ['Loader V3: Remove ExtendProgram', [685], 'ExtendProgram instruction 제거. 활성화 후 호출하면 실패하며, Upgrade가 크기를 자동 조정', 'Testnet queue'],
+          ['Single Program Runtime Environment', [688], '배포 검증 기준을 다음 slot이 아닌 현재 slot의 runtime 환경으로 변경', 'Not scheduled'],
+          ['Hash Validation in Program Upgrades', [690], 'Core BPF 프로그램의 이전과 upgrade에 hash 검증 단계 추가', 'Testnet queue']], 'SIMDs 19 (SIMD-0437 has two steps)']
+        ]
+      },
+      {
+        v: 'Solana 1.0', title: 'Solana 1.0 Upgrade', d: '2026-11', dl: 'shipped', kind: 'live', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet', 'Shipped Nov 2026, all features active since 2026-12-10'], ['Agave', 'v4.4.1'], ['Firedancer', 'v26.10.8']],
+        sum: '계정 데이터 복사를 없애고 새 프로그램 배포를 sBPFv3로 통일한 upgrade.',
+        groups: [
+        ['Features', [
+          ['Virtual Address Space Adjustments', [460], '프로그램의 모든 메모리 접근을 검사. 계정 범위를 벗어난 읽기 등 규칙을 어긴 instruction은 실패. Epoch 1096 (2026-11-24) 활성화', 'Live'],
+          ['Account Data Direct Mapping', [219], '계정 데이터를 복사하지 않고 VM에 직접 연결해 instruction당 최대 4번의 복사를 제거. Epoch 1097 (2026-11-25) 활성화', 'Live'],
+          ['sBPFv3 Programs', [500], '새 배포와 upgrade는 sBPFv3로 빌드한 프로그램만 허용. 이미 배포된 프로그램은 계속 동작. Epoch 1111 (2026-12-10) 활성화', 'Live']], 'Live 3']
+        ]
+      },
+      {
+        v: 'Agave 4.3', title: 'Agave 4.3 Upgrade', d: '2026-10', dl: 'shipped', kind: 'live', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet', 'Shipped Oct 2026, all features active since 2026-12-09'], ['Agave', 'v4.3']],
+        sum: '합의 프로토콜을 TowerBFT에서 Alpenglow로 바꾼 upgrade. 확정 시간 목표는 12.8초에서 약 150ms로 단축.',
+        groups: [
+        ['Features', [
+          ['Alpenglow', [326], 'Validator가 투표를 transaction 대신 직접 주고받아 1~2회 투표로 block을 확정. Epoch 1064 (2026-10-21) 활성화', 'Live'],
+          ['Incremental Rent Reduction (step 3)', [437], '바이트당 rent를 5,080에서 2,575 lamports로 인하. Epoch 1110 (2026-12-09) 활성화', 'Live']], 'Live 2']
+        ]
+      },
+      {
+        v: 'Agave 4.2', title: 'Agave 4.2 Upgrade', d: '2026-08', dl: 'shipped', kind: 'live', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet', 'Shipped Aug 2026, all features active since 2026-10-09'], ['Agave', 'v4.2']],
+        sum: 'Slot 시간을 절반으로 줄이고 transaction 최대 크기를 늘린 upgrade.',
+        groups: [
+        ['Features', [
+          ['Larger Transaction Sizes', [296, 385], 'V1 transaction 형식을 추가해 최대 크기를 1,232에서 4,096 바이트로 확대. Epoch 1035 (2026-09-15) 활성화', 'Live'],
+          ['Incremental Rent Reduction (steps 1-2)', [437], '바이트당 rent를 6,960에서 5,080 lamports로 인하. Epoch 1028 (2026-09-03), epoch 1033 (2026-09-11) 활성화', 'Live'],
+          ['Reduced Slot Times', [525], 'Slot 시간을 400ms에서 200ms로 네 단계에 걸쳐 단축. 마지막 단계는 epoch 1053 (2026-10-09) 적용. Epoch는 약 48시간에서 24시간으로, blockhash 만료는 약 60초에서 30초로 짧아짐', 'Live']], 'Live 3']
+        ]
+      },
+      {
+        v: 'Agave 4.1', title: 'Agave 4.1 Upgrade', d: '2026-05', dl: 'shipped', kind: 'live', tag: '', factsTop: true, tags: [],
+        facts: [['Mainnet', 'Shipped May 2026, all features active since 2026-07-29'], ['Agave', 'v4.1']],
+        sum: 'Block 용량을 늘리고 Alpenglow 전환에 필요한 validator 등록 절차를 추가한 upgrade.',
+        groups: [
+        ['Features', [
+          ['Optimized Token Program (p-token)', [266], 'Token 프로그램을 compute unit을 95~98% 덜 쓰는 구현으로 교체. Epoch 971 활성화', 'Live'],
+          ['100M CU Blocks', [286], 'Block당 compute unit 한도를 60M에서 100M으로 확대. Epoch 1009 (2026-07-29) 활성화', 'Live'],
+          ['BN254 G2 Syscalls', [302], '영지식 증명 검증에 쓰는 BN254 G2 연산 syscall 추가. Epoch 985 활성화', 'Live'],
+          ['Validator Admission Ticket', [357], 'BLS 공개키를 등록한 상위 2,000개 validator만 합의에 참여. Alpenglow 활성화 이후 epoch마다 vote 계정에서 0.8 SOL 차감. Epoch 1006 (2026-07-22) 활성화', 'Live'],
+          ['BLS Pubkey Management in Vote Account', [387], 'Vote 계정에 BLS 공개키를 등록하는 기능 추가. Epoch 999 (2026-07-08) 활성화', 'Live'],
+          ['BLS12-381 Syscalls', [388], 'BLS12-381 곡선 연산 syscall 추가. Epoch 986 활성화', 'Live'],
+          ['XDP on Solana', [], 'Kernel의 network 처리를 우회해 block 전파를 빠르게 함. 프로토콜 변경이 아니라 Agave 설정이며 4.2부터 기본으로 켜짐', 'No feature gate']], 'Live 7']
+        ]
+      }
+    ]
+  },
+  releasesTitle: 'Agave releases',
   releases: [
     {
       v: 'v4.5.1', d: '2026-12-16', kind: 'pre', tag: 'v4.5.1', cmp: 'v4.5.0...v4.5.1',
@@ -47,10 +183,7 @@ const SOLANA = {
           ['폐기 예정: getProgramAccounts, getLargestAccounts, getSupply, getTokenLargestAccounts, getTokenAccountsByOwner, getTokenAccountsByDelegate, /v0/circulating-supply', []],
           ['getAccountInfo, getMultipleAccounts를 --full-rpc-api 없이도 제공', []],
           ['getFeeForMessage가 메시지만으로 수수료 계산', []],
-          ['Block 수익 공유가 켜지면 getBlock, getInflationReward에 block 보상 별도 표기', []]]],
-        ['Solana 2.0에 묶인 기능 (solana.com/upgrades)', [
-          ['Reduced Rent 4~5단계: 바이트당 696 lamports, 기능 활성화 대기', []],
-          ['CPI 비용 절감, SOL 디스인플레이션 가속, 패스키·RSA 검증 등은 개발 중', []]]]
+          ['Block 수익 공유가 켜지면 getBlock, getInflationReward에 block 보상 별도 표기', []]]]
       ]
     },
     {
@@ -78,13 +211,8 @@ const SOLANA = {
       v: 'v4.4.1', d: '2026-11-05', kind: 'patch', tag: 'v4.4.1', cmp: 'v4.4.0...v4.4.1',
       tags: [['', 'Patch'], ['', 'Solana 1.0 지원 클라이언트']],
       facts: [['권장 범위', 'Mainnet 일반 채택 권장', 1], ['Testnet·devnet', '권장']],
-      sum: 'solana.com/upgrades가 2026년 11월 출시된 "Solana 1.0"의 지원 클라이언트로 표기한 버전. 그 묶음의 Account Data Direct Mapping은 mainnet 적용, sBPFv3 프로그램 의무화는 기능 활성화 대기.',
-      groups: [
-        ['변경', [['SVM: 계정 로딩 시 ProgramData 크기 하한 적용', [16775]]]],
-        ['Solana 1.0에 묶인 기능 (solana.com/upgrades)', [
-          ['Account Data Direct Mapping: validator가 계정 데이터를 복사하지 않음, mainnet 적용', []],
-          ['sBPFv3: 새 프로그램 배포는 sBPFv3만 허용, 기존 프로그램은 계속 동작, 활성화 대기', []]]]
-      ]
+      sum: 'solana.com/upgrades가 2026년 11월 출시된 "Solana 1.0"의 지원 클라이언트로 표기한 버전.',
+      groups: [['변경', [['SVM: 계정 로딩 시 ProgramData 크기 하한 적용', [16775]]]]]
     },
     {
       v: 'v4.4.0', d: '2026-10-28', kind: 'major', tag: 'v4.4.0', cmp: 'v4.4.0-rc.1...v4.4.0',
