@@ -19,7 +19,7 @@
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
     const facts = !(r.facts && r.facts.length) ? ''
       : r.factsTop ? `<table class="ftable"><tbody>${r.facts.map(([k, v, hi]) => `<tr><th scope="row">${esc(k)}</th><td>${val(v, hi)}</td></tr>`).join('')}</tbody></table>`
-      : `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${val(v, hi)}</dd>`).join('')}</dl>`;
+        : `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${val(v, hi)}</dd>`).join('')}</dl>`;
     const groups = r.groups.length
       ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
