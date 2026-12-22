@@ -8,7 +8,7 @@
 ## 파일
 
 - `index.html` 페이지 뼈대
-- `style.css` 스타일 (라이트/다크 자동)
+- `style.css` 스타일 (라이트 테마 고정, 글꼴 Pretendard)
 - `data.js` 체인·릴리스 데이터 (`CHAINS` 배열). 내용 갱신은 이 파일만 고치면 된다.
 - `app.js` 렌더링과 버전 칩 동작
 
