@@ -531,3 +531,48 @@ section.chain {
         scroll-behavior: smooth
     }
 }
+
+/* 넓은 화면: 버전 목록을 왼쪽 사이드바로, 최신을 맨 위에 표시 */
+@media (min-width: 900px) {
+    .card {
+        display: grid;
+        grid-template-columns: 216px minmax(0, 1fr);
+        overflow: clip
+    }
+
+    .chips {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        gap: 2px;
+        max-height: 100vh;
+        overflow: hidden auto;
+        padding: 16px 12px;
+        border-bottom: 0;
+        scroll-snap-type: none
+    }
+
+    .chips .more {
+        display: none
+    }
+
+    .chips button {
+        border-color: transparent;
+        background: transparent
+    }
+
+    .chips button:hover {
+        background: var(--chip)
+    }
+
+    .chips button[aria-selected=true] {
+        background: var(--accent-bg);
+        border-color: transparent
+    }
+
+    .panel {
+        border-left: 1px solid var(--line)
+    }
+}

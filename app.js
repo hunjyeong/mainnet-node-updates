@@ -63,9 +63,11 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
       select(c, list, +b.dataset.i);
     });
     list.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      // 넓은 화면은 세로 목록(위가 최신), 좁은 화면은 가로 줄(오른쪽이 최신)
+      const step = { ArrowUp: -1, ArrowRight: -1, ArrowDown: 1, ArrowLeft: 1 }[e.key];
+      if (!step) return;
       const cur = +list.querySelector('[aria-selected=true]').dataset.i;
-      const n = Math.min(c.releases.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? -1 : 1)));
+      const n = Math.min(c.releases.length - 1, Math.max(0, cur + step));
       select(c, list, n);
       const b = list.querySelector(`[data-i="${n}"]`); b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       e.preventDefault();
