@@ -6,6 +6,7 @@
   const gh = repo => 'https://github.com/' + repo;
   // 항목 옆 번호 링크: 기본은 PR, refs:'eip'면 EIP 문서, refs:'simd'면 SIMD 문서
   const num = (c, n) => c.refs === 'eip' ? `EIP-${n}` : c.refs === 'simd' ? `SIMD-${String(n).padStart(4, '0')}` : `#${n}`;
+  const own = (c, r) => r.refs ? { ...c, refs: r.refs } : c; // 릴리스에 refs가 있으면 목록의 refs보다 우선
   const ref = (c, n) => c.refs
     ? `<a class="pr" href="${esc((c.refUrls || {})[n] || `https://eips.ethereum.org/EIPS/eip-${n}`)}">${num(c, n)}</a>`
     : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
@@ -24,7 +25,8 @@
 <span class="chipv">${esc(r.v)}</span>
 <span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(day(r.d))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
 
-  const panel = (c, r) => {
+  const panel = (list, r) => {
+    const c = own(list, r);
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
     const at = r.at ? `<div class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>` : '';
     const facts = !(r.facts && r.facts.length) ? ''
@@ -135,7 +137,7 @@ ${lists(c).map(card).join('')}</section>`;
     const rows = CHAINS.flatMap(lists).flatMap(c => c.releases.map(r => ({
       Chain: label(c), Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
-      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(c, n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
+      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(own(c, r), n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
       Link: (links(c, r)[0] || ['', ''])[1]
     })));
     e.detail.setRows('#chains', rows);

@@ -14,6 +14,7 @@
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용. links와 tag가 모두 없으면 링크 줄을 표시하지 않음
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
+//              refs: 이 릴리스에만 적용하는 refs (Agave v4.1~v4.3: 'simd')
 //              names: factsTop일 때 제목 아래 회색으로 표시하는 CL·EL 업그레이드 이름
 //              at: factsTop일 때 표 첫 행의 값 아래에 한 줄로 표시하는 [이름, 값] 목록 (Block, Epoch, Slot)
 // release 필드
