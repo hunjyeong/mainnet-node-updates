@@ -540,6 +540,10 @@ section.chain {
     font-size: 15px
 }
 
+.sum.wide+.groups li {
+    font-size: 17px
+}
+
 .groups .item {
     margin: 10px 0
 }
