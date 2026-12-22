@@ -652,16 +652,6 @@ section.chain {
     white-space: nowrap
 }
 
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    font-size: 14px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line)
-}
-
 .note {
     color: var(--mute);
     font-size: 14px;

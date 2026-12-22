@@ -1,4 +1,6 @@
 // Aptos(aptos-node) 릴리스 데이터. 필드 설명은 ../data.js 맨 위 주석에 있다.
+// 기준: 제목에 [Mainnet]이 붙은 release만 넣는다. testnet용 -rc와 CLI release는 뺀다. 제목 표기가 없는 v1.50.2-hotfix는 '추정'으로 표시.
+// 날짜는 GitHub release의 게시일(published_at, UTC)이다. 태그의 commit 날짜와 다르다.
 const APTOS = {
   id: 'aptos',
   name: 'Aptos',
@@ -7,7 +9,6 @@ const APTOS = {
   specsLabel: 'Node client',
   specs: [['aptos-core', 'https://github.com/aptos-labs/aptos-core/releases']],
   sources: [],
-  scope: '제목에 [Mainnet]이 붙은 release만 넣었습니다. testnet용 -rc, CLI release는 뺐습니다. "비공개 hotfix"는 소스가 공개되지 않은 release이고, 며칠 뒤 같은 번호의 공개본에서 변경 내용이 드러납니다.',
   releases: [
     {
       v: 'v1.50.2-hotfix', d: '2026-12-16', kind: 'hot', tag: 'aptos-node-v1.50.2-hotfix',
@@ -17,7 +18,7 @@ const APTOS = {
       groups: []
     },
     {
-      v: 'v1.50.1', d: '2026-11-13', kind: 'major', tag: 'aptos-node-v1.50.1', cmp: 'aptos-node-v1.49.8...aptos-node-v1.50.1',
+      v: 'v1.50.1', d: '2026-11-13', kind: 'major', tag: 'aptos-node-v1.50.1',
       tags: [['major', '정기 release'], ['', 'v1.49.8 → v1.50.1']],
       facts: [['Validator', 'YES', 1], ['Fullnode', 'YES', 1]],
       sum: 'v1.50 계열 첫 mainnet release. hot state snapshot 동기화, 합의 안정성 수정, VM gas·보안 강화 포함. node 운영과 관련된 항목만 추림.',
@@ -29,13 +30,14 @@ const APTOS = {
           ['Block 경계 단위로 체인 재생·백업·복원', [20757, 20774, 20812]]]],
         ['합의', [
           ['Commit 투표를 전체 LedgerInfo와 대조', [20335]],
-          ['복구용 secret share 저장', [20469]],
+          ['복구용 secret share 저장 (v1.49.1에 먼저 포함)', [20469]],
           ['Epoch 종료 block을 종료 전에 commit', [20350]],
-          ['buffer manager 유입 backpressure 제거', [20738]],
+          ['buffer manager 유입 backpressure 제거 (v1.49.8에 먼저 포함)', [20738]],
           ['잘못된 자기 랜덤 share로 인한 crash 수정', [20852]]]],
         ['Move VM · gas', [
-          ['BCS 역직렬화 값 node 과금', [20433]],
-          ['Closure type tag 과금, type tag cache 크기 추적', [20581, 20683]],
+          ['BCS 역직렬화 값 node 과금 (v1.49.1에 먼저 포함)', [20433]],
+          ['Closure type tag 과금 (v1.49.1에 먼저 포함)', [20581]],
+          ['Type tag cache 크기 추적 (v1.49.2에 먼저 포함)', [20683]],
           ['high-limit 초과분 gas 가격 과금', [20929]],
           ['참조 aliasing 강화', [20439]],
           ['온체인 최소 bytecode 버전으로 모듈 배포 제한', [20721]],
@@ -52,7 +54,7 @@ const APTOS = {
       ]
     },
     {
-      v: 'v1.49.8', d: '2026-11-04', kind: 'oss', tag: 'aptos-node-v1.49.8', cmp: 'aptos-node-v1.49.6...aptos-node-v1.49.8',
+      v: 'v1.49.8', d: '2026-11-04', kind: 'oss', tag: 'aptos-node-v1.49.8',
       tags: [['', 'Hotfix 공개본']], facts: [],
       sum: 'v1.49.8-hotfix의 오픈소스 공개본.',
       groups: [['변경', [['합의: buffer manager 유입 backpressure 제거', [20871]], ['VM: 1.49.8 수정사항 반영', [20870]]]]]
@@ -64,7 +66,7 @@ const APTOS = {
       sum: '소스 미공개. hotfix commit 771cd05. 내용은 이후 v1.49.8에서 공개됨.', groups: []
     },
     {
-      v: 'v1.49.6', d: '2026-10-16', kind: 'oss', tag: 'aptos-node-v1.49.6', cmp: 'aptos-node-v1.49.5...aptos-node-v1.49.6',
+      v: 'v1.49.6', d: '2026-10-16', kind: 'oss', tag: 'aptos-node-v1.49.6',
       tags: [['', 'Hotfix 공개본']], facts: [],
       sum: 'v1.49.6-hotfix의 오픈소스 공개본.', groups: [['변경', [['Mempool 수정', [20767]]]]]
     },
@@ -75,18 +77,18 @@ const APTOS = {
       sum: '소스 미공개. 내용은 이후 v1.49.6에서 공개됨(mempool 수정).', groups: []
     },
     {
-      v: 'v1.49.5', d: '2026-10-07', kind: 'patch', tag: 'aptos-node-v1.49.5', cmp: 'aptos-node-v1.49.4...aptos-node-v1.49.5',
+      v: 'v1.49.5', d: '2026-10-07', kind: 'patch', tag: 'aptos-node-v1.49.5',
       tags: [['', 'Patch']], facts: [],
       sum: 'DKG(분산 키 생성) 재시도 버그 수정.', groups: [['변경', [['Chunky DKG transcript 가져오기 재시도 수정', [20708]]]]]
     },
     {
-      v: 'v1.49.4', d: '2026-10-07', kind: 'patch', tag: 'aptos-node-v1.49.4', cmp: 'aptos-node-v1.49.2...aptos-node-v1.49.4',
+      v: 'v1.49.4', d: '2026-10-07', kind: 'patch', tag: 'aptos-node-v1.49.4',
       tags: [['', 'Patch']], facts: [],
       sum: 'DKG 관련 수정 2건. v1.49.5와 같은 날 게시.',
       groups: [['변경', [['Chunky DKG의 validator set 변경 처리 수정', [20694]], ['재시작 시 현재 epoch DKG 상태 복구', [20701]]]]]
     },
     {
-      v: 'v1.49.2', d: '2026-10-06', kind: 'oss', tag: 'aptos-node-v1.49.2', cmp: 'aptos-node-v1.49.1...aptos-node-v1.49.2',
+      v: 'v1.49.2', d: '2026-10-06', kind: 'oss', tag: 'aptos-node-v1.49.2',
       tags: [['', 'Hotfix 공개본']], facts: [],
       sum: 'v1.49.2-hotfix의 오픈소스 공개본.', groups: [['변경', [['VM: type tag cache 크기 추적', [20687]]]]]
     },
@@ -98,15 +100,21 @@ const APTOS = {
     },
     {
       v: 'v1.49.1', d: '2026-09-23', kind: 'major', tag: 'aptos-node-v1.49.1',
-      tags: [['major', '정기 release'], ['', 'v1.48.6 → v1.49.1']],
+      tags: [['major', '정기 release'], ['', 'Hotfix 공개본'], ['', 'v1.48.6 → v1.49.1']],
       facts: [['Upgrade 대상', '노트에 표시 없음']],
-      sum: 'v1.49 계열 첫 mainnet release이자 v1.49.1-hotfix의 공개본. gas 스케줄 v49, Block-STM v2 기본 활성화, 암호화 transaction 관련 합의 변경 포함.',
+      sum: 'v1.49.1-hotfix의 오픈소스 공개본이자 v1.49 계열에서 소스가 공개된 첫 mainnet release. gas 스케줄 v49, Block-STM v2 기본 활성화, 암호화 transaction 관련 합의 변경 포함.',
       groups: [
         ['실행 · gas', [['Gas 스케줄 버전 v49', [20050]], ['Block-STM v2 기본 활성화', [20116]], ['Hot state 승격의 비결정성 수정', [20057]], ['Gas 환불을 APT FA(MintRef)로 지급', [20132]]]],
-        ['합의', [['암호화 라운드와 합의 라운드 분리', [20065]], ['재시도 가능한 암호화 transaction을 실행에서 제외', [20115]], ['ProposalMsg 수신 단계에서 opt block 거부', [20161]]]],
-        ['프레임워크 · VM', [['federated JWK 한도 상향', [20105]], ['AIP-133 함수 reflection 강화', [20147]], ['permissioned signer 프레임워크에서 제거', [20198]], ['multisig script 기능 flag 복원', [20142]], ['std::result::Result 공개', [20150]]]],
+        ['합의', [['암호화 라운드와 합의 라운드 분리', [20065]], ['재시도 가능한 암호화 transaction을 실행에서 제외', [20115]], ['ProposalMsg 수신 단계에서 opt block 거부', [20161]], ['복구용 secret share 저장', [20542]]]],
+        ['프레임워크 · VM', [['federated JWK 한도 상향', [20105]], ['AIP-133 함수 reflection 강화', [20147]], ['permissioned signer 프레임워크에서 제거', [20198]], ['multisig script 기능 flag 복원', [20142]], ['std::result::Result 공개', [20150]], ['BCS 역직렬화 값 node 과금', [20441]], ['Closure type tag 과금', [20586]]]],
         ['스토리지', [['DB 병렬 오픈', [20036]], ['Hot state snapshot 읽기 API 추가', [20092]]]]
       ]
+    },
+    {
+      v: 'v1.49.1-hotfix', d: '2026-09-17', kind: 'hot', tag: 'aptos-node-v1.49.1-hotfix',
+      tags: [['hot', '비공개 hotfix'], ['', 'v1.49 첫 mainnet release']],
+      facts: [['Validator', 'YES', 1], ['Fullnode', 'Recommended']],
+      sum: '소스 미공개. hotfix commit b5756b2. 내용은 이후 v1.49.1에서 공개됨.', groups: []
     }
   ]
 };
