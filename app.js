@@ -11,14 +11,19 @@
   const links = (c, r) => r.links || !r.tag ? r.links || [] : [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
+  // 버전 목록의 날짜: '2025-12-03' -> 'Dec 3, 2025'. 연도만 있으면 그대로
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = d => { const [y, m, n] = d.split('-'); return n ? `${MONTHS[m - 1]} ${+n}, ${y}` : d; };
+
   const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
-<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
+<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(day(r.d))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
 
   const panel = (c, r) => {
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
+    const at = r.at ? `<div class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>` : '';
     const facts = !(r.facts && r.facts.length) ? ''
-      : r.factsTop ? `<table class="ftable"><tbody>${r.facts.map(([k, v, hi]) => `<tr><th scope="row">${esc(k)}</th><td>${val(v, hi)}</td></tr>`).join('')}</tbody></table>`
+      : r.factsTop ? `<table class="ftable"><tbody>${r.facts.map(([k, v, hi], i) => `<tr><th scope="row">${esc(k)}</th><td>${val(v, hi)}${i ? '' : at}</td></tr>`).join('')}</tbody></table>`
         : `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${val(v, hi)}</dd>`).join('')}</dl>`;
     const groups = r.groups.length
       ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
@@ -26,7 +31,7 @@
         if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase())}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul></li>`;
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
-    const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${r.live ? `<p class="live">${esc(r.live)}</p>` : ''}${r.at ? `<p class="at">${r.at.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</p>` : ''}${facts}</div></div>`
+    const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${facts}</div></div>`
       : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
     return `${top}
