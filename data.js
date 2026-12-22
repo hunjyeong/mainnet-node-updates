@@ -7,6 +7,7 @@
 // release 선택 필드 dl: 날짜 뒤 문구(기본 'published'), links: [[문구, URL]] 기본 Release notes 링크 대신 사용
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
+//              live: factsTop일 때 facts 위에 굵게 표시하는 상태 문장
 // release 필드
 //   v      버전 (태그 이름)
 //   d      GitHub 릴리스 게시일 (YYYY-MM-DD)

@@ -309,6 +309,17 @@ section.chain {
     font-size: 15px
 }
 
+.ptop .live {
+    margin: 14px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ptop .live+.facts {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 8px;
+}
+
 .ptop h3+.facts {
     grid-template-columns: auto minmax(0, 1fr);
     margin-top: 14px
