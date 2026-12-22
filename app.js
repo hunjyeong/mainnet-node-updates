@@ -43,11 +43,14 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
   const label = c => c.client ? `${c.name} (${c.client})` : c.name;
   document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('');
 
+  // 체인 이름 아래 링크 줄: 첫 줄은 저장소, 둘째 줄(rel)은 관련 사이트. 링크가 없으면 줄을 만들지 않음
+  const linkRow = (cls, list) => list.length ? `<div class="${cls}">${list.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : '';
+
   root.innerHTML = CHAINS.map(c => {
     const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
     return `<section class="chain" id="page-${c.id}" hidden>
 <div class="chead"><h2>${esc(c.name)}</h2>
-<div class="src">${(c.specs || (c.clientUrl ? [[c.client, c.clientUrl]] : [])).concat(c.sources).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div></div>
+${linkRow('src', c.specs || (c.clientUrl ? [[c.client, c.clientUrl]] : []))}${linkRow('src rel', c.sources)}</div>
 ${!c.status ? '' : Array.isArray(c.status) ? `<ul class="status">${c.status.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="status">${esc(c.status)}</p>`}
 <div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">← Older · Latest →</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>

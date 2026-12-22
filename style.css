@@ -229,6 +229,18 @@ section.chain {
     font-size: 15px
 }
 
+.chead .rel {
+    margin-top: 4px
+}
+
+.chead .rel a {
+    color: var(--mute)
+}
+
+.chead .rel a:hover {
+    color: var(--accent)
+}
+
 .card {
     border: 1px solid var(--line);
     border-radius: 18px;
