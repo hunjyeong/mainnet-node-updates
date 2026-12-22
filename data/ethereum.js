@@ -13,8 +13,8 @@ const ETHEREUM = {
   ],
   status: [
     '최신 Geth v1.17.11 (2026-12-03)',
-    'Glamsterdam 일정은 Sepolia와 Hoodi뿐',
-    'Hegotá 2027년 2분기, 미확정',
+    'Geth에 들어간 Glamsterdam 일정은 Sepolia와 Hoodi뿐',
+    'Hegotá 메인넷은 2027년 2분기 예상, 미확정',
     'Hegotá 범위 논의 중'
   ],
   releases: [
