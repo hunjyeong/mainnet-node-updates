@@ -1,4 +1,4 @@
-// data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
+// data.js의 CHAINS를 읽어 체인별 페이지(버전 칩 + 선택한 버전 요약)를 그린다. 주소의 #체인id가 보여 줄 체인을 정한다.
 {
   // [영어, 한국어]
   const KIND = {
@@ -45,7 +45,7 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
 
   root.innerHTML = CHAINS.map(c => {
     const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
-    return `<section class="chain" id="${c.id}">
+    return `<section class="chain" id="page-${c.id}" hidden>
 <div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
@@ -60,10 +60,7 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
   };
 
   CHAINS.forEach(c => {
-    const list = document.querySelector(`#${c.id} .chips`);
-    // 칩이 넘치면 처음 선택된 칩이 가운데 보이도록 스크롤
-    const on = list.querySelector('[aria-selected=true]').getBoundingClientRect(), box = list.getBoundingClientRect();
-    list.scrollLeft += on.left + on.width / 2 - box.left - box.width / 2;
+    const list = document.querySelector(`#page-${c.id} .chips`);
     list.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       select(c, list, +b.dataset.i);
@@ -79,6 +76,22 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
       e.preventDefault();
     });
   });
+
+  // 체인별 페이지: 주소가 #solana면 Solana만 표시. 해시가 없거나 모르는 값이면 첫 체인.
+  const show = () => {
+    const cur = CHAINS.find(c => '#' + c.id === location.hash) || CHAINS[0];
+    CHAINS.forEach(c => { document.getElementById('page-' + c.id).hidden = c !== cur; });
+    document.querySelectorAll('#jump a').forEach(a => {
+      if (a.hash === '#' + cur.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = cur.name + ' · Mainnet Node Updates';
+    // 칩이 넘치면 선택된 칩이 가운데 보이도록 스크롤
+    const list = document.querySelector(`#page-${cur.id} .chips`);
+    const on = list.querySelector('[aria-selected=true]').getBoundingClientRect(), box = list.getBoundingClientRect();
+    list.scrollBy({ left: on.left + on.width / 2 - box.left - box.width / 2, behavior: 'instant' });
+  };
+  addEventListener('hashchange', show);
+  show();
 
   // 오른쪽 위 버튼: 언어(en·ko)와 테마(light·dark). 고른 값은 브라우저에 저장한다.
   const html = document.documentElement;
