@@ -358,6 +358,12 @@ section.chain {
     font-size: 24px;
 }
 
+.groups .gsub {
+    margin: 0 0 10px;
+    color: var(--mute);
+    font-size: 15px;
+}
+
 .groups ul {
     margin: 0;
     padding-left: 18px
