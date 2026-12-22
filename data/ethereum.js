@@ -11,7 +11,8 @@ const ETHEREUM = {
   refUrls: { 8562: 'https://forkcast.org/eips/8562/' },
   sources: [
     ['Roadmap', 'https://ethereum.org/roadmap/'],
-    ['Forkcast', 'https://forkcast.org/upgrades/']
+    ['Forkcast', 'https://forkcast.org/upgrades/'],
+    ['Ethereum forks', 'https://ethereum.org/ethereum-forks/']
   ],
   status: [
     '최신 Geth v1.17.11 (2026-12-03)',
