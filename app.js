@@ -19,7 +19,7 @@
     const facts = r.facts && r.facts.length
       ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
     const groups = r.groups.length
-      ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs, desc, layer]) => {
+      ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4>${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
         if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? ` <span class="layer ${esc(layer.toLowerCase())}">${esc(layer)}</span>` : ''}<ul><li>${esc(desc)}</li></ul></li>`;
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
@@ -72,7 +72,7 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
     const rows = CHAINS.flatMap(c => c.releases.map(r => ({
       Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
-      Changes: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
+      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
       Link: links(c, r)[0][1]
     })));
     e.detail.setRows('#chains', rows);

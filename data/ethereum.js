@@ -105,7 +105,7 @@ const ETHEREUM = {
           ['Count leading zeros (CLZ) opcode', [7939],
             '256비트 값의 앞쪽에 연속된 0비트 개수를 세는 명령어', 'EL'],
           ['Precompile for secp256r1 Curve Support', [7951],
-            '패스키와 스마트폰 보안 칩이 쓰는 secp256r1(P-256) 서명을 검증하는 프리컴파일', 'EL']]]
+            '패스키와 스마트폰 보안 칩이 쓰는 secp256r1(P-256) 서명을 검증하는 프리컴파일', 'EL']], 'Included 13']
       ]
     },
     {
