@@ -12,7 +12,7 @@
 //   tags   [[class, 텍스트]]  class 'inf'는 추정 표시
 //   facts  [[항목, 값, 강조여부]]  운영자에게 필요한 사실
 //   sum    한 줄 요약
-//   groups [[제목, [[내용, [PR 번호...]]...]]]
+//   groups [[제목, [[내용, [PR 번호...], 한 줄 설명(선택)]...]]]  한 줄 설명은 항목 아래에 따로 표시
 //   tag    릴리스 태그 (링크용)
 //   cmp    비교 범위 'a...b' (선택)
 
@@ -90,21 +90,36 @@ const CHAINS = [
      facts:[['활성화','2025-12-03 21:49:11 UTC'],['epoch · block','411,392 · 23,935,694'],['Fork ID','0x5167e2a6'],['Geth','v1.16.7 (2025-11-04)',1],['주의','v1.16.6 사용 금지 (보안 수정 누락)']],
      sum:'헤드라이너는 PeerDAS(EIP-7594). 트랜잭션당 가스 상한, 기본 가스 한도 60M, BPO 포크 메커니즘 도입. Geth v1.16.7이 메인넷 Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시. EIP 13개.',
      groups:[
-      ['Core · 9개',[
-        ['PeerDAS - Peer Data Availability Sampling · 헤드라이너',[7594]],
-        ['Set upper bounds for MODEXP',[7823]],
-        ['Transaction Gas Limit Cap',[7825]],
-        ['ModExp Gas Cost Increase',[7883]],
-        ['Deterministic proposer lookahead',[7917]],
-        ['Blob base fee bounded by execution cost',[7918]],
-        ['RLP Execution Block Size Limit',[7934]],
-        ['Count leading zeros (CLZ) opcode',[7939]],
-        ['Precompile for secp256r1 Curve Support',[7951]]]],
-      ['Other · 4개',[
-        ['Blob Parameter Only Hardforks',[7892]],
-        ['eth/69 - history expiry and simpler receipts · Fusaka 활성화까지 지원 필수(MUST)',[7642]],
-        ['eth_config JSON-RPC Method · Fusaka 활성화까지 지원 필수(MUST)',[7910]],
-        ['Set default gas limit to 60M',[7935]]]]
+      ['Execution Layer (Osaka) · 11개',[
+        ['eth/69 - history expiry and simpler receipts (변경)',[7642],
+         '노드가 보유한 블록 범위를 알리고, P2P 메시지에서 총 난이도와 영수증의 Bloom 필드를 제거. Fusaka 활성화까지 지원 필수(MUST)'],
+        ['Set upper bounds for MODEXP (변경)',[7823],
+         'MODEXP 입력값의 길이를 각각 최대 8192비트(1024바이트)로 제한'],
+        ['Transaction Gas Limit Cap (추가)',[7825],
+         '트랜잭션 하나의 가스 한도를 16,777,216(2^24)으로 제한'],
+        ['ModExp Gas Cost Increase (변경)',[7883],
+         'MODEXP 최소 비용을 200에서 500 gas로, 일반 비용을 3배로 인상하고 32바이트를 넘는 입력은 더 크게 인상'],
+        ['Blob Parameter Only Hardforks (추가)',[7892],
+         'blob 목표·최대 개수와 수수료 조정 계수만 바꾸는 소규모 포크 방식 도입'],
+        ['eth_config JSON-RPC Method (추가)',[7910],
+         '현재, 다음, 마지막 포크의 설정을 조회하는 RPC 메서드. Fusaka 활성화까지 지원 필수(MUST)'],
+        ['Blob base fee bounded by execution cost (변경)',[7918],
+         'blob 가격이 실행 가스 비용에 연동된 기준보다 낮으면 더 내려가지 않게 하는 하한 설정'],
+        ['RLP Execution Block Size Limit (추가)',[7934],
+         'RLP 인코딩된 실행 블록의 크기를 8 MiB(10 MiB에서 여유분 2 MiB 제외)로 제한'],
+        ['Set default gas limit to 60M (변경)',[7935],
+         '실행 클라이언트의 블록 가스 한도 기본 설정값을 60M으로 상향'],
+        ['Count leading zeros (CLZ) opcode (추가)',[7939],
+         '256비트 값의 앞쪽에 연속된 0비트 개수를 세는 명령어'],
+        ['Precompile for secp256r1 Curve Support (추가)',[7951],
+         '패스키와 스마트폰 보안 칩이 쓰는 secp256r1(P-256) 서명을 검증하는 프리컴파일']]],
+      ['Consensus Layer (Fulu) · 2개',[
+        ['PeerDAS - Peer Data Availability Sampling (추가)',[7594],
+         '노드가 blob 데이터 전체 대신 일부만 받아 샘플링으로 가용성을 확인'],
+        ['Deterministic proposer lookahead (변경)',[7917],
+         '다음 epoch까지의 블록 제안자 순서를 미리 계산해 비콘 상태에 저장']]],
+      ['참고',[
+        ['EL/CL 구분은 forkcast의 Layer 표기. (추가)/(변경)은 EIP 본문을 보고 나눈 추정이며 공식 분류가 아님',[]]]]
      ]},
     {v:'Pectra', d:'2025-05-07', dl:'mainnet activation', kind:'fork', tag:'',
      links:[['Forkcast', 'https://forkcast.org/upgrade/pectra/'], ['EIP-7600 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7600'], ['Geth v1.15.9', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.15.9']],

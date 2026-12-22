@@ -50,6 +50,9 @@ section.chain{margin-bottom:clamp(40px,6vw,72px)}
 .groups h4{margin:0 0 6px;font-size:16px}
 .groups ul{margin:0;padding-left:18px}
 .groups li{margin:3px 0;font-size:15px}
+.groups .item{margin:10px 0}
+.groups .item b{font-weight:600}
+.groups .item .pr{color:inherit;font-size:inherit}
 .groups .brk h4{color:var(--hot)}
 .pr{color:var(--mute);font-size:13px;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
