@@ -155,31 +155,96 @@ const ETHEREUM = {
       groups: [
         ['EIPs', [
           ['PeerDAS - Peer Data Availability Sampling', [7594],
-            'Node가 blob 데이터 전체 대신 일부만 받아 샘플링으로 가용성을 확인', 'CL'],
+            'Node가 blob 데이터 전체 대신 일부만 받아 샘플링으로 가용성을 확인', 'CL', {
+              problem: 'EIP-4844에서는 모든 node가 blob 데이터 전체를 내려받아야 해서, blob을 늘리면 node의 bandwidth와 저장 부담도 함께 커졌음. L2 rollup의 가장 큰 병목은 L1의 데이터 가용성이었음.',
+              fix: 'Blob을 erasure coding으로 확장해 column으로 나누고, 각 node는 맡은 column만 보관하면서 매 slot 다른 column을 peer에게서 샘플링함. Column이 50% 이상 모이면 전체 데이터를 복원할 수 있음. Transaction당 blob은 최대 6개로 제한.',
+              pros: '현재 설정에서 node가 내려받는 데이터는 전체의 1/8. Node의 bandwidth와 저장 요구량을 늘리지 않고 blob 처리량을 늘릴 수 있음.',
+              cons: '데이터를 숨기는 공격을 확률로 막는 방식임. EIP 계산(node 10,000개 기준)에서 node의 2%를 속일 확률은 최대 10⁻²⁰이지만, 1%를 속일 확률은 상한이 1이라 막는다고 보장하지 못함. Validator가 많은 node는 더 많은 column을 보관해야 함.'
+            }],
           ['eth/69 - history expiry and simpler receipts', [7642],
-            'Node가 보유한 block 범위를 알리고, P2P 메시지에서 총 난이도와 receipt의 Bloom 필드를 제거. Fusaka 활성화까지 지원 필수(MUST)', 'EL'],
+            'Node가 보유한 block 범위를 알리고, P2P 메시지에서 총 난이도와 receipt의 Bloom 필드를 제거', 'EL', {
+              problem: 'Client는 receipt의 Bloom 필드를 저장하지 않는데도 P2P로는 보내야 해서, node가 동기화할 때마다 약 530GB가 불필요하게 전송됐음. The Merge 이후 의미가 없어진 총 난이도도 메시지에 남아 있었음. 오래된 기록을 지운 peer인지는 요청이 실패해야 알 수 있었음.',
+              fix: '새 프로토콜 버전 eth/69에서 Bloom과 총 난이도를 빼고, 보유한 block 범위를 Status 메시지에 넣음. 범위가 바뀌면 알리는 BlockRangeUpdate 메시지도 추가. Client는 Fusaka 활성화까지 지원 필수(MUST).',
+              pros: '동기화에 드는 bandwidth가 크게 줄고(snappy 압축 기준으로도 최소 95GiB 절감), 데이터를 보내는 node의 CPU 부하도 줄어듦. 과거 기록을 가진 peer를 찾기 쉬워짐.',
+              cons: '받는 node가 receipt hash를 검증하려면 Bloom을 다시 계산해야 함. EIP는 이 계산의 CPU 부담이 크지 않다고 설명.'
+            }],
           ['Set upper bounds for MODEXP', [7823],
-            'MODEXP 입력값의 길이를 각각 최대 8192비트(1024바이트)로 제한', 'EL'],
+            'MODEXP 입력값의 길이를 각각 최대 8192비트(1024바이트)로 제한', 'EL', {
+              problem: 'MODEXP precompile은 입력 길이에 제한이 없어 테스트할 범위가 무한했고, 비현실적인 길이의 입력 등으로 consensus bug가 여러 번 발생했음.',
+              fix: 'Base, exponent, modulus의 길이를 각각 1024바이트까지만 허용. 하나라도 넘으면 실행을 멈추고 오류를 반환하며, gas를 모두 소모함.',
+              pros: '테스트 범위가 유한해져 bug 가능성이 줄고, 나중에 MODEXP를 EVM 코드로 대체하기 쉬워짐. 8192비트 키까지의 RSA 검증은 그대로 쓸 수 있음.',
+              cons: '1024바이트를 넘는 입력은 쓸 수 없게 되어 하위 호환되지 않음. 다만 2018년 4월부터 2025년 1월까지의 호출을 분석한 결과, 성공한 호출 중 입력이 513바이트를 넘은 경우는 없었음.'
+            }],
           ['Transaction Gas Limit Cap', [7825],
-            'Transaction 하나의 gas 한도를 16,777,216(2^24)으로 제한', 'EL'],
+            'Transaction 하나의 gas 한도를 16,777,216(2^24)으로 제한', 'EL', {
+              problem: 'Transaction 하나가 block의 gas 한도 전체를 쓸 수 있어 DoS 공격, state 증가, block 검증 지연의 위험이 있었음.',
+              fix: 'Gas 한도를 16,777,216보다 높게 지정한 transaction은 txpool에서 거부하고, 그런 transaction이 든 block은 무효로 처리. Block gas 한도와 별개로 적용됨.',
+              pros: 'Transaction 하나로 일으키는 DoS 위험이 줄고, block 검증 시간을 예측하기 쉬워짐. Block의 gas가 여러 transaction에 더 고르게 나뉨.',
+              cons: '상한을 넘는 transaction은 여러 개로 나눠야 하고, 대형 contract 배포 등은 구조를 바꿔야 할 수 있음. EIP가 6개월치 mainnet 데이터를 분석한 결과 영향받는 transaction은 0.0383%(96,564건)였음.'
+            }],
           ['ModExp Gas Cost Increase', [7883],
-            'MODEXP 최소 비용을 200에서 500 gas로, 일반 비용을 3배로 인상하고 32바이트를 넘는 입력은 더 크게 인상', 'EL'],
+            'MODEXP precompile의 gas 비용을 실제 연산량에 맞게 인상', 'EL', {
+              problem: 'MODEXP의 gas 비용이 일부 입력에서 실제 연산량보다 크게 낮아, block gas 한도를 올리는 데 걸림돌이었음.',
+              fix: '최소 비용을 200에서 500 gas로, 일반 비용을 3배로 인상. Exponent가 32바이트를 넘으면 초과 길이에 곱하는 값을 8에서 16으로 올리고, base나 modulus가 32바이트를 넘으면 곱셈 복잡도를 2배로 계산.',
+              pros: '낮게 책정된 연산을 악용하는 DoS 위험이 줄고, MODEXP가 block gas 한도 인상을 막지 않게 됨.',
+              cons: 'MODEXP를 쓰는 contract의 비용이 오름. 과거 호출의 약 99.69%는 150% 또는 200% 인상에 해당하고, EIP의 테스트 사례 중에는 9,105% 오르는 입력도 있음. EIP는 일부 입력의 비용이 지나치게 높아질 가능성을 주요 고려 사항으로 꼽음.'
+            }],
           ['Blob Parameter Only Hardforks', [7892],
-            'blob 목표·최대 개수와 수수료 조정 계수만 바꾸는 소규모 fork 방식 도입', 'EL'],
+            'blob 목표·최대 개수와 수수료 조정 계수만 바꾸는 소규모 fork 방식 도입', 'EL', {
+              problem: 'Blob 개수를 바꾸려면 많은 조율과 테스트가 필요한 일반 hard fork를 기다려야 해서, 빠르게 늘어나는 L2의 데이터 수요를 따라가기 어려웠음.',
+              fix: 'Blob 목표 개수, 최대 개수, 수수료 조정 계수(baseFeeUpdateFraction)만 바꾸는 BPO fork를 정의. Client 코드를 고치지 않고 설정값으로 정해진 시각에 적용됨.',
+              pros: 'Blob 용량을 더 자주, 조금씩 늘릴 수 있음. Mainnet의 성능과 안정성을 확인한 뒤 올릴 수 있고, L2는 용량 증가를 예측하기 쉬워짐.',
+              cons: 'Blob 관련 값 세 가지 외에는 바꿀 수 없음. execution client와 consensus client의 fork 일정과 blob 최대 개수가 반드시 일치해야 함(MUST).'
+            }],
           ['eth_config JSON-RPC Method', [7910],
-            '현재, 다음, 마지막 fork의 설정을 조회하는 RPC 메서드. Fusaka 활성화까지 지원 필수(MUST)', 'EL'],
+            'Client에 설정된 현재, 다음, 마지막 fork의 정보를 조회하는 RPC 메서드', 'EL', {
+              problem: 'Client 설정이 잘못된 채 hard fork를 맞아 합의에서 이탈한 사례가 여러 번 있었음. Holešky의 Pectra 활성화 때는 client 6개 중 4개의 deposit contract 설정이 틀려, 잘못된 chain이 justified 상태가 됐음.',
+              fix: 'eth_config 메서드가 fork별 활성화 시각, blob 설정, chain ID, fork ID, precompile과 system contract 주소를 반환. Client는 Fusaka 활성화까지 지원 필수(MUST).',
+              pros: 'Hard fork 전에 여러 node의 설정을 비교해 오류를 미리 찾을 수 있고, 이 검사를 자동화할 수 있음.',
+              cons: 'Node가 잘못된 설정을 보고할 수 있어 spec이나 다른 node의 응답과 대조해야 함. 운영 정보가 노출될 수 있어, EIP는 신뢰할 수 있는 interface에서만 접근하도록 제한할 것을 권고(SHOULD).'
+            }],
           ['Deterministic proposer lookahead', [7917],
-            '다음 epoch까지의 block 제안자 순서를 미리 계산해 beacon 상태에 저장', 'CL'],
+            '다음 epoch까지의 block 제안자 순서를 미리 계산해 beacon 상태에 저장', 'CL', {
+              problem: '제안자 선정에 쓰는 validator의 유효 잔액이 epoch 도중 바뀔 수 있어, 다음 epoch의 제안자 순서를 미리 확정할 수 없었음. Validator의 최대 유효 잔액을 늘린 EIP-7251 이후 불확실성이 더 커졌음.',
+              fix: 'Epoch이 바뀔 때마다 다음 epoch의 제안자 순서를 계산해 beacon state의 proposer_lookahead 필드에 저장하고, 이후에는 저장된 순서를 그대로 사용.',
+              pros: '제안자 순서가 미리 확정되어야 하는 based preconfirmation을 구현하기 쉬워짐. Contract에서도 beacon root와 Merkle proof로 순서를 확인할 수 있음. 유효 잔액을 조정해 다음 epoch의 순서를 조작할 수 없게 됨.',
+              cons: 'Slot마다 제안자 한 명만 계산하던 client가 epoch이 바뀔 때 한 epoch 전체를 계산해야 함. EIP는 계산이 가볍다고 보면서도 성능 병목이 없는지 테스트가 필요하다고 명시.'
+            }],
           ['Blob base fee bounded by execution cost', [7918],
-            'blob 가격이 실행 gas 비용에 연동된 기준보다 낮으면 더 내려가지 않게 하는 하한 설정', 'EL'],
+            'Blob 가격이 실행 gas 비용에 연동된 기준보다 낮으면 더 내려가지 않게 하는 하한 설정', 'EL', {
+              problem: 'Blob 이용 비용의 대부분을 실행 gas가 차지하면 blob 수수료를 내려도 수요가 늘지 않아, 수수료가 1 wei까지 떨어지곤 했음. 이후 수요가 늘면 거의 가득 찬 block이 1시간 넘게 이어져야 적정 가격으로 돌아왔음.',
+              fix: 'Blob 하나의 가격이 실행 gas 8,192(2^13)만큼의 가격보다 낮으면 blob 수수료를 내리지 않음. 하한은 실행 base fee의 1/16에 해당.',
+              pros: '수수료로 blob 수요를 조절하는 기능이 유지됨. Blob 사용자가 KZG proof 검증 등 node에 주는 연산 부담의 일부를 비용으로 내게 됨.',
+              cons: '실행 base fee가 급등하면 blob 수수료가 하한을 따라잡는 데 몇 block이 걸릴 수 있음. 실행 용량은 그대로인데 blob 용량만 수백 배 이상 늘면 하한이 지나치게 높아질 수 있음.'
+            }],
           ['RLP Execution Block Size Limit', [7934],
-            'RLP 인코딩된 execution block의 크기를 8 MiB(10 MiB에서 여유분 2 MiB 제외)로 제한', 'EL'],
+            'RLP 인코딩된 execution block의 크기를 최대 8 MiB로 제한', 'EL', {
+              problem: 'Block 크기에 엄격한 상한이 없어, 지나치게 큰 block이 전파를 늦추고 일시적인 fork와 reorg, DoS의 위험을 높일 수 있었음. consensus layer의 gossip 프로토콜은 10 MiB를 넘는 block을 전파하지 않아 네트워크가 갈라질 위험도 있었음.',
+              fix: 'RLP 인코딩 크기가 8 MiB를 넘는 block을 무효로 처리. 8 MiB는 gossip 한도 10 MiB에서 beacon block을 위한 여유분 2 MiB를 뺀 값.',
+              pros: '지나치게 큰 block을 이용한 공격을 막고, block 크기를 consensus layer의 전파 한도 안으로 유지함.',
+              cons: '하위 호환되지 않는 변경임. Block을 만들 때 gas 한도와 별도로 크기 한도도 지켜야 함.'
+            }],
           ['Set default gas limit to 60M', [7935],
-            '실행 클라이언트의 block gas 한도 기본 설정값을 60M으로 상향', 'EL'],
+            '실행 클라이언트의 block gas 한도 기본 설정값을 60M으로 상향', 'EL', {
+              problem: 'EIP 작성 당시 mainnet의 gas 한도는 36M이었음. 과거에는 여러 execution client의 기본값을 함께 올리도록 조율하기가 어려웠음.',
+              fix: '모든 execution client의 기본 gas 한도 설정을 60M으로 올리고, 이를 Fusaka release에 묶어 함께 적용.',
+              pros: '새 기능을 추가하지 않고 L1의 block당 처리량을 늘릴 수 있음. EIP는 기존 contract에 문제가 생기지 않을 것으로 봄.',
+              cons: '기본값에 대한 권고이며 실제 gas 한도는 validator가 정함. 한도가 높아지면 client bug가 드러날 수 있어 사전 테스트가 필요함. Forkcast는 validator의 하드웨어 요구 사양이 높아질 수 있다고 설명.'
+            }],
           ['Count leading zeros (CLZ) opcode', [7939],
-            '256비트 값의 앞쪽에 연속된 0비트 개수를 세는 opcode', 'EL'],
+            '256비트 값의 앞쪽에 연속된 0비트 개수를 세는 opcode', 'EL', {
+              problem: 'EVM에 이 연산이 없어 contract 코드로 직접 구현해야 했음. EIP가 가장 빠르다고 소개한 Solidity 구현도 약 184 gas가 들고, bytecode가 커지며 ZK proving 비용이 높았음.',
+              fix: 'CLZ opcode(0x1e)를 5 gas로 추가. 입력이 0이면 256을 반환.',
+              pros: '수학 함수, 데이터 압축, bitmap 등에 쓰이는 연산이 저렴해짐. Bytecode 크기와 ZK proving 비용도 줄어듦.',
+              cons: 'EIP와 Forkcast에 명시된 한계 없음.'
+            }],
           ['Precompile for secp256r1 Curve Support', [7951],
-            '패스키와 스마트폰 보안 칩이 쓰는 secp256r1(P-256) 서명을 검증하는 precompile', 'EL']], 'Included 13']
+            '패스키와 스마트폰 보안 칩이 쓰는 secp256r1(P-256) 서명을 검증하는 precompile', 'EL', {
+              problem: 'Apple Secure Enclave, Android Keystore, 패스키(WebAuthn) 등은 secp256r1로 서명하지만, 이를 검증하는 precompile이 없어 contract에서 쓰기 어렵거나 비용이 지나치게 높았음. 앞서 나온 RIP-7212에는 보안 취약점 두 가지가 있었음.',
+              fix: '주소 0x100에 서명 검증 precompile P256VERIFY를 6,900 gas로 추가. 무한원점(point at infinity) 검사를 넣고 서명 비교 방식을 바로잡아 RIP-7212의 취약점을 해결.',
+              pros: '스마트폰의 보안 칩이나 패스키로 서명하는 account를 만들 수 있음. RIP-7212와 interface가 같아 L2에서 쓰던 contract bytecode가 그대로 동작함.',
+              cons: 'Gas 비용이 RIP-7212(3,450 gas)의 2배. 같은 서명을 다른 형태로 바꿀 수 있는 malleability를 막지 않으므로, 필요한 app은 직접 검사해야 함.'
+            }]], 'Included 13']
       ]
     },
     {

@@ -16,6 +16,10 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = d => { const [y, m, n] = d.split('-'); return n ? `${MONTHS[m - 1]} ${+n}, ${y}` : m ? `${MONTHS[m - 1]} ${y}` : d; };
 
+  // EIP 상세 설명: 한 줄 요약 아래에 이 순서로 표시. 값이 없는 항목은 건너뜀
+  const DETAIL = [['problem', '기존 문제'], ['fix', '해결한 사항'], ['pros', '장점'], ['cons', '한계']];
+  const detail = d => d ? `<dl class="detail">${DETAIL.filter(([k]) => d[k]).map(([k, h]) => `<div><dt>${h}</dt><dd>${esc(d[k])}</dd></div>`).join('')}</dl>` : '';
+
   const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
 <span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(day(r.d))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
@@ -27,9 +31,9 @@
       : r.factsTop ? `<table class="ftable"><tbody>${r.facts.map(([k, v, hi], i) => `<tr><th scope="row">${esc(k)}</th><td>${val(v, hi)}${i ? '' : at}</td></tr>`).join('')}</tbody></table>`
         : `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${val(v, hi)}</dd>`).join('')}</dl>`;
     const groups = r.groups.length
-      ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer]) => {
+      ? `<div class="groups">${r.groups.map(([h, items, sub]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}">${h ? `<h4>${esc(h)}</h4>` : ''}${sub ? `<p class="gsub">${esc(sub)}</p>` : ''}<ul>${items.map(([t, prs, desc, layer, more]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
-        if (desc) return `<li class="item"><b>${c.refs ? `${refs}${refs ? ': ' : ''}${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase().replace(/ /g, '-'))}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul></li>`;
+        if (desc) return `<li class="item"><b>${c.refs ? `${refs}${refs ? ': ' : ''}${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? layer.split('+').map(l => ` <span class="layer ${esc(l.toLowerCase().replace(/ /g, '-'))}">${esc(l)}</span>`).join('') : ''}<ul><li>${esc(desc)}</li></ul>${detail(more)}</li>`;
         return c.refs ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
     const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${r.names ? `<p class="names">${esc(r.names)}</p>` : ''}${facts}</div></div>`
@@ -131,7 +135,7 @@ ${lists(c).map(card).join('')}</section>`;
     const rows = CHAINS.flatMap(lists).flatMap(c => c.releases.map(r => ({
       Chain: label(c), Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
-      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(c, n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
+      Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer, more]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => num(c, n)).join(' ') + ')' : '') + (desc ? ': ' + desc : '') + (more ? DETAIL.filter(([k]) => more[k]).map(([k, h]) => ` ${h}: ${more[k]}`).join('') : '')).join('; ')).join(' / '),
       Link: (links(c, r)[0] || ['', ''])[1]
     })));
     e.detail.setRows('#chains', rows);
