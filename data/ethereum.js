@@ -15,7 +15,6 @@ const ETHEREUM = {
   releases: [
     {
       v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/upgrade/hegota/'], ['EIP-8081 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8081'], ['Roadmap', 'https://ethereum.org/roadmap/']],
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
       live: 'Planning. Not live on mainnet.',
       facts: [['Activation', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)']],
@@ -47,7 +46,6 @@ const ETHEREUM = {
     },
     {
       v: 'Glamsterdam', title: 'Glamsterdam Upgrade', names: 'Gloas (CL) + Amsterdam (EL)', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/upgrade/glamsterdam/'], ['EIP-7773 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7773'], ['Roadmap', 'https://ethereum.org/roadmap/glamsterdam/'], ['Consensus specs v1.7.0', 'https://github.com/ethereum/consensus-specs/blob/v1.7.0/configs/mainnet.yaml'], ['Hoodi announcement', 'https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule'], ['Geth v1.17.11', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11']],
       tags: [['up', '예정 · 테스트넷 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
       live: 'Upcoming. Mainnet planned for Jan 26, 2027.',
       at: [['Block', 'TBD'], ['Epoch', '505,600'], ['Slot', '16,179,200']],
@@ -115,7 +113,6 @@ const ETHEREUM = {
     },
     {
       v: 'BPO2', title: 'BPO2 Upgrade', names: 'Blob Parameter Only', d: '2026-01-07', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/eips/8135/'], ['EIP-8135 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8135'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Blob Parameter Only']],
       live: 'Live on mainnet since Jan 7, 2026.',
       at: [['Block', '24,179,383'], ['Epoch', '419,072'], ['Slot', '13,410,304']],
@@ -131,7 +128,6 @@ const ETHEREUM = {
     },
     {
       v: 'BPO1', title: 'BPO1 Upgrade', names: 'Blob Parameter Only', d: '2025-12-09', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/eips/8134/'], ['EIP-8134 (Meta)', 'https://eips.ethereum.org/EIPS/eip-8134'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Blob Parameter Only']],
       live: 'Live on mainnet since Dec 9, 2025.',
       at: [['Block', '23,975,778'], ['Epoch', '412,672'], ['Slot', '13,205,504']],
@@ -147,7 +143,6 @@ const ETHEREUM = {
     },
     {
       v: 'Fusaka', title: 'Fusaka Upgrade', names: 'Fulu (CL) + Osaka (EL)', d: '2025-12-03', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/upgrade/fusaka/'], ['EIP-7607 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7607'], ['Mainnet announcement', 'https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement'], ['Geth v1.16.7', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.16.7']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
       live: 'Live on mainnet since Dec 3, 2025.',
       at: [['Block', '23,935,694'], ['Epoch', '411,392'], ['Slot', '13,164,544']],
@@ -185,7 +180,6 @@ const ETHEREUM = {
     },
     {
       v: 'Pectra', title: 'Pectra Upgrade', names: 'Electra (CL) + Prague (EL)', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
-      links: [['Forkcast', 'https://forkcast.org/upgrade/pectra/'], ['EIP-7600 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7600'], ['Geth v1.15.9', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.15.9']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Prague(EL) + Electra(CL)']],
       live: 'Live on mainnet since May 7, 2025.',
       at: [['Block', '22,431,084'], ['Epoch', '364,032'], ['Slot', '11,649,024']],
@@ -221,7 +215,6 @@ const ETHEREUM = {
     },
     {
       v: 'Dencun', title: 'Dencun Upgrade', names: 'Deneb (CL) + Cancun (EL)', d: '2024-03-13', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
-      links: [['EIP-7569 (Meta)', 'https://eips.ethereum.org/EIPS/eip-7569'], ['Roadmap', 'https://ethereum.org/roadmap/dencun/'], ['Geth v1.13.12', 'https://github.com/ethereum/go-ethereum/releases/tag/v1.13.12']],
       tags: [['major', '메인넷 활성화 완료'], ['', 'Deneb(CL) + Cancun(EL)']],
       live: 'Live on mainnet since Mar 13, 2024.',
       at: [['Block', '19,426,587'], ['Epoch', '269,568'], ['Slot', '8,626,176']],
