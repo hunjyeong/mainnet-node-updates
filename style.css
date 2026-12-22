@@ -6,7 +6,6 @@
     --line: #e1e4ea;
     --card: #fff;
     --chip: #f4f5f8;
-    --top: #f4f5f8;
     --accent: #2456c9;
     --accent-bg: #e9effc;
     --warn: #8a4b00;
@@ -23,7 +22,6 @@
     --line: #2d333f;
     --card: #181c24;
     --chip: #232935;
-    --top: #181c24;
     --accent: #8fb0ff;
     --accent-bg: #1f2d4f;
     --warn: #f0b563;
@@ -100,6 +98,19 @@ button:focus-visible {
     font-size: clamp(17px, 2.4vw, 22px)
 }
 
+.brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px
+}
+
+.checked {
+    font-size: 14px;
+    color: var(--mute);
+    white-space: nowrap
+}
+
 .tools {
     flex: none;
     display: flex;
@@ -164,16 +175,6 @@ button:focus-visible {
     display: block
 }
 
-.top {
-    padding-block: clamp(20px, 2.6vw, 34px);
-    background: var(--top);
-    border-bottom: 1px solid var(--line)
-}
-
-.top p {
-    margin: 0
-}
-
 .jump {
     display: flex;
     flex-wrap: wrap;
@@ -207,12 +208,6 @@ button:focus-visible {
 .jump a:hover {
     border-color: var(--accent);
     color: var(--accent)
-}
-
-.top .checked {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--mute)
 }
 
 section.chain {

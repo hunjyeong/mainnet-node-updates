@@ -2,9 +2,11 @@
 const ETHEREUM = {
   id: 'ethereum',
   name: 'Ethereum',
-  client: 'go-ethereum',
   repo: 'ethereum/go-ethereum',
-  clientUrl: 'https://github.com/ethereum/go-ethereum/releases',
+  specs: [
+    ['ethereum/execution-specs', 'https://github.com/ethereum/execution-specs/tree/forks/bogota/src/ethereum/forks'],
+    ['ethereum/consensus-specs', 'https://github.com/ethereum/consensus-specs/tree/master/specs']
+  ],
   refs: 'eip',
   refUrls: { 8562: 'https://forkcast.org/eips/8562/' },
   sources: [

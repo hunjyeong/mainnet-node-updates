@@ -41,12 +41,13 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
   };
 
   const root = document.getElementById('chains');
-  document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)} (${esc(c.client)})</a>`).join('');
+  const label = c => c.client ? `${c.name} (${c.client})` : c.name;
+  document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(label(c))}</a>`).join('');
 
   root.innerHTML = CHAINS.map(c => {
     const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
     return `<section class="chain" id="page-${c.id}" hidden>
-<div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
+<div class="chead"><h2>${esc(c.name)}</h2>${c.specs ? c.specs.map(([t, u]) => `<a class="client" href="${esc(u)}">${esc(t)}</a>`).join('') : c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${!c.status ? '' : Array.isArray(c.status) ? `<ul class="status">${c.status.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="status">${esc(c.status)}</p>`}
 <div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">${tr('← Older · Latest →', '← 이전 · 최신 →')}</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
@@ -113,7 +114,7 @@ ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
   // Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
   addEventListener('claude:export', e => {
     const rows = CHAINS.flatMap(c => c.releases.map(r => ({
-      Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
+      Chain: label(c), Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
       Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
       Changes: r.groups.map(([h, it, sub]) => h + (sub ? ' (' + sub + ')' : '') + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
       Link: (links(c, r)[0] || ['', ''])[1]
