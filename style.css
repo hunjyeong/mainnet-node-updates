@@ -354,6 +354,10 @@ section.chain {
     font-size: 16px
 }
 
+.sum.wide+.groups h4 {
+    font-size: 24px;
+}
+
 .groups ul {
     margin: 0;
     padding-left: 18px
