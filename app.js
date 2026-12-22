@@ -11,9 +11,13 @@
   const links = (c, r) => r.links || !r.tag ? r.links || [] : [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
     .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
+  // 버전 목록의 날짜: '2025-12-03' -> 'Dec 3, 2025'. 연도만 있으면 그대로
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = d => { const [y, m, n] = d.split('-'); return n ? `${MONTHS[m - 1]} ${+n}, ${y}` : d; };
+
   const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
-<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
+<span class="chipm"><span class="dot ${r.kind}"></span><span>${esc(day(r.d))} · ${esc(KIND[r.kind] || '')}</span></span></button>`;
 
   const panel = (c, r) => {
     const val = (v, hi) => hi ? `<span class="hi">${esc(v)}</span>` : esc(v);
