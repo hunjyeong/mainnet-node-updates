@@ -46,8 +46,8 @@ ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</d
   root.innerHTML = CHAINS.map(c => {
     const sel = Math.max(0, c.releases.findIndex(r => !['pre', 'plan'].includes(r.kind)));
     return `<section class="chain" id="page-${c.id}" hidden>
-<div class="chead"><h2>${esc(c.name)}</h2>${c.specs ? c.specs.map(([t, u]) => `<a class="client" href="${esc(u)}">${esc(t)}</a>`).join('') : c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
-<span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
+<div class="chead"><h2>${esc(c.name)}</h2>
+<div class="src">${(c.specs || (c.clientUrl ? [[c.client, c.clientUrl]] : [])).concat(c.sources).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div></div>
 ${!c.status ? '' : Array.isArray(c.status) ? `<ul class="status">${c.status.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="status">${esc(c.status)}</p>`}
 <div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions"><span class="more">← Older · Latest →</span>${c.releases.map((r, i) => chip(c, r, i, sel)).reverse().join('')}</div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>

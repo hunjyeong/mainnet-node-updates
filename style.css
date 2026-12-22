@@ -214,39 +214,19 @@ section.chain {
 }
 
 .chead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
     margin-bottom: 14px
 }
 
 .chead h2 {
     font-size: clamp(30px, 4vw, 44px);
-    margin: 0
-}
-
-.chead .client {
-    font-size: 20px;
-    color: var(--mute)
-}
-
-.chead a.client {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px
-}
-
-.chead a.client:hover {
-    color: var(--accent)
+    margin: 0 0 8px
 }
 
 .chead .src {
-    margin-left: auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    font-size: 14px
+    gap: 4px 16px;
+    font-size: 15px
 }
 
 .card {
@@ -625,10 +605,6 @@ ul.status li+li {
 @media(max-width:640px) {
     .ptop {
         grid-template-columns: minmax(0, 1fr)
-    }
-
-    .chead .src {
-        margin-left: 0
     }
 }
 
