@@ -540,6 +540,44 @@ section.chain {
     margin: 10px 0
 }
 
+/* EIP 목록: 항목 사이 간격과 상세 설명 */
+.sum.wide+.groups .item {
+    margin: 0 0 36px
+}
+
+.sum.wide+.groups .item:last-child {
+    margin-bottom: 0
+}
+
+.detail {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font-size: 17px
+}
+
+.detail div {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr);
+    gap: 2px 14px
+}
+
+.detail dt {
+    font-weight: 600;
+    color: var(--mute)
+}
+
+.detail dd {
+    margin: 0
+}
+
+@media (max-width: 640px) {
+    .detail div {
+        grid-template-columns: minmax(0, 1fr)
+    }
+}
+
 .groups .item b {
     font-weight: 600
 }
