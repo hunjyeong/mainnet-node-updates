@@ -1,80 +1,80 @@
 // data.js의 CHAINS를 읽어 체인별 카드(버전 칩 + 선택한 버전 요약)를 그린다.
 {
-const KIND = {major:'Release', patch:'Patch', hot:'Hotfix', oss:'Open source', rc:'Candidate', pre:'Pre-release', up:'Upcoming', fork:'Hard fork', bpo:'BPO'};
+  const KIND = { major: 'Release', patch: 'Patch', hot: 'Hotfix', oss: 'Open source', rc: 'Candidate', pre: 'Pre-release', up: 'Upcoming', fork: 'Hard fork', bpo: 'BPO' };
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const gh = repo => 'https://github.com/' + repo;
-// 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
-const ref = (c, n) => c.refs === 'eip'
-  ? `<a class="pr" href="https://eips.ethereum.org/EIPS/eip-${n}">EIP-${n}</a>`
-  : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
-const links = (c, r) => r.links || [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
-  .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const gh = repo => 'https://github.com/' + repo;
+  // 항목 옆 번호 링크: 기본은 PR, 체인에 refs:'eip'면 EIP 문서
+  const ref = (c, n) => c.refs === 'eip'
+    ? `<a class="pr" href="https://eips.ethereum.org/EIPS/eip-${n}">EIP-${n}</a>`
+    : `<a class="pr" href="${gh(c.repo)}/pull/${n}">#${n}</a>`;
+  const links = (c, r) => r.links || [['Release notes', `${gh(c.repo)}/releases/tag/${encodeURIComponent(r.tag)}`]]
+    .concat(r.cmp ? [['Full changelog', `${gh(c.repo)}/compare/${r.cmp}`]] : []);
 
-const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
+  const chip = (c, r, i, sel) => `<button role="tab" id="${c.id}-t${i}" aria-selected="${i === sel}" aria-controls="${c.id}-panel" data-i="${i}" tabindex="${i === sel ? 0 : -1}">
 <span class="chipv">${esc(r.v)}</span>
 <span class="chipm"><span class="dot ${r.kind}"></span>${esc(r.d.slice(2).replace(/-/g, '.'))} · ${esc(KIND[r.kind] || '')}</span></button>`;
 
-const panel = (c, r) => {
-  const facts = r.facts && r.facts.length
-    ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
-  const groups = r.groups.length
-    ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs, desc, layer]) => {
+  const panel = (c, r) => {
+    const facts = r.facts && r.facts.length
+      ? `<dl class="facts">${r.facts.map(([k, v, hi]) => `<dt>${esc(k)}</dt><dd>${hi ? `<span class="hi">${esc(v)}</span>` : esc(v)}</dd>`).join('')}</dl>` : '';
+    const groups = r.groups.length
+      ? `<div class="groups">${r.groups.map(([h, items]) => `<div class="${/Breaking/.test(h) ? 'brk' : ''}"><h4>${esc(h)}</h4><ul>${items.map(([t, prs, desc, layer]) => {
         const refs = prs.map(n => ref(c, n)).join(' ');
         if (desc) return `<li class="item"><b>${c.refs === 'eip' ? `${refs}: ${esc(t)}` : `${esc(t)} ${refs}`}</b>${layer ? ` <span class="layer ${esc(layer.toLowerCase())}">${esc(layer)}</span>` : ''}<ul><li>${esc(desc)}</li></ul></li>`;
         return c.refs === 'eip' ? `<li>${refs} ${esc(t)}</li>` : `<li>${esc(t)} ${refs}</li>`;
       }).join('')}</ul></div>`).join('')}</div>` : '';
-  const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${facts}</div></div>`
-    : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
+    const top = r.factsTop ? `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3>${facts}</div></div>`
+      : `<div class="ptop"><div><h3>${esc(r.title || r.v)}</h3><div class="date">${esc(r.d)} ${esc(r.dl || 'published')}</div>
 ${r.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join('')}</div>${facts}</div>`;
-  return `${top}
+    return `${top}
 <p class="sum${r.factsTop ? ' wide' : ''}">${esc(r.sum)}</p>${groups}
 <div class="links">${links(c, r).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`;
-};
+  };
 
-const root = document.getElementById('chains');
-document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)} (${esc(c.client)})</a>`).join('');
+  const root = document.getElementById('chains');
+  document.getElementById('jump').innerHTML = CHAINS.map(c => `<a href="#${c.id}">${esc(c.name)} (${esc(c.client)})</a>`).join('');
 
-root.innerHTML = CHAINS.map(c => {
-  const sel = Math.max(0, c.releases.findIndex(r => r.kind !== 'pre'));
-  return `<section class="chain" id="${c.id}">
+  root.innerHTML = CHAINS.map(c => {
+    const sel = Math.max(0, c.releases.findIndex(r => r.kind !== 'pre'));
+    return `<section class="chain" id="${c.id}">
 <div class="chead"><h2>${esc(c.name)}</h2>${c.clientUrl ? `<a class="client" href="${esc(c.clientUrl)}">${esc(c.client)}</a>` : `<span class="client">${esc(c.client)}</span>`}
 <span class="src">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</span></div>
 ${c.status ? `<p class="status">${esc(c.status)}</p>` : ''}
 <div class="card"><div class="chips" role="tablist" aria-label="${esc(c.name)} versions">${c.releases.map((r, i) => chip(c, r, i, sel)).join('')}<span class="more">← Latest · Older →</span></div>
 <div class="panel" id="${c.id}-panel" role="tabpanel">${panel(c, c.releases[sel])}</div></div>
 ${c.scope ? `<p class="note">${esc(c.scope)}</p>` : ''}</section>`;
-}).join('');
+  }).join('');
 
-const select = (c, list, i) => {
-  list.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-  document.getElementById(c.id + '-panel').innerHTML = panel(c, c.releases[i]);
-};
+  const select = (c, list, i) => {
+    list.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+    document.getElementById(c.id + '-panel').innerHTML = panel(c, c.releases[i]);
+  };
 
-CHAINS.forEach(c => {
-  const list = document.querySelector(`#${c.id} .chips`);
-  list.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    select(c, list, +b.dataset.i);
+  CHAINS.forEach(c => {
+    const list = document.querySelector(`#${c.id} .chips`);
+    list.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      select(c, list, +b.dataset.i);
+    });
+    list.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const cur = +list.querySelector('[aria-selected=true]').dataset.i;
+      const n = Math.min(c.releases.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+      select(c, list, n);
+      const b = list.querySelectorAll('button')[n]; b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      e.preventDefault();
+    });
   });
-  list.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const cur = +list.querySelector('[aria-selected=true]').dataset.i;
-    const n = Math.min(c.releases.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1)));
-    select(c, list, n);
-    const b = list.querySelectorAll('button')[n]; b.focus(); b.scrollIntoView({block: 'nearest', inline: 'nearest'});
-    e.preventDefault();
-  });
-});
 
-// Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
-addEventListener('claude:export', e => {
-  const rows = CHAINS.flatMap(c => c.releases.map(r => ({
-    Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
-    Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
-    Changes: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
-    Link: links(c, r)[0][1]
-  })));
-  e.detail.setRows('#chains', rows);
-});
+  // Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
+  addEventListener('claude:export', e => {
+    const rows = CHAINS.flatMap(c => c.releases.map(r => ({
+      Chain: c.name + ' (' + c.client + ')', Version: r.v, Date: r.d, Type: r.tags.map(t => t[1]).join(', '),
+      Facts: (r.facts || []).map(f => f[0] + ': ' + f[1]).join('; '), Summary: r.sum,
+      Changes: r.groups.map(([h, it]) => h + ': ' + it.map(([t, p, desc, layer]) => t + (layer ? ' [' + layer + ']' : '') + (p.length ? ' (' + p.map(n => (c.refs === 'eip' ? 'EIP-' : '#') + n).join(' ') + ')' : '') + (desc ? ': ' + desc : '')).join('; ')).join(' / '),
+      Link: links(c, r)[0][1]
+    })));
+    e.detail.setRows('#chains', rows);
+  });
 }
