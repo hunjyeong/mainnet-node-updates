@@ -11,8 +11,7 @@
 //              factsTop: true면 제목 아래 날짜·tags 대신 facts를 표로 표시하고 요약을 전체 너비로 표시
 //              title: 상세 제목(기본은 v)
 //              names: factsTop일 때 제목 아래 회색으로 표시하는 CL·EL 업그레이드 이름
-//              live: factsTop일 때 facts 위에 굵게 표시하는 상태 문장
-//              at: live 아래에 한 줄로 표시하는 [이름, 값] 목록 (Block, Epoch, Slot)
+//              at: factsTop일 때 표 첫 행의 값 아래에 한 줄로 표시하는 [이름, 값] 목록 (Block, Epoch, Slot)
 // release 필드
 //   v      버전 (태그 이름)
 //   d      GitHub 릴리스 게시일 (YYYY-MM-DD)

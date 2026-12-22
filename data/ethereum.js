@@ -23,8 +23,7 @@ const ETHEREUM = {
     {
       v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
-      live: 'Planning. Not live on mainnet.',
-      facts: [['Activation', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)']],
+      facts: [['Mainnet (planned)', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)']],
       sum: '범위를 조정 중인 다음 upgrade. forkcast에 따르면 post-quantum 전환을 우선하기 위해 범위를 크게 줄였고, FOCIL(EIP-7805)이 제외되면서 Frame Transaction(EIP-8141)이 유일한 headliner로 남음.\n\n아래 상태는 2026-12-22 forkcast 기준이고, Considered 단계인 EIP는 없음. Meta EIP-8081의 목록은 2026-12-17 개발자 회의(ACDE 251) 결과가 반영되지 않아 forkcast와 다름.',
       groups: [
         ['EIPs', [
@@ -54,9 +53,8 @@ const ETHEREUM = {
     {
       v: 'Glamsterdam', title: 'Glamsterdam Upgrade', names: 'Gloas (CL) + Amsterdam (EL)', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
       tags: [['up', '예정 · testnet 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
-      live: 'Upcoming. Mainnet planned for Jan 26, 2027.',
       at: [['Block', 'TBD'], ['Epoch', '505,600'], ['Slot', '16,179,200']],
-      facts: [['Activation', '2027-01-26 14:40:23 UTC (planned)'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (v1.17.11 schedules Sepolia and Hoodi only)', 1]],
+      facts: [['Mainnet (planned)', '2027-01-26 14:40:23 UTC'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (v1.17.11 schedules Sepolia and Hoodi only)', 1]],
       sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고 forkcast도 1월 26일로 표기. 다만 Meta EIP-7773의 mainnet 칸은 비어 있고 ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
       groups: [
         ['EIPs', [
@@ -121,9 +119,8 @@ const ETHEREUM = {
     {
       v: 'BPO2', title: 'BPO2 Upgrade', names: 'Blob Parameter Only', d: '2026-01-07', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Blob Parameter Only']],
-      live: 'Live on mainnet since Jan 7, 2026.',
       at: [['Block', '24,179,383'], ['Epoch', '419,072'], ['Slot', '13,410,304']],
-      facts: [['Activation', '2026-01-07 01:01:11 UTC'], ['Deployment', 'Holešky 2025-10-13 → Sepolia 2025-10-27 → Hoodi 2025-11-12 → Mainnet 2026-01-07'], ['Fork ID', '0x07c9462e'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
+      facts: [['Live on mainnet', '2026-01-07 01:01:11 UTC'], ['Deployment', 'Holešky 2025-10-13 → Sepolia 2025-10-27 → Hoodi 2025-11-12 → Mainnet 2026-01-07'], ['Fork ID', '0x07c9462e'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
       sum: 'blob 설정값만 바꾸는 두 번째 BPO(Blob Parameter Only) fork. block당 blob 목표가 10개에서 14개로, 최대가 15개에서 21개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 8,346,193에서 11,684,671로 변경. Geth v1.16.7에 Fusaka, BPO1 일정과 함께 포함.',
       groups: [
         ['EIPs', [
@@ -136,9 +133,8 @@ const ETHEREUM = {
     {
       v: 'BPO1', title: 'BPO1 Upgrade', names: 'Blob Parameter Only', d: '2025-12-09', dl: 'mainnet activation', kind: 'bpo', tag: '', factsTop: true,
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Blob Parameter Only']],
-      live: 'Live on mainnet since Dec 9, 2025.',
       at: [['Block', '23,975,778'], ['Epoch', '412,672'], ['Slot', '13,205,504']],
-      facts: [['Activation', '2025-12-09 14:21:11 UTC'], ['Deployment', 'Holešky 2025-10-07 → Sepolia 2025-10-21 → Hoodi 2025-11-05 → Mainnet 2025-12-09'], ['Fork ID', '0xcba2a1c0'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
+      facts: [['Live on mainnet', '2025-12-09 14:21:11 UTC'], ['Deployment', 'Holešky 2025-10-07 → Sepolia 2025-10-21 → Hoodi 2025-11-05 → Mainnet 2025-12-09'], ['Fork ID', '0xcba2a1c0'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
       sum: 'Mainnet에 적용된 첫 BPO(Blob Parameter Only) fork. Fusaka 이후 block당 blob 목표가 6개에서 10개로, 최대가 9개에서 15개로 늘어남. 다른 프로토콜 동작은 바뀌지 않음.\n\nblob 수수료 조정 계수(Base Fee Update Fraction)는 5,007,716에서 8,346,193으로 변경. Geth v1.16.7에 Fusaka, BPO2 일정과 함께 포함.',
       groups: [
         ['EIPs', [
@@ -151,9 +147,8 @@ const ETHEREUM = {
     {
       v: 'Fusaka', title: 'Fusaka Upgrade', names: 'Fulu (CL) + Osaka (EL)', d: '2025-12-03', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Fulu(CL) + Osaka(EL)']],
-      live: 'Live on mainnet since Dec 3, 2025.',
       at: [['Block', '23,935,694'], ['Epoch', '411,392'], ['Slot', '13,164,544']],
-      facts: [['Activation', '2025-12-03 21:49:11 UTC'], ['Deployment', 'Holešky 2025-10-01 → Sepolia 2025-10-14 → Hoodi 2025-10-28 → Mainnet 2025-12-03'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
+      facts: [['Live on mainnet', '2025-12-03 21:49:11 UTC'], ['Deployment', 'Holešky 2025-10-01 → Sepolia 2025-10-14 → Hoodi 2025-10-28 → Mainnet 2025-12-03'], ['Fork ID', '0x5167e2a6'], ['Geth', 'v1.16.7 (2025-11-04)', 1]],
       sum: '이더리움의 확장성과 사용자 경험을 크게 개선한 upgrade. headliner PeerDAS(EIP-7594)로 각 node가 blob 데이터의 일부만 저장하면서도 전체 데이터의 가용성을 검증할 수 있어, L2가 쓰는 데이터 용량을 늘릴 수 있음.\n\nTransaction당 gas 상한, 기본 gas 한도 60M, BPO fork 메커니즘 도입. Geth v1.16.7이 mainnet Fusaka와 BPO1·BPO2 일정을 함께 넣었고, 노트에 "v1.16.6은 쓰지 말고 v1.16.7을 쓰라"고 명시.',
       groups: [
         ['EIPs', [
@@ -188,9 +183,8 @@ const ETHEREUM = {
     {
       v: 'Pectra', title: 'Pectra Upgrade', names: 'Electra (CL) + Prague (EL)', d: '2025-05-07', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Prague(EL) + Electra(CL)']],
-      live: 'Live on mainnet since May 7, 2025.',
       at: [['Block', '22,431,084'], ['Epoch', '364,032'], ['Slot', '11,649,024']],
-      facts: [['Activation', '2025-05-07 10:05:11 UTC'], ['Deployment', 'Holešky 2025-02-24 → Sepolia 2025-03-05 → Hoodi 2025-03-26 → Mainnet 2025-05-07'], ['Fork ID', '0xc376cf8b'], ['Geth', 'v1.15.9 (2025-04-21) or later', 1]],
+      facts: [['Live on mainnet', '2025-05-07 10:05:11 UTC'], ['Deployment', 'Holešky 2025-02-24 → Sepolia 2025-03-05 → Hoodi 2025-03-26 → Mainnet 2025-05-07'], ['Fork ID', '0xc376cf8b'], ['Geth', 'v1.15.9 (2025-04-21) or later', 1]],
       sum: '계정 추상화, validator 운영 개선, blob 확장을 도입한 upgrade. 일반 계정(EOA)이 smart contract 기능을 쓸 수 있고(EIP-7702), validator의 최대 유효 잔고가 2,048 ETH로 늘고(EIP-7251) 입금과 출금 처리가 개선됨(EIP-6110, EIP-7002). L2 데이터용 blob은 block당 목표 3개에서 6개, 최대 6개에서 9개로 늘어남(EIP-7691).\n\nGeth v1.15.9가 mainnet Prague 일정을 넣었고, v1.15.10도 Pectra 추종에 적합하다고 명시. v1.15.11은 Pectra 추종에 필수 아님.',
       groups: [
         ['EIPs', [
@@ -223,9 +217,8 @@ const ETHEREUM = {
     {
       v: 'Dencun', title: 'Dencun Upgrade', names: 'Deneb (CL) + Cancun (EL)', d: '2024-03-13', dl: 'mainnet activation', kind: 'fork', tag: '', factsTop: true,
       tags: [['major', 'Mainnet 활성화 완료'], ['', 'Deneb(CL) + Cancun(EL)']],
-      live: 'Live on mainnet since Mar 13, 2024.',
       at: [['Block', '19,426,587'], ['Epoch', '269,568'], ['Slot', '8,626,176']],
-      facts: [['Activation', '2024-03-13 13:55:35 UTC'], ['Deployment', 'Goerli 2024-01-17 → Sepolia 2024-01-30 → Holešky 2024-02-07 → Mainnet 2024-03-13'], ['Fork ID', '0x9f3d2254'], ['Geth', 'v1.13.12 (2024-02-09)', 1]],
+      facts: [['Live on mainnet', '2024-03-13 13:55:35 UTC'], ['Deployment', 'Goerli 2024-01-17 → Sepolia 2024-01-30 → Holešky 2024-02-07 → Mainnet 2024-03-13'], ['Fork ID', '0x9f3d2254'], ['Geth', 'v1.13.12 (2024-02-09)', 1]],
       sum: 'L2 확장을 위해 blob transaction을 도입한 upgrade. headliner Proto-danksharding(EIP-4844)으로 L2가 데이터를 blob에 담아 올릴 수 있게 됐고, block당 blob은 목표 3개, 최대 6개로 시작.\n\nGeth v1.13.12가 mainnet Cancun 일정을 넣음.',
       groups: [
         ['EIPs', [
