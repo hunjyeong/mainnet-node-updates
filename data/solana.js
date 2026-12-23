@@ -10,6 +10,7 @@ const SIMD_URLS = {
   302: SIMD + 'blob/main/proposals/0302-bn254-g2-syscalls.md',
   326: SIMD + 'blob/main/proposals/0326-alpenglow.md',
   357: SIMD + 'blob/main/proposals/0357-alpenglow_validator_admission_ticket.md',
+  384: SIMD + 'blob/main/proposals/0384-alpenglow-migration.md',
   385: SIMD + 'blob/main/proposals/0385-transaction-v1.md',
   387: SIMD + 'blob/main/proposals/0387-bls-pubkey-management-in-vote-account.md',
   388: SIMD + 'blob/main/proposals/0388-bls12-381-syscalls.md',
@@ -230,10 +231,15 @@ const SOLANA = {
       v: 'v4.3', d: '2026-09-21', kind: 'major', tag: '', factsTop: true, tags: [], refs: 'simd',
       relTags: ['v4.3.0', 'v4.3.2'],
       facts: [['Mainnet', 'Recommended for general adoption 2026-09-21'], ['Releases', 'v4.3.0 (2026-09-18), latest v4.3.2 (2026-10-15)'], ['Feature gates', 'All listed gates active on mainnet since 2026-12-09']],
-      sum: '합의 프로토콜을 TowerBFT에서 Alpenglow로 바꾼 버전. 확정 시간 목표는 12.8초에서 약 150ms로 단축.',
+      sum: '합의 프로토콜을 TowerBFT에서 Alpenglow로 바꾼 버전. TowerBFT에서 약 12.8초 걸리던 block 확정을 약 150ms로 줄이는 것이 목표.',
       groups: [
       ['Features', [
-        ['Alpenglow', [326], 'Validator가 투표를 transaction 대신 직접 주고받아 1~2회 투표로 block을 확정. 전환 시점에 validator는 v4.3.2 필요. Epoch 1064 (2026-10-21) 활성화', 'Live'],
+        // 약 150ms는 solana.com의 목표치. 단일 RPC node로 잰 외부 측정값은 측정 방식의 한계가 있어 싣지 않는다.
+        ['Alpenglow', [326, 384], '투표와 block 확정을 맡는 Votor를 적용해, validator가 직접 주고받는 1~2회 투표로 block을 확정. Block 전파 방식을 바꾸는 Rotor는 다음 단계이며 일정 미정. 활성화 때 validator는 Agave 기반 client v4.3.2가 필요했고 Firedancer는 지원되지 않음. Epoch 1064 (2026-10-21) 활성화, slot 459,653,000부터 Alpenglow로 합의', 'Live', {
+          problem: 'TowerBFT는 투표를 transaction으로 보내 block에 기록하고, 그 위로 32 slot만큼 투표가 쌓여야 block을 확정함. Slot 400ms 기준 약 12.8초, 200ms 기준 약 6.4초. 투표가 network와 연산 자원을 쓰고, 프로토콜의 안전성 증명이 없음.',
+          fix: 'Validator끼리 투표를 직접 보내고 BLS 서명으로 묶어 certificate를 만듦. 1차 투표에서 stake의 80% 이상이 찬성하면 바로 확정하고, 60% 이상이면 2차 투표에서 다시 60% 이상이 찬성할 때 확정. Skip 투표가 60% 이상이면 그 slot은 건너뜀.',
+          pros: '확정 시간 목표 약 150ms. 악의적인 stake 20%에 더해 offline stake 20%까지 견딤. Transaction 실행, 형식, 수수료는 그대로임.',
+          cons: '악의적인 stake를 견디는 한도는 20%로, 2회 투표 방식의 33%보다 낮음. 합의에 참여하는 validator는 최대 2,000개. 투표 transaction이 block에서 빠져 transaction 수와 TPS가 실제 사용량과 무관하게 낮아짐. confirmed와 finalized가 같은 상태를 뜻하게 됐고, confirmed는 이후 release에서 제거될 예정.' }],
         ['Incremental Rent Reduction (step 3)', [437], '바이트당 rent를 5,080에서 2,575 lamports로 인하. Epoch 1110 (2026-12-09) 활성화', 'Live']], 'Live 2'],
       ['운영자 조치 필요 (Breaking)', [
         ['BigTable flag를 켠 상태에서 연결에 실패하면 validator가 종료됨', []],
@@ -270,8 +276,9 @@ const SOLANA = {
         ['Optimized Token Program (p-token)', [266], 'Token 프로그램을 compute unit을 95~98% 덜 쓰는 구현으로 교체. Epoch 971 활성화', 'Live'],
         ['100M CU Blocks', [286], 'Block당 compute unit 한도를 60M에서 100M으로 확대. Epoch 1009 (2026-07-29) 활성화', 'Live'],
         ['BN254 G2 Syscalls', [302], '영지식 증명 검증에 쓰는 BN254 G2 연산 syscall 추가. Epoch 985 활성화', 'Live'],
-        ['Validator Admission Ticket', [357], 'BLS 공개키를 등록한 상위 2,000개 validator만 합의에 참여. Alpenglow 활성화 이후 epoch마다 vote 계정에서 0.8 SOL 차감. Epoch 1006 (2026-07-22) 활성화', 'Live'],
-        ['BLS Pubkey Management in Vote Account', [387], 'Vote 계정에 BLS 공개키를 등록하는 기능 추가. Epoch 999 (2026-07-08) 활성화', 'Live'],
+        // SIMD-0357의 1.6 SOL은 epoch 48시간 기준. Slot 200ms(epoch 약 24시간)에서는 0.8 SOL (solana.com/upgrades/bls-pubkey-vat).
+        ['Validator Admission Ticket', [357], 'BLS 공개키를 등록한 validator 중 stake 상위 최대 2,000개만 합의에 참여. Epoch 1006 (2026-07-22) 활성화. 참가비는 Alpenglow가 활성화된 epoch 1064 (2026-10-21)부터 부과되며, epoch마다 vote 계정에서 0.8 SOL을 다음 epoch 몫으로 차감해 소각. 잔액이 부족하면 다음 epoch에 투표와 block 생성 불가', 'Live'],
+        ['BLS Pubkey Management in Vote Account', [387], 'Vote 계정에 BLS 공개키를 등록하는 기능 추가. Alpenglow는 투표를 BLS 서명으로 묶으며, 기존 ed25519 공개키는 여기에 쓸 수 없어 별도 등록이 필요. Epoch 999 (2026-07-08) 활성화', 'Live'],
         ['BLS12-381 Syscalls', [388], 'BLS12-381 곡선 연산 syscall 추가. Epoch 986 활성화', 'Live'],
         ['XDP on Solana', [], 'Kernel의 network 처리를 우회해 block 전파를 빠르게 함. Protocol 변경이 아니라 Agave 설정. 4.1에서 experimental 표시가 빠졌고, 4.2부터 Linux에서 copy mode가 기본으로 켜짐', 'No feature gate']], 'Live 6, no feature gate 1'],
       ['운영자 조치 필요 (Breaking)', [
