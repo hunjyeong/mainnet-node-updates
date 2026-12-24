@@ -36,7 +36,7 @@ const SIMD_URLS = {
   743: SIMD + 'blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md',
   759: SIMD + 'blob/main/proposals/0759-typed-transaction-signers.md'
 };
-// Agave Releases 기준: Mainnet 권장 문구가 있는 release, GitHub Latest로 지정된 release, 최신 pre-release만 넣는다. alpha·beta와 "Testnet·Devnet 권장"만 적힌 release는 뺀다.
+// Agave Releases 기준: Mainnet 권장 또는 사용 가능 문구가 있는 release, GitHub Latest로 지정된 release, 최신 pre-release만 넣는다. alpha·beta와 "Testnet·Devnet 권장"만 적힌 release는 뺀다.
 // v4.3, v4.2, v4.1의 날짜는 release schedule의 mainnet 일반 채택 권장일, Breaking 항목은 CHANGELOG 기준이다.
 const SOLANA = {
   id: 'solana',
@@ -56,7 +56,7 @@ const SOLANA = {
     ['Solana Status', 'https://status.solana.com/'],
     ['Solana Changelog', 'https://solana.com/changelog']
   ],
-  status: 'status.solana.com 기준 2026-12-23 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
+  status: 'status.solana.com 기준 2026-12-24 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
   upgrades: {
     title: 'Network Upgrades',
     refs: 'simd',
@@ -64,7 +64,7 @@ const SOLANA = {
     releases: [
       {
         v: 'Solana 3.0', title: 'Solana 3.0 Upgrade', d: '2027-02', dl: 'expected', kind: 'plan', tag: '', factsTop: true, tags: [],
-        facts: [['Mainnet (planned)', 'Feb 2027'], ['Agave', 'v5.0 (no release candidate yet)'], ['Firedancer', 'v27.01']],
+        facts: [['Mainnet (planned)', 'Feb 2027'], ['Agave', 'v5.0 (no release candidate yet, general adoption target 2027-01-25)'], ['Firedancer', 'v27.01']],
         sum: 'Agave에서 읽기용 RPC를 떼어내고 post-quantum 서명 transaction을 추가하는 upgrade. 모두 개발 중.',
         groups: [
         ['Features', [
@@ -118,10 +118,10 @@ const SOLANA = {
   refUrls: SIMD_URLS,
   releases: [
     {
-      v: 'v4.5.2', d: '2026-12-22', kind: 'pre', tag: 'v4.5.2',
-      tags: [['pre', 'Pre-release'], ['', 'Mainnet 권장 문구 없음']],
-      facts: [['GitHub 표시', 'Pre-release'], ['권장 범위', '노트에 없음']],
-      sum: 'v4.5.1 이후 backport 3건을 묶은 pre-release. 중단된 block에서 생기는 메모리 누수를 수정. Release 노트에 채택 권장 문구가 없음.',
+      v: 'v4.5.2', d: '2026-12-22', kind: 'patch', tag: 'v4.5.2',
+      tags: [['', 'Patch'], ['', 'GitHub Latest'], ['', 'Mainnet 사용 가능']],
+      facts: [['GitHub 표시', 'Latest'], ['사용 범위', 'Testnet, Devnet, Mainnet Beta에 적합한 안정 release']],
+      sum: 'v4.5.1 이후 backport 3건을 묶은 patch. 중단된 block에서 생기는 메모리 누수를 수정. Pre-release로 게시됐다가 정식 release로 바뀌어 GitHub Latest로 지정됨.',
       groups: [['변경', [
         ['Scheduler: 중단된 block에서 해제되지 않던 메모리를 해제', [17564]],
         ['Vendored quinn, quinn-proto crate 갱신', [17562]],
@@ -129,9 +129,9 @@ const SOLANA = {
     },
     {
       v: 'v4.5.1', d: '2026-12-16', kind: 'patch', tag: 'v4.5.1',
-      tags: [['', 'Patch'], ['', 'GitHub Latest'], ['', 'Mainnet 권장 문구 없음']],
-      facts: [['GitHub 표시', 'Latest'], ['권장 범위', '노트에 없음']],
-      sum: 'v4.5.0 이후 backport 묶음. Slot당 entry 바이트 예산을 절반으로 줄이는 runtime 변경이 들어 있음. Pre-release로 게시됐다가 정식 release로 바뀌어 GitHub Latest로 지정됨. Release 노트에 채택 권장 문구는 없음.',
+      tags: [['', 'Patch'], ['', 'Mainnet 사용 가능']],
+      facts: [['사용 범위', 'Testnet, Devnet, Mainnet Beta에 적합한 안정 release']],
+      sum: 'v4.5.0 이후 backport 묶음. Slot당 entry 바이트 예산을 절반으로 줄이는 runtime 변경이 들어 있음.',
       groups: [['변경', [
         ['Runtime: slot당 entry 바이트 예산을 절반으로 축소 (block 크기 목표 20MiB에서 10MiB로)', [17424]],
         ['Runtime 성능: 수정된 계정의 lt hash를 slot 끝에 최종 상태로 한 번만 계산', [17373]],
