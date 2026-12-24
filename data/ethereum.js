@@ -16,8 +16,8 @@ const ETHEREUM = {
     ['All EIPs', 'https://eips.ethereum.org/all']
   ],
   status: [
-    '최신 Geth v1.17.11 (2026-12-03)',
-    'Geth에 들어간 Glamsterdam 일정은 Sepolia와 Hoodi뿐',
+    '최신 Geth v1.17.12 (2026-12-23), Glamsterdam mainnet 일정 포함',
+    'Attester slashing 임시 중단(EIP-8560)은 Glamsterdam보다 먼저 2027-01-07 06:27:35 UTC에 mainnet 적용 예정',
     'Hegotá mainnet은 2027년 2분기 예상, 미확정',
     'Hegotá 범위 논의 중'
   ],
@@ -26,9 +26,16 @@ const ETHEREUM = {
       v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
       facts: [['Mainnet (planned)', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: '범위를 조정 중인 다음 upgrade. forkcast에 따르면 post-quantum 전환을 우선하기 위해 범위를 크게 줄였고, FOCIL(EIP-7805)이 제외되면서 Frame Transaction(EIP-8141)이 유일한 headliner로 남음.\n\n아래 상태는 2026-12-22 forkcast 기준이고, Considered 단계인 EIP는 없음. Meta EIP-8081의 목록은 2026-12-17 개발자 회의(ACDE 251) 결과가 반영되지 않아 forkcast와 다름.',
+      sum: '범위를 조정 중인 다음 upgrade. forkcast에 따르면 post-quantum 전환을 우선하기 위해 범위를 크게 줄였고, FOCIL(EIP-7805)이 제외되면서 Frame Transaction(EIP-8141)이 유일한 headliner로 남음.\n\n아래 상태는 2026-12-24 forkcast 기준이고, Considered 단계인 EIP는 없음. Meta EIP-8081의 목록은 2026-12-17(ACDE 251)과 2026-12-22(ACDC 194) 개발자 회의 결과가 반영되지 않아 forkcast와 다름.',
       groups: [
         ['EIPs', [
+          ['Deactivate SELFDESTRUCT', [4758],
+            'SELFDESTRUCT를 SENDALL로 바꿔 잔액만 보내고 코드와 저장소는 지우지 않음', 'EL', {
+              problem: 'SELFDESTRUCT는 계정의 코드와 storage를 모두 지움. Verkle tree에서는 계정 데이터가 여러 키에 흩어져 저장돼 이렇게 지울 수 없음.',
+              fix: 'SELFDESTRUCT를 SENDALL로 바꿔, 계정의 ETH를 모두 보내는 기능만 남김.',
+              pros: 'Verkle tree로 전환하는 데 걸림돌이 없어짐. ETH를 회수하는 용도로만 쓰던 앱은 그대로 동작함.',
+              cons: 'SELFDESTRUCT 후 CREATE2로 같은 주소에 contract를 다시 배포하는 방식은 쓸 수 없음. 이 방식으로 upgrade하던 contract는 다른 방법을 써야 함.'
+            }],
           ['Code-Controlled EOA Delegation', [7851],
             'EIP-7702로 위임한 EOA가 코드로 위임 대상을 바꾸고 기존 ECDSA 키의 권한을 영구히 끌 수 있게 함', 'EL', {
               problem: 'EIP-7702로 EOA를 smart contract 지갑으로 써도 기존 ECDSA 키가 모든 권한을 계속 가짐. 키가 유출되거나 양자 컴퓨터로 깨지면 계정을 빼앗길 수 있음.',
@@ -77,15 +84,8 @@ const ETHEREUM = {
               fix: 'Execution 주소가 post-quantum 공개키(leanXMSS)를 미리 등록하는 요청 유형과 contract를 추가. Validator는 80바이트, 빌더는 40바이트를 등록하고, 키를 실제로 가졌다는 증명이 필요함.',
               pros: '실제 전환보다 훨씬 앞서 키를 등록할 수 있음. 이후 전환 fork의 설계는 정해 두지 않아 선택지가 남음.',
               cons: '등록한 키의 사용 방법은 이후 fork에서 정해야 함. 0x00 validator는 먼저 자격 증명을 바꿔야 등록할 수 있음. Consensus layer가 요청을 무시해도 수수료는 돌려받지 못함.'
-            }]], 'Scheduled 7'],
+            }]], 'Scheduled 8'],
         ['', [
-          ['Deactivate SELFDESTRUCT', [4758],
-            'SELFDESTRUCT를 SENDALL로 바꿔 잔액만 보내고 코드와 저장소는 지우지 않음', 'EL', {
-              problem: 'SELFDESTRUCT는 계정의 코드와 storage를 모두 지움. Verkle tree에서는 계정 데이터가 여러 키에 흩어져 저장돼 이렇게 지울 수 없음.',
-              fix: 'SELFDESTRUCT를 SENDALL로 바꿔, 계정의 ETH를 모두 보내는 기능만 남김.',
-              pros: 'Verkle tree로 전환하는 데 걸림돌이 없어짐. ETH를 회수하는 용도로만 쓰던 앱은 그대로 동작함.',
-              cons: 'SELFDESTRUCT 후 CREATE2로 같은 주소에 contract를 다시 배포하는 방식은 쓸 수 없음. 이 방식으로 upgrade하던 contract는 다른 방법을 써야 함.'
-            }],
           ['Replace cumulative receipt fields', [8116],
             'Receipt의 누적 gas 사용량을 transaction별 gas 사용량으로 교체', 'EL', {
               problem: 'Receipt에는 block 안에서 누적된 gas 사용량만 들어 있음. Transaction 하나의 사용량을 검증하려면 앞 receipt도 필요하고, receipt를 병렬로 만들기도 어려움.',
@@ -99,15 +99,15 @@ const ETHEREUM = {
               fix: 'Frame Transaction의 증명 frame에서 SLH-DSA-SHAKE-256s와 256f 서명을 client가 직접 검증. 비용은 각각 215,700 gas와 447,500 gas.',
               pros: '이미 FIPS 205를 지원하는 보안 장비와 키 관리 서비스로 transaction을 승인할 수 있음. Hash 기반 서명이라 새로운 암호학적 가정도 추가되지 않음.',
               cons: '서명이 29,792바이트와 49,856바이트로 큼. 검증 비용이 EIP-8141의 public mempool 한도(100,000 gas)를 넘어, 한도가 오르기 전에는 public mempool로 전파할 수 없음. EIP 문서가 아직 정식 등록되지 않은 초안임.'
-            }]], 'Proposed 3']
+            }]], 'Proposed 2']
       ]
     },
     {
       v: 'Glamsterdam', title: 'Glamsterdam Upgrade', names: 'Gloas (CL) + Amsterdam (EL)', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
       tags: [['up', '예정 · testnet 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
       at: [['Block', 'TBD'], ['Epoch', '505,600'], ['Slot', '16,179,200']],
-      facts: [['Mainnet (planned)', '2027-01-26 14:40:23 UTC'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (v1.17.11 schedules Sepolia and Hoodi only)', 1]],
-      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고 forkcast도 1월 26일로 표기. 다만 Meta EIP-7773의 mainnet 칸은 비어 있고 ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
+      facts: [['Mainnet (planned)', '2027-01-26 14:40:23 UTC'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', '0xb58019c7'], ['Geth', 'v1.17.12 (2026-12-23)', 1]],
+      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고, Geth v1.17.12도 같은 시각으로 mainnet 일정을 넣음. forkcast도 1월 26일로 표기. 다만 Meta EIP-7773은 mainnet 칸이 비어 있고 2026-12-22 회의(ACDC 194)에서 추가된 EIP-8560도 아직 목록에 없으며, ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
       groups: [
         ['EIPs', [
           ['Resource-Based Intrinsic Transaction Gas', [2780],
@@ -249,7 +249,14 @@ const ETHEREUM = {
               fix: '빌더 전용 입금 contract와 종료 contract, 요청 유형을 추가. 종료는 빌더의 execution 주소만 요청할 수 있음.',
               pros: '빌더와 validator의 입금 처리가 분리되고, 자금 소유자가 직접 종료할 수 있음. Block당 서명 검증 수에도 상한을 둠.',
               cons: '처리 대기 중인 대금이 있으면 종료할 수 없음. 운영자가 따로 있으면 계속 입찰에 이겨 소유자의 종료를 막을 수 있음. 자격 증명이나 서명을 잘못 넣은 입금은 contract에 영구히 묶임.'
-            }]], 'Scheduled 20'],
+            }],
+          ['Temporarily Disable Attester Slashings', [8560],
+            'Attester slashing이 든 block을 무효로 처리하는 임시 규칙. Glamsterdam보다 먼저 mainnet epoch 501,248(2027-01-07 06:27:35 UTC)부터 적용', 'CL', {
+              problem: 'Attester slashing 하나로 최대 131,072개 validator를 slashing할 수 있는데, 증거는 BLS 합산 서명으로 확인함. BLS가 약해지면 합산 공개키의 개인키 하나만 복구해도 정직한 validator를 대량으로 slashing할 수 있음.',
+              fix: '적용 epoch부터 Izar upgrade까지 attester slashing이 든 block을 무효로 처리하고, block 밖에서 받은 것은 무시. State transition과 데이터 구조는 바꾸지 않는 soft fork이며, client에서 기본으로 켜짐. Proposer slashing은 그대로 유지.',
+              pros: '복구한 합산 키로 validator를 대량 slashing하는 공격을 막음. Hard fork와 별개로 적용할 수 있고, slashing 탐지 소프트웨어를 고칠 필요가 없음.',
+              cons: '적용 기간에는 서로 충돌하는 투표에 서명해도 자동으로 처벌되지 않음. 전체 stake의 과반이 규칙을 적용해야 안전함. 위조한 proposer slashing은 막지 못함.'
+            }]], 'Scheduled 21'],
         ['', [
           ['eth/70 - Partial Block Receipt Lists', [7975],
             'P2P 프로토콜에서 block receipt 목록을 나눠 요청할 수 있게 함', 'EL', {
