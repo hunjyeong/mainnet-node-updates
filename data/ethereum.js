@@ -107,7 +107,7 @@ const ETHEREUM = {
       tags: [['up', '예정 · testnet 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
       at: [['Block', 'TBD'], ['Epoch', '505,600'], ['Slot', '16,179,200']],
       facts: [['Mainnet (planned)', '2027-01-26 14:40:23 UTC'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', '0xb58019c7'], ['Geth', 'v1.17.12 (2026-12-23)', 1]],
-      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고, Geth v1.17.12도 같은 시각으로 mainnet 일정을 넣음. forkcast도 1월 26일로 표기. 다만 Meta EIP-7773은 mainnet 칸이 비어 있고 2026-12-22 회의(ACDC 194)에서 추가된 EIP-8560도 아직 목록에 없으며, ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
+      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고 forkcast도 1월 26일로 표기. 다만 Meta EIP-7773은 mainnet 칸이 비어 있고 2026-12-22 회의(ACDC 194)에서 추가된 EIP-8560도 아직 목록에 없으며, ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
       groups: [
         ['EIPs', [
           ['Resource-Based Intrinsic Transaction Gas', [2780],
