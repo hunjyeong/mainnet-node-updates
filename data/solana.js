@@ -56,7 +56,7 @@ const SOLANA = {
     ['Solana Status', 'https://status.solana.com/'],
     ['Solana Changelog', 'https://solana.com/changelog']
   ],
-  status: 'status.solana.com 기준 2026-12-24 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
+  status: 'status.solana.com 기준 2026-12-26 Mainnet Beta 클러스터와 RPC node 정상(All Systems Operational), 최근 15일 장애 보고 없음.',
   upgrades: {
     title: 'Network Upgrades',
     refs: 'simd',
