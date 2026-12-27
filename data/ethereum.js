@@ -83,7 +83,7 @@ const ETHEREUM = {
               problem: 'Validator와 빌더가 쓰는 BLS 서명은 양자 컴퓨터에 안전하지 않음. BLS가 깨진 뒤에는 새 키를 알리는 메시지도 믿을 수 없어, 그 전에 키를 등록해야 함.',
               fix: 'Execution 주소가 post-quantum 공개키(leanXMSS)를 미리 등록하는 요청 유형과 contract를 추가. Validator는 80바이트, 빌더는 40바이트를 등록하고, 키를 실제로 가졌다는 증명이 필요함.',
               pros: '실제 전환보다 훨씬 앞서 키를 등록할 수 있음. 이후 전환 fork의 설계는 정해 두지 않아 선택지가 남음.',
-              cons: '등록한 키의 사용 방법은 이후 fork에서 정해야 함. 0x00 validator는 먼저 자격 증명을 바꿔야 등록할 수 있음. Consensus layer가 요청을 무시해도 수수료는 돌려받지 못함.'
+              cons: '등록한 키의 사용 방법은 이후 fork에서 정해야 함. 0x00 validator는 먼저 자격 증명을 바꿔야 등록할 수 있음. 등록 수수료가 없어, 대량의 spam 요청으로 정상 등록이 늦어질 수 있음. Consensus layer가 무시한 요청에 쓴 gas는 돌려받지 못함.'
             }]], 'Scheduled 8'],
         ['', [
           ['Replace cumulative receipt fields', [8116],
