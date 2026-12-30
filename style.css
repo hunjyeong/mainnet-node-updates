@@ -9,6 +9,8 @@
     --chip: #f4f5f8;
     --accent: #2456c9;
     --accent-bg: #e9effc;
+    --seg-bg: #e9effa;
+    --seg-ink: #27457c;
     --warn: #8a4b00;
     --warn-bg: #fdf0dc;
     --hot: #c62f35;
@@ -26,6 +28,8 @@
     --chip: #232935;
     --accent: #8fb0ff;
     --accent-bg: #1f2d4f;
+    --seg-bg: #1f2d4f;
+    --seg-ink: #b9ccff;
     --warn: #f0b563;
     --warn-bg: #3b2a12;
     --hot: #ff8a8d;
@@ -114,63 +118,55 @@ button:focus-visible {
     gap: 8px
 }
 
-.tools button {
+.seg {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--card)
+}
+
+.seg button {
     display: grid;
     place-items: center;
-    min-width: 40px;
-    height: 40px;
+    width: 40px;
+    height: 36px;
     padding: 0;
     border: 0;
-    border-radius: 9px;
     background: transparent;
     color: var(--mute);
     font: inherit;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer
 }
 
-.tools button:hover {
-    color: var(--accent)
+.seg button:first-child {
+    border-radius: 8px 0 0 8px
 }
 
-.langs {
-    display: flex;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card)
+.seg button:last-child {
+    border-left: 1px solid var(--line);
+    border-radius: 0 8px 8px 0
 }
 
-.langs button[aria-pressed=true] {
-    background: var(--accent-bg);
-    color: var(--accent)
+.seg button:hover {
+    color: var(--seg-ink)
 }
 
-.tools .theme {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card)
+.seg button[aria-pressed=true] {
+    background: var(--seg-bg);
+    color: var(--seg-ink);
+    font-weight: 700
 }
 
-.theme svg {
-    width: 20px;
-    height: 20px;
+.seg svg {
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round
-}
-
-.theme .sun,
-[data-theme=dark] .theme .moon {
-    display: none
-}
-
-[data-theme=dark] .theme .sun {
-    display: block
 }
 
 .jump {
@@ -676,6 +672,15 @@ ul.status li+li {
 }
 
 @media(max-width:640px) {
+    .tools {
+        gap: 6px
+    }
+
+    .seg button {
+        width: 32px;
+        height: 34px
+    }
+
     .ptop {
         grid-template-columns: minmax(0, 1fr)
     }
