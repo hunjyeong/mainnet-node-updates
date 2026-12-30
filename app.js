@@ -122,18 +122,18 @@ ${lists(c).map(card).join('')}</section>`;
   // 오른쪽 위 버튼: 언어(en·ko)와 테마(light·dark). 고른 값은 브라우저에 저장한다.
   const html = document.documentElement;
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 저장이 막힌 환경에서는 이번 방문에만 적용 */ } };
-  const langs = document.querySelectorAll('[data-set-lang]'), theme = document.getElementById('theme');
+  const langs = document.querySelectorAll('[data-set-lang]'), themes = document.querySelectorAll('[data-set-theme]');
+  const THEME_NAMES = { light: ['라이트 모드', 'Light mode'], dark: ['다크 모드', 'Dark mode'] };
   const sync = () => {
     langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === html.lang));
-    const dark = html.dataset.theme === 'dark';
-    theme.title = html.lang === 'ko' ? (dark ? '라이트 모드로 전환' : '다크 모드로 전환') : (dark ? 'Switch to light mode' : 'Switch to dark mode');
-    theme.setAttribute('aria-label', theme.title);
+    themes.forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.setTheme === (html.dataset.theme || 'light'));
+      b.title = THEME_NAMES[b.dataset.setTheme][html.lang === 'ko' ? 0 : 1];
+      b.setAttribute('aria-label', b.title);
+    });
   };
   langs.forEach(b => b.addEventListener('click', () => { html.lang = b.dataset.setLang; save('lang', html.lang); sync(); }));
-  theme.addEventListener('click', () => {
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-    save('theme', html.dataset.theme); sync();
-  });
+  themes.forEach(b => b.addEventListener('click', () => { html.dataset.theme = b.dataset.setTheme; save('theme', html.dataset.theme); sync(); }));
   sync();
 
   // Markdown 내보내기 시 선택하지 않은 버전도 모두 포함
