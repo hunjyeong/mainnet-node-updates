@@ -17,38 +17,24 @@ const ETHEREUM = {
   ],
   status: [
     '최신 Geth v1.17.12 (2026-12-23), Glamsterdam mainnet 일정 포함',
-    'Attester slashing 임시 중단(EIP-8560)은 Glamsterdam보다 먼저 2027-01-07 06:27:35 UTC에 mainnet 적용 예정',
-    'Hegotá mainnet은 2027년 2분기 예상, 미확정',
-    'Hegotá 범위 논의 중'
+    'Attester slashing 임시 중단(EIP-8560)은 Glamsterdam보다 먼저 2027-01-07 06:27:35 UTC에 mainnet 적용 예정. Node 운영자는 그 전에 consensus client 업데이트 필요',
+    'Hegotá는 2026-12-29에 Heze와 Bogotá로 나뉨. 순서는 Heze → Izar → Bogotá',
+    'Forkcast 목표 시점: Heze와 Izar 2027년 1분기, Bogotá 2분기. 모두 미확정'
   ],
   releases: [
     {
-      v: 'Hegotá', title: 'Hegotá Upgrade', names: 'Heze (CL) + Bogotá (EL)', d: '2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
-      tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + Heze(CL)']],
-      facts: [['Mainnet (planned)', 'TBD (ethereum.org: Q2 2027, not yet confirmed)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: '범위를 조정 중인 다음 upgrade. forkcast에 따르면 post-quantum 전환을 우선하기 위해 범위를 크게 줄였고, FOCIL(EIP-7805)이 제외되면서 Frame Transaction(EIP-8141)이 유일한 headliner로 남음.\n\n아래 상태는 2026-12-24 forkcast 기준이고, Considered 단계인 EIP는 없음. Meta EIP-8081의 목록은 2026-12-17(ACDE 251)과 2026-12-22(ACDC 194) 개발자 회의 결과가 반영되지 않아 forkcast와 다름.',
+      v: 'Bogotá', title: 'Bogotá Upgrade', names: 'Bogotá (EL) + TBD (CL)', d: 'Q2 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
+      tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + CL 이름 미정']],
+      facts: [['Mainnet (planned)', 'TBD (forkcast target: Q2 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
+      sum: 'Izar 다음 upgrade. Headliner는 transaction 검증 방식을 contract로 정할 수 있게 하는 Frame Transaction(EIP-8141). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘면서 execution layer EIP가 이쪽으로 옮겨짐. Consensus layer 쪽 이름은 아직 정해지지 않음.\n\n같은 회의에서 SELFDESTRUCT 비활성화(EIP-4758)는 제외됨. 아래 상태는 2026-12-30 forkcast 기준이고, Considered 단계인 EIP는 없음. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기하며, ethereum.org의 Hegotá 예상 시점은 2027년 2분기.',
       groups: [
         ['EIPs', [
-          ['Deactivate SELFDESTRUCT', [4758],
-            'SELFDESTRUCT를 SENDALL로 바꿔 잔액만 보내고 코드와 저장소는 지우지 않음', 'EL', {
-              problem: 'SELFDESTRUCT는 계정의 코드와 storage를 모두 지움. Verkle tree에서는 계정 데이터가 여러 키에 흩어져 저장돼 이렇게 지울 수 없음.',
-              fix: 'SELFDESTRUCT를 SENDALL로 바꿔, 계정의 ETH를 모두 보내는 기능만 남김.',
-              pros: 'Verkle tree로 전환하는 데 걸림돌이 없어짐. ETH를 회수하는 용도로만 쓰던 앱은 그대로 동작함.',
-              cons: 'SELFDESTRUCT 후 CREATE2로 같은 주소에 contract를 다시 배포하는 방식은 쓸 수 없음. 이 방식으로 upgrade하던 contract는 다른 방법을 써야 함.'
-            }],
           ['Code-Controlled EOA Delegation', [7851],
             'EIP-7702로 위임한 EOA가 코드로 위임 대상을 바꾸고 기존 ECDSA 키의 권한을 영구히 끌 수 있게 함', 'EL', {
               problem: 'EIP-7702로 EOA를 smart contract 지갑으로 써도 기존 ECDSA 키가 모든 권한을 계속 가짐. 키가 유출되거나 양자 컴퓨터로 깨지면 계정을 빼앗길 수 있음.',
               fix: '지갑 코드가 위임 대상을 직접 바꾸는 SETSELFDELEGATE opcode를 추가. 실행하면 위임 표시가 0xef0101로 바뀌고, 기존 키로는 transaction과 위임 서명을 할 수 없게 됨.',
               pros: '주소와 자산을 옮기지 않고 기존 키의 권한을 없앨 수 있음. 이후에도 지갑 코드로 위임 대상을 바꿀 수 있음.',
               cons: '되돌릴 수 없음. 코드가 없는 주소 등 잘못된 대상을 지정하면 계정을 영구히 쓸 수 없음. ERC-20 permit처럼 contract가 직접 확인하는 서명은 기존 키로도 계속 통과될 수 있음.'
-            }],
-          ['Remove deposit and eth1data fields', [8015],
-            'EIP-6110 전환 이후 쓰지 않는 예전 입금·Eth1 데이터 필드를 beacon block과 상태에서 제거', 'CL', {
-              problem: 'Pectra의 EIP-6110 이후 쓰지 않는 예전 입금 필드와 Eth1 데이터 필드가 beacon block과 state에 남아 있음.',
-              fix: '이 필드들과 Eth1 투표 절차를 제거.',
-              pros: 'Block 검증과 client 코드가 단순해짐. ProgressiveContainer 덕분에 다른 필드의 Merkle 증명 위치는 바뀌지 않음.',
-              cons: '과거 block과 state는 예전 구조를 유지하므로 client가 두 구조를 모두 처리해야 함.'
             }],
           ['Frame Transaction', [8141],
             'Transaction을 여러 frame으로 나눠 검증, 실행, gas 지불 방식을 contract로 정할 수 있는 새 transaction 유형', 'EL', {
@@ -70,21 +56,7 @@ const ETHEREUM = {
               fix: '0xae를 이더리움 L1에서 앞으로도 쓰지 않을 확장용 opcode(EXTENSION)로 예약.',
               pros: '다른 chain이 충돌 걱정 없이 0xae로 기능을 확장할 수 있음. L1 client는 바꿀 것이 없음.',
               cons: 'L1에서 쓸 수 있는 opcode 하나가 영구히 줄어듦. 0xae 뒤의 형식은 정하지 않아 chain끼리 따로 조율해야 함.'
-            }],
-          ['Disallow new 0x00 validators', [8365],
-            '0x00 출금 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator는 영향 없음', 'CL', {
-              problem: 'BLS 자격 증명(0x00)을 쓰는 validator는 2026년 8월 기준 약 9,200개로 줄었지만, 2026년에도 58개가 새로 생김. 이들은 execution layer에서 종료를 요청할 수 없고, 키를 잃으면 자금을 찾을 수 없음.',
-              fix: '0x00 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator와 0x01로의 전환은 그대로 유지.',
-              pros: '0x00 validator가 더 늘지 않아, 이후 이 유형을 완전히 정리하기 쉬워짐.',
-              cons: '처리되지 않은 입금의 ETH는 되찾을 수 없음. 활성화 시점에 대기 중이던 입금도 해당됨. 기존 0x00 validator 문제는 해결하지 않음.'
-            }],
-          ['Post-Quantum Material Registration', [8483],
-            'Validator와 빌더의 실행 주소가 post-quantum 공개키 등의 자료를 미리 등록하는 요청 유형과 contract 추가', 'CL', {
-              problem: 'Validator와 빌더가 쓰는 BLS 서명은 양자 컴퓨터에 안전하지 않음. BLS가 깨진 뒤에는 새 키를 알리는 메시지도 믿을 수 없어, 그 전에 키를 등록해야 함.',
-              fix: 'Execution 주소가 post-quantum 공개키(leanXMSS)를 미리 등록하는 요청 유형과 contract를 추가. Validator는 80바이트, 빌더는 40바이트를 등록하고, 키를 실제로 가졌다는 증명이 필요함.',
-              pros: '실제 전환보다 훨씬 앞서 키를 등록할 수 있음. 이후 전환 fork의 설계는 정해 두지 않아 선택지가 남음.',
-              cons: '등록한 키의 사용 방법은 이후 fork에서 정해야 함. 0x00 validator는 먼저 자격 증명을 바꿔야 등록할 수 있음. Consensus layer가 요청을 무시해도 수수료는 돌려받지 못함.'
-            }]], 'Scheduled 8'],
+            }]], 'Scheduled 4'],
         ['', [
           ['Replace cumulative receipt fields', [8116],
             'Receipt의 누적 gas 사용량을 transaction별 gas 사용량으로 교체', 'EL', {
@@ -103,11 +75,57 @@ const ETHEREUM = {
       ]
     },
     {
+      v: 'Izar', title: 'Izar Upgrade', names: 'Izar (CL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
+      tags: [['up', '계획 단계'], ['', 'Izar(CL)']],
+      facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
+      sum: 'Heze 다음 upgrade. Validator 서명을 BLS에서 post-quantum 서명으로 바꿈. Headliner는 PQ-Orbit(EIP-8558)으로, 서명 합산 기술이 준비될 때까지 쓰는 중간 단계.\n\nHeze에서 post-quantum 키를 등록하지 않은 validator는 Izar 활성화 시점에 종료됨. 2026-12-29 개발자 회의(ACDE 252)에서 가장 빠른 일정으로 1월 말~2월 초가 제시됐지만 확정되지 않음. 아래 상태는 2026-12-30 forkcast 기준.',
+      groups: [
+        ['EIPs', [
+          ['Post-Quantum Orbit Consensus', [8558],
+            'Epoch마다 투표하는 validator 수를 제한해 post-quantum 서명(XMSS)을 합산하지 않고 block에 직접 담음', 'CL', {
+              problem: 'Validator가 쓰는 BLS 서명은 양자 컴퓨터에 안전하지 않음. 대체할 XMSS 서명은 1,894바이트이고 자체적으로 합산할 수 없어, 수십만 validator의 서명을 매 epoch block에 담을 수 없음. 합산용 STARK 증명 시스템은 아직 준비되지 않음.',
+              fix: 'Epoch마다 유효 잔고가 큰 validator 최대 6,144개(core)와 나머지 중 무작위로 뽑은 최대 2,048개(orbit)만 투표하고, block이 서명을 직접 담음. Finality와 fork choice는 core의 투표만 계산. 최대 유효 잔고는 8,192 ETH까지 올릴 수 있음. 수치는 잠정값.',
+              pros: '증명 합산 기술을 기다리지 않고 post-quantum 서명으로 전환할 수 있음. 최소 32 ETH는 그대로이고, 활성 validator는 모두 block을 제안할 수 있음. Core 밖 validator의 투표 보상도 기대값은 같음.',
+              cons: 'Finality를 뒷받침하는 stake가 줄고 큰 운영자의 비중이 커짐. Core 밖 validator는 보상 변동이 커짐. Fork 전에 EIP-8483으로 키를 등록하지 않은 validator는 종료되고, 0x00 validator는 자금이 묶임. 합산 기술이 준비되면 교체할 임시 설계임.'
+            }]], 'Scheduled 1']
+      ]
+    },
+    {
+      v: 'Heze', title: 'Heze Upgrade', names: 'Heze (CL) + TBD (EL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
+      tags: [['up', '계획 단계'], ['', 'Heze(CL) + EL 이름 미정']],
+      facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
+      sum: 'Glamsterdam 다음 upgrade로, 이전 이름은 Hegotá. Validator가 post-quantum 키를 미리 등록할 수 있게 함(EIP-8483). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘고 그 사이에 Izar가 들어감. 키 등록에 필요한 작은 execution layer upgrade가 함께 적용되며 이름은 아직 정해지지 않음.\n\n같은 회의에서 mainnet 날짜로 2027-01-27이 잠정 제시됐지만 확정되지 않음. 아래 상태는 2026-12-30 forkcast 기준. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기.',
+      groups: [
+        ['EIPs', [
+          ['Remove deposit and eth1data fields', [8015],
+            'EIP-6110 전환 이후 쓰지 않는 예전 입금·Eth1 데이터 필드를 beacon block과 상태에서 제거', 'CL', {
+              problem: 'Pectra의 EIP-6110 이후 쓰지 않는 예전 입금 필드와 Eth1 데이터 필드가 beacon block과 state에 남아 있음.',
+              fix: '이 필드들과 Eth1 투표 절차를 제거.',
+              pros: 'Block 검증과 client 코드가 단순해짐. ProgressiveContainer 덕분에 다른 필드의 Merkle 증명 위치는 바뀌지 않음.',
+              cons: '과거 block과 state는 예전 구조를 유지하므로 client가 두 구조를 모두 처리해야 함.'
+            }],
+          ['Disallow new 0x00 validators', [8365],
+            '0x00 출금 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator는 영향 없음', 'CL', {
+              problem: 'BLS 자격 증명(0x00)을 쓰는 validator는 2026년 8월 기준 약 9,200개로 줄었지만, 2026년에도 58개가 새로 생김. 이들은 execution layer에서 종료를 요청할 수 없고, 키를 잃으면 자금을 찾을 수 없음.',
+              fix: '0x00 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator와 0x01로의 전환은 그대로 유지.',
+              pros: '0x00 validator가 더 늘지 않아, 이후 이 유형을 완전히 정리하기 쉬워짐.',
+              cons: '처리되지 않은 입금의 ETH는 되찾을 수 없음. 활성화 시점에 대기 중이던 입금도 해당됨. 기존 0x00 validator 문제는 해결하지 않음.'
+            }],
+          ['Post-Quantum Material Registration', [8483],
+            'Validator와 빌더의 실행 주소가 post-quantum 공개키 등의 자료를 미리 등록하는 요청 유형과 contract 추가', 'CL', {
+              problem: 'Validator와 빌더가 쓰는 BLS 서명은 양자 컴퓨터에 안전하지 않음. BLS가 깨진 뒤에는 새 키를 알리는 메시지도 믿을 수 없어, 그 전에 키를 등록해야 함.',
+              fix: 'Execution 주소가 post-quantum 공개키(leanXMSS)를 미리 등록하는 요청 유형과 contract를 추가. Validator는 80바이트, 빌더는 40바이트를 등록하고, 키를 실제로 가졌다는 증명이 필요함.',
+              pros: '실제 전환보다 훨씬 앞서 키를 등록할 수 있음. 이후 전환 fork의 설계는 정해 두지 않아 선택지가 남음.',
+              cons: '등록한 키의 사용 방법은 이후 fork에서 정해야 함. 0x00 validator는 먼저 자격 증명을 바꿔야 등록할 수 있음. 등록 수수료가 없어, 대량의 spam 요청으로 정상 등록이 늦어질 수 있음. Consensus layer가 무시한 요청에 쓴 gas는 돌려받지 못함.'
+            }]], 'Scheduled 3']
+      ]
+    },
+    {
       v: 'Glamsterdam', title: 'Glamsterdam Upgrade', names: 'Gloas (CL) + Amsterdam (EL)', d: '2027-01-26', dl: 'mainnet target', kind: 'up', tag: '', factsTop: true,
       tags: [['up', '예정 · testnet 단계'], ['', 'Amsterdam(EL) + Gloas(CL)']],
       at: [['Block', 'TBD'], ['Epoch', '505,600'], ['Slot', '16,179,200']],
       facts: [['Mainnet (planned)', '2027-01-26 14:40:23 UTC'], ['Deployment', 'Sepolia 2026-10-06 → Hoodi 2026-12-15 → Mainnet 2027-01-26 (planned)'], ['Fork ID', '0xb58019c7'], ['Geth', 'v1.17.12 (2026-12-23)', 1]],
-      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고, Geth v1.17.12도 같은 시각으로 mainnet 일정을 넣음. forkcast도 1월 26일로 표기. 다만 Meta EIP-7773은 mainnet 칸이 비어 있고 2026-12-22 회의(ACDC 194)에서 추가된 EIP-8560도 아직 목록에 없으며, ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
+      sum: 'Block 생성과 검증 방식을 바꿔 이더리움 L1의 처리량을 늘리는 upgrade. headliner는 block 제안자와 빌더의 분리를 프로토콜에 넣는 ePBS(EIP-7732)와, block이 접근한 상태를 기록해 병렬 처리를 가능하게 하는 Block-Level Access Lists(EIP-7928).\n\nMainnet epoch 505,600은 consensus layer 스펙 v1.7.0의 mainnet 설정에 들어 있고 forkcast도 1월 26일로 표기. 다만 Meta EIP-7773은 mainnet 칸이 비어 있고, ethereum.org는 "Date not yet confirmed"로 표기. forkcast 안내: 새 주소로 가는 첫 전송은 EIP-2780에 따라 204,600 gas, contract 작성자는 EIP-8037/8038 영향 확인 필요.',
       groups: [
         ['EIPs', [
           ['Resource-Based Intrinsic Transaction Gas', [2780],

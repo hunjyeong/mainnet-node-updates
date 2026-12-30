@@ -1,5 +1,5 @@
 // Aptos(aptos-node) 릴리스 데이터. 필드 설명은 ../data.js 맨 위 주석에 있다.
-// 기준: 제목에 [Mainnet]이 붙은 release만 넣는다. testnet용 -rc와 CLI release는 뺀다. 제목 표기가 없는 v1.50.2-hotfix는 '추정'으로 표시.
+// 기준: 제목에 [Mainnet]이 붙은 release만 넣는다. testnet용 -rc와 CLI release는 뺀다. 제목 표기가 없는 v1.50.2-hotfix는 '추정'으로, GitHub에서 Pre-release인 v1.50.3-hotfix는 kind 'pre'로 표시.
 // 날짜는 GitHub release의 게시일(published_at, UTC)이다. 태그의 commit 날짜와 다르다.
 const APTOS = {
   id: 'aptos',
@@ -10,6 +10,13 @@ const APTOS = {
   specs: [['aptos-core', 'https://github.com/aptos-labs/aptos-core/releases']],
   sources: [],
   releases: [
+    {
+      v: 'v1.50.3-hotfix', d: '2026-12-25', kind: 'pre', tag: 'aptos-node-v1.50.3-hotfix',
+      tags: [['pre', 'Pre-release'], ['hot', '비공개 hotfix'], ['', '대상 network 표기 없음']],
+      facts: [['GitHub 표시', 'Pre-release'], ['Validator', 'YES', 1], ['Fullnode', 'Recommended']],
+      sum: '소스 미공개, 바이너리·도커 이미지로 배포. hotfix commit b3bcd79. GitHub에 Pre-release로 표시돼 있고, 제목과 노트에 mainnet용인지 testnet용인지 표기가 없음. 변경 내용도 노트에 없음.',
+      groups: []
+    },
     {
       v: 'v1.50.2-hotfix', d: '2026-12-16', kind: 'hot', tag: 'aptos-node-v1.50.2-hotfix',
       tags: [['hot', '비공개 hotfix'], ['inf', 'Mainnet용 (추정)']],
