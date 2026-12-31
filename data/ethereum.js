@@ -26,7 +26,7 @@ const ETHEREUM = {
       v: 'Bogotá', title: 'Bogotá Upgrade', names: 'Bogotá (EL) + TBD (CL)', d: 'Q2 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + CL 이름 미정']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q2 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Izar 다음 upgrade. Headliner는 transaction 검증 방식을 contract로 정할 수 있게 하는 Frame Transaction(EIP-8141). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘면서 execution layer EIP가 이쪽으로 옮겨짐. Consensus layer 쪽 이름은 아직 정해지지 않음.\n\n같은 회의에서 SELFDESTRUCT 비활성화(EIP-4758)는 제외됨. 아래 상태는 2026-12-30 forkcast 기준이고, Considered 단계인 EIP는 없음. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기하며, ethereum.org의 Hegotá 예상 시점은 2027년 2분기.',
+      sum: 'Izar 다음 upgrade. Headliner는 transaction 검증 방식을 contract로 정할 수 있게 하는 Frame Transaction(EIP-8141). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘면서 execution layer EIP가 이쪽으로 옮겨짐. Consensus layer 쪽 이름은 아직 정해지지 않음.\n\n같은 회의에서 SELFDESTRUCT 비활성화(EIP-4758)는 제외됨. 아래 상태는 2026-12-31 forkcast 기준이고, Considered 단계인 EIP는 없음. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기하며, ethereum.org의 Hegotá 예상 시점은 2027년 2분기.',
       groups: [
         ['EIPs', [
           ['Code-Controlled EOA Delegation', [7851],
@@ -78,7 +78,7 @@ const ETHEREUM = {
       v: 'Izar', title: 'Izar Upgrade', names: 'Izar (CL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Izar(CL)']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Heze 다음 upgrade. Validator 서명을 BLS에서 post-quantum 서명으로 바꿈. Headliner는 PQ-Orbit(EIP-8558)으로, 서명 합산 기술이 준비될 때까지 쓰는 중간 단계.\n\nHeze에서 post-quantum 키를 등록하지 않은 validator는 Izar 활성화 시점에 종료됨. 2026-12-29 개발자 회의(ACDE 252)에서 가장 빠른 일정으로 1월 말~2월 초가 제시됐지만 확정되지 않음. 아래 상태는 2026-12-30 forkcast 기준.',
+      sum: 'Heze 다음 upgrade. Validator 서명을 BLS에서 post-quantum 서명으로 바꿈. Headliner는 PQ-Orbit(EIP-8558)으로, 서명 합산 기술이 준비될 때까지 쓰는 중간 단계.\n\nHeze에서 post-quantum 키를 등록하지 않은 validator는 Izar 활성화 시점에 종료됨. 2026-12-29 개발자 회의(ACDE 252)에서 가장 빠른 일정으로 1월 말~2월 초가 제시됐지만 확정되지 않음. 아래 상태는 2026-12-31 forkcast 기준.',
       groups: [
         ['EIPs', [
           ['Post-Quantum Orbit Consensus', [8558],
@@ -94,7 +94,7 @@ const ETHEREUM = {
       v: 'Heze', title: 'Heze Upgrade', names: 'Heze (CL) + TBD (EL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Heze(CL) + EL 이름 미정']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Glamsterdam 다음 upgrade로, 이전 이름은 Hegotá. Validator가 post-quantum 키를 미리 등록할 수 있게 함(EIP-8483). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘고 그 사이에 Izar가 들어감. 키 등록에 필요한 작은 execution layer upgrade가 함께 적용되며 이름은 아직 정해지지 않음.\n\n같은 회의에서 mainnet 날짜로 2027-01-27이 잠정 제시됐지만 확정되지 않음. 아래 상태는 2026-12-30 forkcast 기준. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기.',
+      sum: 'Glamsterdam 다음 upgrade로, 이전 이름은 Hegotá. Validator가 post-quantum 키를 미리 등록할 수 있게 함(EIP-8483). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘고 그 사이에 Izar가 들어감. 키 등록에 필요한 작은 execution layer upgrade가 함께 적용되며 이름은 아직 정해지지 않음.\n\n같은 회의에서 mainnet 날짜로 2027-01-27이 잠정 제시됐지만 확정되지 않음. 아래 상태는 2026-12-31 forkcast 기준. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기.',
       groups: [
         ['EIPs', [
           ['Remove deposit and eth1data fields', [8015],
