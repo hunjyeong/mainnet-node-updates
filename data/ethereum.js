@@ -18,6 +18,7 @@ const ETHEREUM = {
   status: [
     '최신 Geth v1.17.12 (2026-12-23), Glamsterdam mainnet 일정 포함',
     'Attester slashing 임시 중단(EIP-8560)은 Glamsterdam보다 먼저 2027-01-07 06:27:35 UTC에 mainnet 적용 예정. Node 운영자는 그 전에 consensus client 업데이트 필요',
+    '0x00 validator는 Izar 전에 0x01로 전환 필요. Izar에서 전환 기능이 제거되고, 남은 0x00 validator는 종료되며 ETH가 묶일 예정',
     'Hegotá는 2026-12-29에 Heze와 Bogotá로 나뉨. 순서는 Heze → Izar → Bogotá',
     'Forkcast 목표 시점: Heze와 Izar 2027년 1분기, Bogotá 2분기. 모두 미확정'
   ],
@@ -26,7 +27,7 @@ const ETHEREUM = {
       v: 'Bogotá', title: 'Bogotá Upgrade', names: 'Bogotá (EL) + TBD (CL)', d: 'Q2 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Bogotá(EL) + CL 이름 미정']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q2 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Izar 다음 upgrade. Headliner는 transaction 검증 방식을 contract로 정할 수 있게 하는 Frame Transaction(EIP-8141). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘면서 execution layer EIP가 이쪽으로 옮겨짐. Consensus layer 쪽 이름은 아직 정해지지 않음.\n\n같은 회의에서 SELFDESTRUCT 비활성화(EIP-4758)는 제외됨. 아래 상태는 2026-12-31 forkcast 기준이고, Considered 단계인 EIP는 없음. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기하며, ethereum.org의 Hegotá 예상 시점은 2027년 2분기.',
+      sum: 'Izar 다음 upgrade. Headliner는 transaction 검증 방식을 contract로 정할 수 있게 하는 Frame Transaction(EIP-8141). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘면서 execution layer EIP가 이쪽으로 옮겨짐. Consensus layer 쪽 이름은 아직 정해지지 않음.\n\n같은 회의에서 SELFDESTRUCT 비활성화(EIP-4758)는 제외됨. 아래 상태는 2027-01-01 forkcast 기준이고, Considered 단계인 EIP는 없음. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기하며, ethereum.org의 Hegotá 예상 시점은 2027년 2분기.',
       groups: [
         ['EIPs', [
           ['Code-Controlled EOA Delegation', [7851],
@@ -78,7 +79,7 @@ const ETHEREUM = {
       v: 'Izar', title: 'Izar Upgrade', names: 'Izar (CL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Izar(CL)']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Heze 다음 upgrade. Validator 서명을 BLS에서 post-quantum 서명으로 바꿈. Headliner는 PQ-Orbit(EIP-8558)으로, 서명 합산 기술이 준비될 때까지 쓰는 중간 단계.\n\nHeze에서 post-quantum 키를 등록하지 않은 validator는 Izar 활성화 시점에 종료됨. 2026-12-29 개발자 회의(ACDE 252)에서 가장 빠른 일정으로 1월 말~2월 초가 제시됐지만 확정되지 않음. 아래 상태는 2026-12-31 forkcast 기준.',
+      sum: 'Heze 다음 upgrade. Validator 서명을 BLS에서 post-quantum 서명으로 바꿈. Headliner는 PQ-Orbit(EIP-8558)으로, 서명 합산 기술이 준비될 때까지 쓰는 중간 단계.\n\nHeze에서 post-quantum 키를 등록하지 않은 validator는 Izar 활성화 시점에 종료됨. 0x00 자격 증명을 쓰는 validator는 키를 등록할 수 없어, 그 전에 0x01로 전환하지 않으면 종료된 뒤 ETH를 출금할 수 없게 될 예정(EF blog, 2026-12-31). 2026-12-29 개발자 회의(ACDE 252)에서 가장 빠른 일정으로 1월 말~2월 초가 제시됐지만 확정되지 않음. 아래 상태는 2027-01-01 forkcast 기준.',
       groups: [
         ['EIPs', [
           ['Post-Quantum Orbit Consensus', [8558],
@@ -94,7 +95,7 @@ const ETHEREUM = {
       v: 'Heze', title: 'Heze Upgrade', names: 'Heze (CL) + TBD (EL)', d: 'Q1 2027', dl: 'planning', kind: 'plan', tag: '', factsTop: true,
       tags: [['up', '계획 단계'], ['', 'Heze(CL) + EL 이름 미정']],
       facts: [['Mainnet (planned)', 'TBD (forkcast target: Q1 2027)'], ['Deployment', 'TBD (no testnet dates set)'], ['Fork ID', 'TBD'], ['Geth', 'TBD (no release schedules it)', 1]],
-      sum: 'Glamsterdam 다음 upgrade로, 이전 이름은 Hegotá. Validator가 post-quantum 키를 미리 등록할 수 있게 함(EIP-8483). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘고 그 사이에 Izar가 들어감. 키 등록에 필요한 작은 execution layer upgrade가 함께 적용되며 이름은 아직 정해지지 않음.\n\n같은 회의에서 mainnet 날짜로 2027-01-27이 잠정 제시됐지만 확정되지 않음. 아래 상태는 2026-12-31 forkcast 기준. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기.',
+      sum: 'Glamsterdam 다음 upgrade로, 이전 이름은 Hegotá. Validator가 post-quantum 키를 미리 등록할 수 있게 함(EIP-8483). 2026-12-29 개발자 회의(ACDE 252)에서 Hegotá가 Heze와 Bogotá로 나뉘고 그 사이에 Izar가 들어감. 키 등록에 필요한 작은 execution layer upgrade가 함께 적용되며 이름은 아직 정해지지 않음.\n\n같은 회의에서 mainnet 날짜로 2027-01-27이 잠정 제시됐지만 확정되지 않음. 아래 상태는 2027-01-01 forkcast 기준. ethereum.org와 Meta EIP-8081은 아직 나뉘기 전의 Hegotá로 표기.',
       groups: [
         ['EIPs', [
           ['Remove deposit and eth1data fields', [8015],
@@ -105,11 +106,11 @@ const ETHEREUM = {
               cons: '과거 block과 state는 예전 구조를 유지하므로 client가 두 구조를 모두 처리해야 함.'
             }],
           ['Disallow new 0x00 validators', [8365],
-            '0x00 출금 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator는 영향 없음', 'CL', {
+            '0x00 출금 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator는 Heze에서는 영향 없음', 'CL', {
               problem: 'BLS 자격 증명(0x00)을 쓰는 validator는 2026년 8월 기준 약 9,200개로 줄었지만, 2026년에도 58개가 새로 생김. 이들은 execution layer에서 종료를 요청할 수 없고, 키를 잃으면 자금을 찾을 수 없음.',
               fix: '0x00 자격 증명으로 새 validator를 만드는 입금을 처리하지 않음. 기존 0x00 validator와 0x01로의 전환은 그대로 유지.',
               pros: '0x00 validator가 더 늘지 않아, 이후 이 유형을 완전히 정리하기 쉬워짐.',
-              cons: '처리되지 않은 입금의 ETH는 되찾을 수 없음. 활성화 시점에 대기 중이던 입금도 해당됨. 기존 0x00 validator 문제는 해결하지 않음.'
+              cons: '처리되지 않은 입금의 ETH는 되찾을 수 없음. 활성화 시점에 대기 중이던 입금도 해당됨. 기존 0x00 validator 문제는 해결하지 않으며, 이들은 Izar에서 종료되고 ETH가 묶일 예정.'
             }],
           ['Post-Quantum Material Registration', [8483],
             'Validator와 빌더의 실행 주소가 post-quantum 공개키 등의 자료를 미리 등록하는 요청 유형과 contract 추가', 'CL', {
