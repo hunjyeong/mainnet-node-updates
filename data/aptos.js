@@ -11,6 +11,13 @@ const APTOS = {
   sources: [],
   releases: [
     {
+      v: 'v1.50.4-hotfix', d: '2026-12-30', kind: 'hot', tag: 'aptos-node-v1.50.4-hotfix',
+      tags: [['hot', '비공개 hotfix']],
+      facts: [['Validator', 'YES', 1], ['Fullnode', 'Recommended']],
+      sum: '소스 미공개, 바이너리·도커 이미지로 배포. hotfix commit c8f2b24. 제목에 [Mainnet] 표기가 있음. 먼저 나온 testnet용 v1.50.4-hotfix-rc(12-29)와 commit이 같음. 변경 내용은 노트에 없음.',
+      groups: []
+    },
+    {
       v: 'v1.50.3-hotfix', d: '2026-12-25', kind: 'pre', tag: 'aptos-node-v1.50.3-hotfix',
       tags: [['pre', 'Pre-release'], ['hot', '비공개 hotfix'], ['', '대상 network 표기 없음']],
       facts: [['GitHub 표시', 'Pre-release'], ['Validator', 'YES', 1], ['Fullnode', 'Recommended']],
